@@ -16,78 +16,80 @@ layout:
 
 # Read and write a customer's CRM records
 
-Your product needs to read or write contacts in each customer's CRM. One customer uses HubSpot, another Salesforce. With the [unified API](../build/unified-apis/README.md), a contact has the same fields in every CRM, so your code does not change per app.
+## Overview
 
-### Before you start
+This guide explains how to find, create and update contacts in a customer's CRM from your backend, with the Fastn SDK.
 
-* An API key that can act for more than one customer. See [Authentication](../tutorials/developer/authentication-and-api-keys.md).
-* A customer that has connected a CRM, in the widget or with a [connection you created for them](../embed/embedding/integration-flow.md#create-a-connection-for-a-customer).
-* Node.js 20 or newer, for the SDK.
+Use it when your product works with contacts in each customer's CRM, and your customers use different CRMs. With the [unified API](../build/unified-apis/README.md), a contact has the same fields in HubSpot, Salesforce and every other CRM, so the same code works for every customer.
 
-### 1. Install the SDK and create a client
+## Before you start
 
-```bash
-npm install @fastn-ai/sdk
-```
+Before you read or write CRM records, ensure:
 
-```typescript
-import { FastnClient } from "@fastn-ai/sdk";
+* You have an API key that can act for more than one customer. See [Authentication](../tutorials/developer/authentication-and-api-keys.md).
+* A customer has connected a CRM, in the widget or with a [connection you created for them](../embed/embedding/integration-flow.md#create-a-connection-for-a-customer).
+* Node.js 20 or newer is installed, for the SDK.
 
-const fastn = new FastnClient({ apiKey: process.env.FASTN_API_KEY! });
+## Read and write contacts
 
-// One object per customer, named by YOUR id for that customer
-const customer = fastn.customer("acme_customer_42");
-```
+1. Install the Fastn SDK.
 
-### 2. Find or create a contact
+   ```bash
+   npm install @fastn-ai/sdk
+   ```
 
-```typescript
-const { records } = await customer.crm.contacts.find({ email: "jane@example.com" });
+2. Create a client, and name the customer with your own id for them.
 
-const contact = records[0]
-  ?? (await customer.crm.contacts.create({ first_name: "Jane", last_name: "Doe", email: "jane@example.com" }));
-```
+   ```typescript
+   import { FastnClient } from "@fastn-ai/sdk";
 
-The SDK uses whichever CRM the customer connected. If they connected more than one CRM, calls on a single record need `provider`, for example `{ provider: "hubspot" }`, passed as the last argument.
+   const fastn = new FastnClient({ apiKey: process.env.FASTN_API_KEY! });
 
-**You should see:** a contact with an `id`, and a new contact in the customer's CRM if none matched.
+   // One object per customer, named by YOUR id for that customer
+   const customer = fastn.customer("acme_customer_42");
+   ```
 
-### 3. Add a note to it
+3. Find a contact by email, and create it if none matches.
 
-```typescript
-await customer.crm.notes.add({ body: "Signed up for the annual plan", parent_id: contact.id, parent_type: "contact" });
-```
+   The SDK uses whichever CRM the customer connected. If they connected more than one CRM, pass `provider` as the last argument on calls about a single record, for example `{ provider: "hubspot" }`.
 
-**You should see:** the note on the contact in the customer's CRM.
+   ```typescript
+   const { records } = await customer.crm.contacts.find({ email: "jane@example.com" });
 
-### 4. List contacts, page by page
+   const contact = records[0]
+     ?? (await customer.crm.contacts.create({ first_name: "Jane", last_name: "Doe", email: "jane@example.com" }));
+   ```
 
-```typescript
-let cursor: string | undefined;
-do {
-  const page = await customer.crm.contacts.list({ page_size: 100, cursor });
-  for (const r of page.records ?? []) console.log(r.id, r.data);
-  cursor = page.hasMore ? (page.nextCursor ?? undefined) : undefined;
-} while (cursor);
-```
+   **You should see:** a contact with an `id`, and a new contact in the customer's CRM if none matched.
 
-### Without the SDK
+4. Add a note to the contact.
 
-Every SDK call maps to a unified endpoint. The dashboard copies a ready request for each one: open **Integrations → Unified APIs**, pick the category, and click **Copy curl** on the row you need. Name the customer with `x-org-id`:
+   ```typescript
+   await customer.crm.notes.add({ body: "Signed up for the annual plan", parent_id: contact.id, parent_type: "contact" });
+   ```
 
-```bash
-curl -X POST 'https://api.fastn.dev/api/v1/unified/crm/contact' \
-  -H 'Authorization: Bearer fsk_live_<your-key>' \
-  -H 'x-org-id: acme_customer_42' \
-  -H 'Content-Type: application/json' \
-  -d '{"first_name": "Jane", "last_name": "Doe", "email": "jane@example.com"}'
-```
+   **You should see:** the note on the contact in the customer's CRM.
 
-Start from the copied request: the fields each entity accepts come from your live catalog.
+5. List the customer's contacts, one page at a time.
 
-### Related
+   ```typescript
+   let cursor: string | undefined;
+   do {
+     const page = await customer.crm.contacts.list({ page_size: 100, cursor });
+     for (const r of page.records ?? []) console.log(r.id, r.data);
+     cursor = page.hasMore ? (page.nextCursor ?? undefined) : undefined;
+   } while (cursor);
+   ```
 
-* [crm-contacts-node](https://github.com/fastn-ai/docs/tree/main/examples/crm-contacts-node): this guide as a runnable project
-* [Unified records](../reference/sdk/unified-records.md): every entity, `records()`, and the live catalog
-* [Calendar and CRM](../reference/sdk/calendar-and-crm.md): every typed method, including deals and tasks
-* [Errors, retries, and options](../reference/sdk/errors-and-options.md)
+   **You should see:** the `id` and fields of each contact, printed page by page.
+
+{% hint style="info" %}
+To call the unified API without the SDK, open **Integrations → Unified APIs**, pick the category, and click **Copy curl** on the row you need. Name the customer in the `x-org-id` header. See [Unified endpoints](../reference/api.md#unified-endpoints).
+{% endhint %}
+
+## See also
+
+* [crm-contacts-node](https://github.com/fastn-ai/docs/tree/main/examples/crm-contacts-node): this guide as a runnable project.
+* [Unified records](../reference/sdk/unified-records.md): every entity, `records()`, and the live catalog.
+* [Calendar and CRM](../reference/sdk/calendar-and-crm.md): every typed method, including deals and tasks.
+* [Errors, retries, and options](../reference/sdk/errors-and-options.md).
