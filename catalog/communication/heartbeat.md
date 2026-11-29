@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [heartbeat.chat](https://heartbeat.chat) |
 | **Authentication** | API key |
 | **Slug** | `heartbeat` |
+| **On fastn.ai** | [Embed Heartbeat in your product](https://fastn.ai/integrations/heartbeat) |
 
 ## Setup
 

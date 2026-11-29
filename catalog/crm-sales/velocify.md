@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [velocify.com](https://velocify.com) |
 | **Authentication** | Username and password |
 | **Slug** | `velocify` |
+| **On fastn.ai** | [Embed Velocify in your product](https://fastn.ai/integrations/velocify) |
 
 ## Setup
 

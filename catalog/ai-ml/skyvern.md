@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [skyvern.com](https://skyvern.com) |
 | **Authentication** | API key |
 | **Slug** | `skyvern` |
+| **On fastn.ai** | [Embed Skyvern in your product](https://fastn.ai/integrations/skyvern) |
 
 ## Setup
 

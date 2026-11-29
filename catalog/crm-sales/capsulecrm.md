@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [capsulecrm.com](https://capsulecrm.com) |
 | **Authentication** | Access token |
 | **Slug** | `capsulecrm` |
+| **On fastn.ai** | [Embed Capsule CRM in your product](https://fastn.ai/integrations/capsule-crm) |
 
 ## Setup
 

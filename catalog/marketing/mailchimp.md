@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [mailchimp.com](https://mailchimp.com) |
 | **Authentication** | Username and password |
 | **Slug** | `mailchimp` |
+| **On fastn.ai** | [Embed Mailchimp in your product](https://fastn.ai/integrations/mailchimp) |
 
 ## Setup
 

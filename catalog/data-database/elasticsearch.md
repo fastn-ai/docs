@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [elastic.co](https://elastic.co) |
 | **Authentication** | Host and API key |
 | **Slug** | `elasticsearch` |
+| **On fastn.ai** | [Embed Elasticsearch in your product](https://fastn.ai/integrations/elasticsearch) |
 
 ## Setup
 

@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [cognitoforms.com](https://cognitoforms.com) |
 | **Authentication** | Access token |
 | **Slug** | `cognitoforms` |
+| **On fastn.ai** | [Embed Cognito Forms in your product](https://fastn.ai/integrations/cognito-forms) |
 
 ## Setup
 

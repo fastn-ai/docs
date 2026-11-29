@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [fathom.video](https://fathom.video) |
 | **Authentication** | API key |
 | **Slug** | `fathom` |
+| **On fastn.ai** | [Embed Fathom in your product](https://fastn.ai/integrations/fathom) |
 
 ## Setup
 
@@ -43,7 +44,7 @@ For more detail, see [Connect an app](../../build/connectors/connect-an-app.md).
 
 <summary>View 1 more action</summary>
 
-<table><thead><tr><th width="240">Action</th><th width="260">Slug</th><th>What it does</th></tr></thead><tbody><tr><td>Request a download</td><td><code>createRecordingDownload</code></td><td>Request a download. Starts async generation of a downloadable file and returns a `download_id` to poll. Video is generated in the background; audio-only recordings complete immediately, so the response may already return `status: completed` with the file payload. Downloads are private to the API client that created them, and URLs expire ~24 hours after generation—request a new one when it expires. Only the owner, teammates who can view the recording, and people it was shared with at standard or admin level can download it. Limited-access shares get `403 Forbidden`.</td></tr></tbody></table>
+<table><thead><tr><th width="240">Action</th><th width="260">Slug</th><th>What it does</th></tr></thead><tbody><tr><td>Request a download</td><td><code>createRecordingDownload</code></td><td>Request a download. Starts async generation of a downloadable file and returns a `download_id` to poll. Video is generated in the background; audio-only recordings complete immediately, so the response may already return `status: completed` with the file payload. Downloads are private to the API client that created them, and URLs expire ~24 hours after generation - request a new one when it expires. Only the owner, teammates who can view the recording, and people it was shared with at standard or admin level can download it. Limited-access shares get `403 Forbidden`.</td></tr></tbody></table>
 
 </details>
 

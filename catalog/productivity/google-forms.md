@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [forms.google.com](https://forms.google.com) |
 | **Authentication** | OAuth 2.0 |
 | **Slug** | `googleForms` |
+| **On fastn.ai** | [Embed Google Forms in your product](https://fastn.ai/integrations/google-forms) |
 
 ## Setup
 

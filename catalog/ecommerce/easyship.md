@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [easyship.com](https://easyship.com) |
 | **Authentication** | Access token |
 | **Slug** | `easyship` |
+| **On fastn.ai** | [Embed Easyship in your product](https://fastn.ai/integrations/easyship) |
 
 ## Setup guide
 

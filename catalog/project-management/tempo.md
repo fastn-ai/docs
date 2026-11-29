@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [tempo.io](https://tempo.io) |
 | **Authentication** | Access token |
 | **Slug** | `tempo` |
+| **On fastn.ai** | [Embed Tempo in your product](https://fastn.ai/integrations/tempo) |
 
 ## Setup
 

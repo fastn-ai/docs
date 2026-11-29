@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [chatbotkit.com](https://chatbotkit.com) |
 | **Authentication** | Access token |
 | **Slug** | `chatbotkit` |
+| **On fastn.ai** | [Embed ChatBotKit in your product](https://fastn.ai/integrations/chatbotkit) |
 
 ## Setup
 

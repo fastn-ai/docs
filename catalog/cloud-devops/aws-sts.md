@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [aws.amazon.com](https://aws.amazon.com) |
 | **Authentication** | API key or token |
 | **Slug** | `awsSts` |
+| **On fastn.ai** | [Embed AWS Security Token Service in your product](https://fastn.ai/integrations/aws-security-token-service) |
 
 ## Setup
 

@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [statuspage.io](https://statuspage.io) |
 | **Authentication** | API key |
 | **Slug** | `statuspage` |
+| **On fastn.ai** | [Embed Statuspage in your product](https://fastn.ai/integrations/statuspage) |
 
 ## Setup
 

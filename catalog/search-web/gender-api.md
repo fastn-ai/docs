@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [gender-api.com](https://gender-api.com) |
 | **Authentication** | API key |
 | **Slug** | `genderApi` |
+| **On fastn.ai** | [Embed Gender-API in your product](https://fastn.ai/integrations/gender-api) |
 
 ## Setup
 

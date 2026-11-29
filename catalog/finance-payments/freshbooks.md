@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [freshbooks.com](https://freshbooks.com) |
 | **Authentication** | OAuth 2.0 |
 | **Slug** | `freshbooks` |
+| **On fastn.ai** | [Embed FreshBooks in your product](https://fastn.ai/integrations/freshbooks) |
 
 ## Setup
 

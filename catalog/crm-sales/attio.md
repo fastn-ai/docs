@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [attio.com](https://attio.com) |
 | **Authentication** | Access token, OAuth 2.0 |
 | **Slug** | `attio` |
+| **On fastn.ai** | [Embed Attio in your product](https://fastn.ai/integrations/attio) |
 
 ## Setup
 

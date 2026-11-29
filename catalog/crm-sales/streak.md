@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [streak.com](https://streak.com) |
 | **Authentication** | API key |
 | **Slug** | `streak` |
+| **On fastn.ai** | [Embed Streak in your product](https://fastn.ai/integrations/streak) |
 
 ## Setup
 

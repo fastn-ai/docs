@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [recruitee.com](https://recruitee.com) |
 | **Authentication** | Company ID and API token |
 | **Slug** | `recruitee` |
+| **On fastn.ai** | [Embed Recruitee in your product](https://fastn.ai/integrations/recruitee) |
 
 ## Setup
 

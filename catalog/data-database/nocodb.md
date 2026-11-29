@@ -12,6 +12,7 @@ hidden: true
 | **Category** | [Data and databases](README.md) |
 | **Authentication** | API token |
 | **Slug** | `nocodb` |
+| **On fastn.ai** | [Embed NocoDB in your product](https://fastn.ai/integrations/nocodb) |
 
 ## Setup
 

@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [apify.com](https://apify.com) |
 | **Authentication** | API token |
 | **Slug** | `apify` |
+| **On fastn.ai** | [Embed Apify in your product](https://fastn.ai/integrations/apify) |
 
 ## Setup
 

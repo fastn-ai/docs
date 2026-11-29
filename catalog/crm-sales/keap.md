@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [keap.com](https://keap.com) |
 | **Authentication** | API key |
 | **Slug** | `keap` |
+| **On fastn.ai** | [Embed Keap in your product](https://fastn.ai/integrations/keap) |
 
 ## Setup guide
 This guide shows how to get a Keap API key and use it to connect Keap to Fastn.

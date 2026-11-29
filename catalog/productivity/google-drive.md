@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [drive.google.com](https://drive.google.com) |
 | **Authentication** | OAuth 2.0 |
 | **Slug** | `googleDrive` |
+| **On fastn.ai** | [Embed Google Drive in your product](https://fastn.ai/integrations/google-drive) |
 
 ## Setup
 

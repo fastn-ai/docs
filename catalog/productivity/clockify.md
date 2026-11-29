@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [clockify.me](https://clockify.me) |
 | **Authentication** | API key |
 | **Slug** | `clockify` |
+| **On fastn.ai** | [Embed Clockify in your product](https://fastn.ai/integrations/clockify) |
 
 ## Setup
 

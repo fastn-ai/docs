@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [usebouncer.com](https://usebouncer.com) |
 | **Authentication** | API key, Username and password |
 | **Slug** | `bouncer` |
+| **On fastn.ai** | [Embed Bouncer in your product](https://fastn.ai/integrations/bouncer) |
 
 ## Setup
 

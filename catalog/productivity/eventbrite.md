@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [eventbrite.com](https://eventbrite.com) |
 | **Authentication** | Access token |
 | **Slug** | `eventbrite` |
+| **On fastn.ai** | [Embed Eventbrite in your product](https://fastn.ai/integrations/eventbrite) |
 
 ## Setup
 

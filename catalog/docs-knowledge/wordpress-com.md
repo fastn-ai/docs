@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [wordpress.com](https://wordpress.com) |
 | **Authentication** | OAuth 2.0 |
 | **Slug** | `wordpressCom` |
+| **On fastn.ai** | [Embed WordPress.com in your product](https://fastn.ai/integrations/wordpress-com) |
 
 ## Setup
 

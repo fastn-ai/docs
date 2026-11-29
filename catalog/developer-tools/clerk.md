@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [clerk.com](https://clerk.com) |
 | **Authentication** | Secret key |
 | **Slug** | `clerk` |
+| **On fastn.ai** | [Embed Clerk in your product](https://fastn.ai/integrations/clerk) |
 
 ## Setup
 

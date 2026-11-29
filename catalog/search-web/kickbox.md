@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [kickbox.com](https://kickbox.com) |
 | **Authentication** | Access token |
 | **Slug** | `kickbox` |
+| **On fastn.ai** | [Embed Kickbox in your product](https://fastn.ai/integrations/kickbox) |
 
 ## Setup
 

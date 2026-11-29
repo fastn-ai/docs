@@ -12,6 +12,7 @@ hidden: true
 | **Category** | [Project management](README.md) |
 | **Authentication** | API key and user ID |
 | **Slug** | `hive` |
+| **On fastn.ai** | [Embed Hive in your product](https://fastn.ai/integrations/hive) |
 
 ## Setup
 

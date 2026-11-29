@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [docparser.com](https://docparser.com) |
 | **Authentication** | Username and password |
 | **Slug** | `docparser` |
+| **On fastn.ai** | [Embed Docparser in your product](https://fastn.ai/integrations/docparser) |
 
 ## Setup
 

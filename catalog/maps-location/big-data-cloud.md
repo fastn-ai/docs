@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [bigdatacloud.com](https://bigdatacloud.com) |
 | **Authentication** | API key |
 | **Slug** | `bigDataCloud` |
+| **On fastn.ai** | [Embed BigDataCloud in your product](https://fastn.ai/integrations/big-data-cloud) |
 
 ## Setup
 

@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [fabric.microsoft.com](https://fabric.microsoft.com) |
 | **Authentication** | OAuth 2.0 |
 | **Slug** | `microsoftFabric` |
+| **On fastn.ai** | [Embed Microsoft Fabric in your product](https://fastn.ai/integrations/microsoft-fabric) |
 
 ## Setup
 

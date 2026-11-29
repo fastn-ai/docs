@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [getgrist.com](https://getgrist.com) |
 | **Authentication** | API key |
 | **Slug** | `grist` |
+| **On fastn.ai** | [Embed Grist in your product](https://fastn.ai/integrations/grist) |
 
 ## Setup
 

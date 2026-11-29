@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [dub.co](https://dub.co) |
 | **Authentication** | API key |
 | **Slug** | `dub` |
+| **On fastn.ai** | [Embed Dub in your product](https://fastn.ai/integrations/dub) |
 
 ## Setup
 

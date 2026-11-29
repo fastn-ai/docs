@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [aconex.com](https://aconex.com) |
 | **Authentication** | Username and password |
 | **Slug** | `oracleAconex` |
+| **On fastn.ai** | [Embed Oracle Aconex in your product](https://fastn.ai/integrations/aconex) |
 
 ## Setup
 

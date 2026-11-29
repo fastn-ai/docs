@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [onfleet.com](https://onfleet.com) |
 | **Authentication** | Username and password |
 | **Slug** | `onfleet` |
+| **On fastn.ai** | [Embed Onfleet in your product](https://fastn.ai/integrations/onfleet) |
 
 ## Setup guide
 This guide shows you how to get an Onfleet API key and connect Onfleet to Fastn. Onfleet uses HTTP Basic authentication with the API key as the username, so you don't need to create an OAuth app.

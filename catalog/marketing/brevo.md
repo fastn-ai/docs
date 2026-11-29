@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [brevo.com](https://brevo.com) |
 | **Authentication** | API key |
 | **Slug** | `brevo` |
+| **On fastn.ai** | [Embed Brevo in your product](https://fastn.ai/integrations/brevo) |
 
 ## Setup
 

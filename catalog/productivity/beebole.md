@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [beebole.com](https://beebole.com) |
 | **Authentication** | API token |
 | **Slug** | `beebole` |
+| **On fastn.ai** | [Embed BeeBole in your product](https://fastn.ai/integrations/beebole) |
 
 ## Setup
 

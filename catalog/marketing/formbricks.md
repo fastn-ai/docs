@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [formbricks.com](https://formbricks.com) |
 | **Authentication** | API key |
 | **Slug** | `formbricks` |
+| **On fastn.ai** | [Embed Formbricks in your product](https://fastn.ai/integrations/formbricks) |
 
 ## Setup
 

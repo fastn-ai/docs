@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [coda.io](https://coda.io) |
 | **Authentication** | Access token |
 | **Slug** | `coda` |
+| **On fastn.ai** | [Embed Coda in your product](https://fastn.ai/integrations/coda) |
 
 ## Setup
 

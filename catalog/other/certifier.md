@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [certifier.io](https://certifier.io) |
 | **Authentication** | Access token |
 | **Slug** | `certifier` |
+| **On fastn.ai** | [Embed Certifier in your product](https://fastn.ai/integrations/certifier) |
 
 ## Setup
 

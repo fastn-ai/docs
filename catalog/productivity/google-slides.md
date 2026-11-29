@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [slides.googleapis.com](https://slides.googleapis.com) |
 | **Authentication** | OAuth 2.0 |
 | **Slug** | `googleSlides` |
+| **On fastn.ai** | [Embed Google Slides in your product](https://fastn.ai/integrations/google-slides) |
 
 ## Setup
 

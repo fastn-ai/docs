@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [hex.tech](https://hex.tech) |
 | **Authentication** | API token |
 | **Slug** | `hex` |
+| **On fastn.ai** | [Embed Hex in your product](https://fastn.ai/integrations/hex) |
 
 ## Setup
 

@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [postmarkapp.com](https://postmarkapp.com) |
 | **Authentication** | Server token |
 | **Slug** | `postmark` |
+| **On fastn.ai** | [Embed Postmark in your product](https://fastn.ai/integrations/postmark) |
 
 ## Setup
 

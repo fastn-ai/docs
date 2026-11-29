@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [docsautomator.co](https://docsautomator.co) |
 | **Authentication** | Access token, OAuth 2.0 |
 | **Slug** | `docsautomator` |
+| **On fastn.ai** | [Embed DocsAutomator in your product](https://fastn.ai/integrations/docsautomator) |
 
 ## Setup
 

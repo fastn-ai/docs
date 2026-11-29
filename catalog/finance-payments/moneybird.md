@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [moneybird.com](https://moneybird.com) |
 | **Authentication** | API token |
 | **Slug** | `moneybird` |
+| **On fastn.ai** | [Embed Moneybird in your product](https://fastn.ai/integrations/moneybird) |
 
 ## Setup
 

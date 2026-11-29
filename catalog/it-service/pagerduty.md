@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [pagerduty.com](https://pagerduty.com) |
 | **Authentication** | API key |
 | **Slug** | `pagerduty` |
+| **On fastn.ai** | [Embed PagerDuty in your product](https://fastn.ai/integrations/pagerduty) |
 
 ## Setup
 

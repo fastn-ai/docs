@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [discourse.org](https://discourse.org) |
 | **Authentication** | Host, API key and username |
 | **Slug** | `discourse` |
+| **On fastn.ai** | [Embed Discourse in your product](https://fastn.ai/integrations/discourse) |
 
 ## Setup
 

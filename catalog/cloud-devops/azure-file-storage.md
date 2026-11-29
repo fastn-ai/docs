@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [file.core.windows.net](https://file.core.windows.net) |
 | **Authentication** | OAuth 2.0 |
 | **Slug** | `azureFileStorage` |
+| **On fastn.ai** | [Embed Azure File Storage in your product](https://fastn.ai/integrations/azure-file-storage) |
 
 ## Setup
 

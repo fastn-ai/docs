@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [webscraping.ai](https://webscraping.ai) |
 | **Authentication** | API key |
 | **Slug** | `webscrapingAi` |
+| **On fastn.ai** | [Embed WebScraping.AI in your product](https://fastn.ai/integrations/webscraping-ai) |
 
 ## Setup
 

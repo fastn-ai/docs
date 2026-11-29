@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [tagmanager.googleapis.com](https://tagmanager.googleapis.com) |
 | **Authentication** | OAuth 2.0 |
 | **Slug** | `googleTagManager` |
+| **On fastn.ai** | [Embed Google Tag Manager in your product](https://fastn.ai/integrations/google-tag-manager) |
 
 ## Setup
 

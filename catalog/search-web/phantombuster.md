@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [phantombuster.com](https://phantombuster.com) |
 | **Authentication** | API key |
 | **Slug** | `phantombuster` |
+| **On fastn.ai** | [Embed PhantomBuster in your product](https://fastn.ai/integrations/phantombuster) |
 
 ## Setup
 

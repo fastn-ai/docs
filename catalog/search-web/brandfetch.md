@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [brandfetch.com](https://brandfetch.com) |
 | **Authentication** | API key |
 | **Slug** | `brandfetch` |
+| **On fastn.ai** | [Embed Brandfetch in your product](https://fastn.ai/integrations/brandfetch) |
 
 ## Setup
 

@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [conversiontools.io](https://conversiontools.io) |
 | **Authentication** | Access token |
 | **Slug** | `conversionTools` |
+| **On fastn.ai** | [Embed ConversionTools in your product](https://fastn.ai/integrations/conversion-tools) |
 
 ## Setup
 

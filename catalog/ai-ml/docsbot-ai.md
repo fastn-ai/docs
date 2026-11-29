@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [docsbot.ai](https://docsbot.ai) |
 | **Authentication** | Access token |
 | **Slug** | `docsbotAi` |
+| **On fastn.ai** | [Embed DocsBot AI in your product](https://fastn.ai/integrations/docsbot-ai) |
 
 ## Setup
 

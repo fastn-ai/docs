@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [servicebus.windows.net](https://servicebus.windows.net) |
 | **Authentication** | Namespace and shared access key |
 | **Slug** | `azureServiceBus` |
+| **On fastn.ai** | [Embed Azure Service Bus in your product](https://fastn.ai/integrations/azure-service-bus) |
 
 ## Setup
 

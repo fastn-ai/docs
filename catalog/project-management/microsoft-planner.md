@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [graph.microsoft.com](https://graph.microsoft.com) |
 | **Authentication** | OAuth 2.0 |
 | **Slug** | `microsoftPlanner` |
+| **On fastn.ai** | [Embed Microsoft Planner in your product](https://fastn.ai/integrations/ms-planner1) |
 
 ## Setup
 

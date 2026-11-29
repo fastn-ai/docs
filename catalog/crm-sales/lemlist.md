@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [lemlist.com](https://lemlist.com) |
 | **Authentication** | Username and password |
 | **Slug** | `lemlist` |
+| **On fastn.ai** | [Embed lemlist in your product](https://fastn.ai/integrations/lemlist) |
 
 ## Setup guide
 This guide shows you where to find the Lemlist API key that Fastn uses to connect to a Lemlist account.

@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [amplitude.com](https://amplitude.com) |
 | **Authentication** | Username and password |
 | **Slug** | `amplitude` |
+| **On fastn.ai** | [Embed Amplitude in your product](https://fastn.ai/integrations/amplitude) |
 
 ## Setup
 

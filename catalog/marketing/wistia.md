@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [wistia.com](https://wistia.com) |
 | **Authentication** | Access token |
 | **Slug** | `wistia` |
+| **On fastn.ai** | [Embed Wistia in your product](https://fastn.ai/integrations/wistia) |
 
 ## Setup
 

@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [thoughtspot.com](https://thoughtspot.com) |
 | **Authentication** | Host, username and password |
 | **Slug** | `thoughtspot` |
+| **On fastn.ai** | [Embed ThoughtSpot in your product](https://fastn.ai/integrations/thoughtspot) |
 
 ## Setup
 

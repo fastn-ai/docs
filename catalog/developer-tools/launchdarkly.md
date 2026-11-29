@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [launchdarkly.com](https://launchdarkly.com) |
 | **Authentication** | Access token, OAuth 2.0 |
 | **Slug** | `launchdarkly` |
+| **On fastn.ai** | [Embed LaunchDarkly in your product](https://fastn.ai/integrations/launchdarkly) |
 
 ## Setup
 

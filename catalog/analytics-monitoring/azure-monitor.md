@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [monitor.azure.com](https://monitor.azure.com) |
 | **Authentication** | OAuth 2.0 |
 | **Slug** | `azureMonitor` |
+| **On fastn.ai** | [Embed Azure Monitor in your product](https://fastn.ai/integrations/azure-monitor) |
 
 ## Setup
 

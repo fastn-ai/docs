@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [ahrefs.com](https://ahrefs.com) |
 | **Authentication** | API key |
 | **Slug** | `ahrefs` |
+| **On fastn.ai** | [Embed Ahrefs in your product](https://fastn.ai/integrations/ahrefs) |
 
 ## Setup
 

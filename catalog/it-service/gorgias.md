@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [gorgias.com](https://gorgias.com) |
 | **Authentication** | Username and password |
 | **Slug** | `gorgias` |
+| **On fastn.ai** | [Embed Gorgias in your product](https://fastn.ai/integrations/gorgias) |
 
 ## Setup
 

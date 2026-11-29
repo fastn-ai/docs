@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [cloudflare.com](https://cloudflare.com) |
 | **Authentication** | Access token |
 | **Slug** | `cloudflare` |
+| **On fastn.ai** | [Embed Cloudflare in your product](https://fastn.ai/integrations/cloudflare) |
 
 ## Setup
 

@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [booqable.com](https://booqable.com) |
 | **Authentication** | Company slug and API key |
 | **Slug** | `booqable` |
+| **On fastn.ai** | [Embed Booqable in your product](https://fastn.ai/integrations/booqable) |
 
 ## Setup guide
 

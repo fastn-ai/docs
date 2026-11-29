@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [freshservice.com](https://freshservice.com) |
 | **Authentication** | Username and password |
 | **Slug** | `freshservice` |
+| **On fastn.ai** | [Embed Freshservice in your product](https://fastn.ai/integrations/freshservice) |
 
 ## Setup guide
 

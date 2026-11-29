@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [salesflare.com](https://salesflare.com) |
 | **Authentication** | Access token |
 | **Slug** | `salesflare` |
+| **On fastn.ai** | [Embed Salesflare in your product](https://fastn.ai/integrations/salesflare) |
 
 ## Setup
 

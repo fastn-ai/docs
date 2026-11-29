@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [salesmate.io](https://salesmate.io) |
 | **Authentication** | Access token and link name |
 | **Slug** | `salesmate` |
+| **On fastn.ai** | [Embed Salesmate in your product](https://fastn.ai/integrations/salesmate) |
 
 ## Setup
 

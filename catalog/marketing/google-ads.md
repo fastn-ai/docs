@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [ads.google.com](https://ads.google.com) |
 | **Authentication** | OAuth 2.0 |
 | **Slug** | `googleAds` |
+| **On fastn.ai** | [Embed Google Ads in your product](https://fastn.ai/integrations/google-ads) |
 
 ## Setup
 

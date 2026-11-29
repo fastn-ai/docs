@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [dealcloud.com](https://dealcloud.com) |
 | **Authentication** | Client ID and secret, OAuth 2.0 |
 | **Slug** | `dealCloud` |
+| **On fastn.ai** | [Embed DealCloud in your product](https://fastn.ai/integrations/deal-cloud) |
 
 ## Setup
 

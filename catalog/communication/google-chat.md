@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [chat.googleapis.com](https://chat.googleapis.com) |
 | **Authentication** | OAuth 2.0 |
 | **Slug** | `googleChat` |
+| **On fastn.ai** | [Embed Google Chat in your product](https://fastn.ai/integrations/google-chat) |
 
 ## Setup
 

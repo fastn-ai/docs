@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [zulip.com](https://zulip.com) |
 | **Authentication** | Username and password |
 | **Slug** | `zulip` |
+| **On fastn.ai** | [Embed Zulip in your product](https://fastn.ai/integrations/zulip) |
 
 ## Setup
 

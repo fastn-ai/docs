@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [typeform.com](https://typeform.com) |
 | **Authentication** | Access token, OAuth 2.0 |
 | **Slug** | `typeform` |
+| **On fastn.ai** | [Embed Typeform in your product](https://fastn.ai/integrations/typeform) |
 
 ## Setup
 

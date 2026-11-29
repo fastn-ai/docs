@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [emelia.io](https://emelia.io) |
 | **Authentication** | API key |
 | **Slug** | `emelia` |
+| **On fastn.ai** | [Embed Emelia in your product](https://fastn.ai/integrations/emelia) |
 
 ## Setup guide
 This guide covers creating an Emelia API key and using it to connect Emelia to Fastn.

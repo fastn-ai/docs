@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [encharge.io](https://encharge.io) |
 | **Authentication** | API key |
 | **Slug** | `encharge` |
+| **On fastn.ai** | [Embed Encharge in your product](https://fastn.ai/integrations/encharge) |
 
 ## Setup
 

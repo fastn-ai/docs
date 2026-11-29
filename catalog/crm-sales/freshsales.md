@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [freshworks.com](https://freshworks.com) |
 | **Authentication** | API key |
 | **Slug** | `freshsales` |
+| **On fastn.ai** | [Embed Freshsales in your product](https://fastn.ai/integrations/freshsales) |
 
 ## Setup
 

@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [acuityscheduling.com](https://acuityscheduling.com) |
 | **Authentication** | OAuth 2.0 |
 | **Slug** | `acuityScheduling` |
+| **On fastn.ai** | [Embed Acuity Scheduling in your product](https://fastn.ai/integrations/acuity-scheduling) |
 
 ## Setup
 

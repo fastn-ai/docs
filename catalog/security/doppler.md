@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [doppler.com](https://doppler.com) |
 | **Authentication** | Access token |
 | **Slug** | `doppler` |
+| **On fastn.ai** | [Embed Doppler in your product](https://fastn.ai/integrations/doppler) |
 
 ## Setup
 

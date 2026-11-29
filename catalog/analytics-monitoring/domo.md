@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [domo.com](https://domo.com) |
 | **Authentication** | OAuth 2.0 |
 | **Slug** | `domo` |
+| **On fastn.ai** | [Embed Domo in your product](https://fastn.ai/integrations/domo) |
 
 ## Setup
 

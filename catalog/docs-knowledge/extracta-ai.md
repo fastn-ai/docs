@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [extracta.ai](https://extracta.ai) |
 | **Authentication** | API key |
 | **Slug** | `extractaAi` |
+| **On fastn.ai** | [Embed Extracta.ai in your product](https://fastn.ai/integrations/extracta-ai) |
 
 ## Setup
 

@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [anthropic.com](https://anthropic.com) |
 | **Authentication** | API key |
 | **Slug** | `anthropicClaude` |
+| **On fastn.ai** | [Embed Anthropic Claude in your product](https://fastn.ai/integrations/anthropic-claude) |
 
 ## Setup
 

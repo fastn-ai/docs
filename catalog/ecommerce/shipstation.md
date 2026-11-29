@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [shipstation.com](https://shipstation.com) |
 | **Authentication** | Username and password |
 | **Slug** | `shipstation` |
+| **On fastn.ai** | [Embed ShipStation in your product](https://fastn.ai/integrations/ship-station) |
 
 ## Setup
 

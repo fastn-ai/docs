@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [uptimerobot.com](https://uptimerobot.com) |
 | **Authentication** | API key |
 | **Slug** | `uptimerobot` |
+| **On fastn.ai** | [Embed UptimeRobot in your product](https://fastn.ai/integrations/uptimerobot) |
 
 ## Setup
 

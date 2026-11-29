@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [deepseek.com](https://deepseek.com) |
 | **Authentication** | Access token |
 | **Slug** | `deepseek` |
+| **On fastn.ai** | [Embed DeepSeek in your product](https://fastn.ai/integrations/deepseek) |
 
 ## Setup
 

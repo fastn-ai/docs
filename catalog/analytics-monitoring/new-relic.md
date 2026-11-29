@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [newrelic.com](https://newrelic.com) |
 | **Authentication** | API key |
 | **Slug** | `newRelic` |
+| **On fastn.ai** | [Embed New Relic in your product](https://fastn.ai/integrations/new-relic) |
 
 ## Setup
 

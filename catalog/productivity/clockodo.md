@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [clockodo.com](https://clockodo.com) |
 | **Authentication** | API key |
 | **Slug** | `clockodo` |
+| **On fastn.ai** | [Embed clockodo in your product](https://fastn.ai/integrations/clockodo) |
 
 ## Setup
 

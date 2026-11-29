@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [resend.com](https://resend.com) |
 | **Authentication** | Access token |
 | **Slug** | `resend` |
+| **On fastn.ai** | [Embed Resend in your product](https://fastn.ai/integrations/resend) |
 
 ## Setup
 

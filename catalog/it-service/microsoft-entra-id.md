@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [graph.microsoft.com](https://graph.microsoft.com) |
 | **Authentication** | OAuth 2.0 |
 | **Slug** | `microsoftEntraId` |
+| **On fastn.ai** | [Embed Microsoft Entra ID in your product](https://fastn.ai/integrations/azure-active-directory) |
 
 ## Setup guide
 This guide shows you how to register your own Microsoft Entra ID app for Microsoft Graph and add it to Fastn, so your customers sign in to Microsoft Entra ID through your app.

@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [breezy.hr](https://breezy.hr) |
 | **Authentication** | Email and password |
 | **Slug** | `breezyhr` |
+| **On fastn.ai** | [Embed Breezy HR in your product](https://fastn.ai/integrations/breezy-hr) |
 
 ## Setup
 

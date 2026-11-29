@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [emailable.com](https://emailable.com) |
 | **Authentication** | API key, OAuth 2.0 |
 | **Slug** | `emailable` |
+| **On fastn.ai** | [Embed Emailable in your product](https://fastn.ai/integrations/emailable) |
 
 ## Setup
 

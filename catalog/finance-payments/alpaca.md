@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [alpaca.markets](https://alpaca.markets) |
 | **Authentication** | API key, OAuth 2.0 |
 | **Slug** | `alpaca` |
+| **On fastn.ai** | [Embed Alpaca in your product](https://fastn.ai/integrations/alpaca) |
 
 ## Setup
 

@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [leadmaster.com](https://leadmaster.com) |
 | **Authentication** | Username, password and company ID |
 | **Slug** | `leadMaster` |
+| **On fastn.ai** | [Embed LeadMaster in your product](https://fastn.ai/integrations/leadmaster) |
 
 ## Setup
 

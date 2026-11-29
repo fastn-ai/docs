@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [netlify.com](https://netlify.com) |
 | **Authentication** | Access token |
 | **Slug** | `netlify` |
+| **On fastn.ai** | [Embed Netlify in your product](https://fastn.ai/integrations/netlify) |
 
 ## Setup
 

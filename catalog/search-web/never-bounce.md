@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [neverbounce.com](https://neverbounce.com) |
 | **Authentication** | API key |
 | **Slug** | `neverBounce` |
+| **On fastn.ai** | [Embed NeverBounce in your product](https://fastn.ai/integrations/neverbounce) |
 
 ## Setup
 

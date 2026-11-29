@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [splunk.com](https://splunk.com) |
 | **Authentication** | Host and access token |
 | **Slug** | `splunk` |
+| **On fastn.ai** | [Embed Splunk in your product](https://fastn.ai/integrations/splunk) |
 
 ## Setup
 

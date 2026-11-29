@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [bmc.com](https://bmc.com) |
 | **Authentication** | Host, username and password |
 | **Slug** | `bmcHelixItsm` |
+| **On fastn.ai** | [Embed BMC Helix ITSM in your product](https://fastn.ai/integrations/bmc-helix-itsm) |
 
 ## Setup guide
 This guide covers the values you need to connect BMC Helix ITSM to Fastn and how to start workflows from BMC Helix ITSM records.

@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [webflow.com](https://webflow.com) |
 | **Authentication** | OAuth 2.0 |
 | **Slug** | `webflow` |
+| **On fastn.ai** | [Embed Webflow in your product](https://fastn.ai/integrations/webflow) |
 
 ## Setup
 

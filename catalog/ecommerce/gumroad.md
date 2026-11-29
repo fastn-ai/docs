@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [gumroad.com](https://gumroad.com) |
 | **Authentication** | Access token |
 | **Slug** | `gumroad` |
+| **On fastn.ai** | [Embed Gumroad in your product](https://fastn.ai/integrations/gumroad) |
 
 ## Setup
 

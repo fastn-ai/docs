@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [cutt.ly](https://cutt.ly) |
 | **Authentication** | API key |
 | **Slug** | `cuttly` |
+| **On fastn.ai** | [Embed Cutt.ly in your product](https://fastn.ai/integrations/cutt-ly) |
 
 ## Setup
 

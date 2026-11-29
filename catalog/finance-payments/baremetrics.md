@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [baremetrics.com](https://baremetrics.com) |
 | **Authentication** | API key |
 | **Slug** | `baremetrics` |
+| **On fastn.ai** | [Embed Baremetrics in your product](https://fastn.ai/integrations/baremetrics) |
 
 ## Setup
 

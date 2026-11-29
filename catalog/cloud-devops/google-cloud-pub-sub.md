@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [cloud.google.com](https://cloud.google.com) |
 | **Authentication** | OAuth 2.0 |
 | **Slug** | `googleCloudPubSub` |
+| **On fastn.ai** | [Embed Google Cloud Pub/Sub in your product](https://fastn.ai/integrations/google-pubsub) |
 
 ## Setup
 

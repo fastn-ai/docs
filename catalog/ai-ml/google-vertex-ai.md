@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [aiplatform.googleapis.com](https://aiplatform.googleapis.com) |
 | **Authentication** | OAuth 2.0 |
 | **Slug** | `googleVertexAi` |
+| **On fastn.ai** | [Embed Google Vertex AI in your product](https://fastn.ai/integrations/google-vertex-ai) |
 
 ## Setup
 

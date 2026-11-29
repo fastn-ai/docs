@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [whatconverts.com](https://whatconverts.com) |
 | **Authentication** | API token and secret |
 | **Slug** | `whatConverts` |
+| **On fastn.ai** | [Embed WhatConverts in your product](https://fastn.ai/integrations/what-converts) |
 
 ## Setup
 

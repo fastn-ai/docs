@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [callingly.com](https://callingly.com) |
 | **Authentication** | Access token |
 | **Slug** | `callingly` |
+| **On fastn.ai** | [Embed Callingly in your product](https://fastn.ai/integrations/callingly) |
 
 ## Setup
 

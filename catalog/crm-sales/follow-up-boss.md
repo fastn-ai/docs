@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [followupboss.com](https://followupboss.com) |
 | **Authentication** | API key |
 | **Slug** | `followUpBoss` |
+| **On fastn.ai** | [Embed Follow Up Boss in your product](https://fastn.ai/integrations/follow-up-boss) |
 
 ## Setup guide
 This guide shows where to find the Follow Up Boss API key and registered system values that Fastn needs, and how to start workflows from Follow Up Boss events.

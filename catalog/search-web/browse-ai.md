@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [browse.ai](https://browse.ai) |
 | **Authentication** | API key |
 | **Slug** | `browseAi` |
+| **On fastn.ai** | [Embed Browse AI in your product](https://fastn.ai/integrations/browseai) |
 
 ## Setup
 

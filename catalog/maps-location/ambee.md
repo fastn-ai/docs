@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [getambee.com](https://getambee.com) |
 | **Authentication** | API key |
 | **Slug** | `ambee` |
+| **On fastn.ai** | [Embed Ambee in your product](https://fastn.ai/integrations/ambee) |
 
 ## Setup
 

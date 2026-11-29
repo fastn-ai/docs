@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [tavily.com](https://tavily.com) |
 | **Authentication** | Access token |
 | **Slug** | `tavily` |
+| **On fastn.ai** | [Embed Tavily in your product](https://fastn.ai/integrations/tavily) |
 
 ## Setup
 

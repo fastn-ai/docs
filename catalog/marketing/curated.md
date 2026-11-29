@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [curated.co](https://curated.co) |
 | **Authentication** | API key |
 | **Slug** | `curated` |
+| **On fastn.ai** | [Embed Curated in your product](https://fastn.ai/integrations/curated) |
 
 ## Setup
 

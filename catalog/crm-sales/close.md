@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [close.com](https://close.com) |
 | **Authentication** | API key |
 | **Slug** | `close` |
+| **On fastn.ai** | [Embed Close in your product](https://fastn.ai/integrations/close-io) |
 
 ## Setup guide
 This guide shows where to find the Close API key that Fastn uses to connect to a Close account, and how to enter it in Fastn.

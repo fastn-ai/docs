@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [emailoctopus.com](https://emailoctopus.com) |
 | **Authentication** | Access token |
 | **Slug** | `emailoctopus` |
+| **On fastn.ai** | [Embed EmailOctopus in your product](https://fastn.ai/integrations/emailoctopus) |
 
 ## Setup
 

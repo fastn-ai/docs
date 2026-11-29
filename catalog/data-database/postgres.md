@@ -12,6 +12,7 @@ hidden: true
 | **Category** | [Data and databases](README.md) |
 | **Authentication** | Host, username and password |
 | **Slug** | `postgres` |
+| **On fastn.ai** | [Embed PostgreSQL in your product](https://fastn.ai/integrations/postgresql) |
 
 ## Setup
 

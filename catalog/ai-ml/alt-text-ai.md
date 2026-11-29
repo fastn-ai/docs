@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [alttext.ai](https://alttext.ai) |
 | **Authentication** | API key |
 | **Slug** | `altTextAi` |
+| **On fastn.ai** | [Embed AltText.ai in your product](https://fastn.ai/integrations/alttext-ai) |
 
 ## Setup
 

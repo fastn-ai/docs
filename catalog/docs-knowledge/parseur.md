@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [parseur.com](https://parseur.com) |
 | **Authentication** | API key |
 | **Slug** | `parseur` |
+| **On fastn.ai** | [Embed Parseur in your product](https://fastn.ai/integrations/parseur) |
 
 ## Setup
 

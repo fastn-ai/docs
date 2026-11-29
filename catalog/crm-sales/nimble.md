@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [nimble.com](https://nimble.com) |
 | **Authentication** | Access token |
 | **Slug** | `nimble` |
+| **On fastn.ai** | [Embed Nimble in your product](https://fastn.ai/integrations/nimble-crm) |
 
 ## Setup
 

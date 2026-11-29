@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [openai.com](https://openai.com) |
 | **Authentication** | Access token |
 | **Slug** | `openai` |
+| **On fastn.ai** | [Embed OpenAI in your product](https://fastn.ai/integrations/open-ai) |
 
 ## Setup
 

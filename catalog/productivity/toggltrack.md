@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [toggl.com](https://toggl.com) |
 | **Authentication** | Username and password |
 | **Slug** | `toggltrack` |
+| **On fastn.ai** | [Embed Toggl Track in your product](https://fastn.ai/integrations/toggl) |
 
 ## Setup
 

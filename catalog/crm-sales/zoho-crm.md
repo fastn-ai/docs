@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [zoho.com](https://zoho.com) |
 | **Authentication** | OAuth 2.0 |
 | **Slug** | `zohoCrm` |
+| **On fastn.ai** | [Embed Zoho CRM in your product](https://fastn.ai/integrations/zoho-crm) |
 
 ## Setup guide
 This guide shows you how to register your own Zoho CRM OAuth client in the Zoho API Console and add it to Fastn, so your customers sign in to Zoho CRM through your app.

@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [mistral.ai](https://mistral.ai) |
 | **Authentication** | Access token |
 | **Slug** | `mistralai` |
+| **On fastn.ai** | [Embed Mistral AI in your product](https://fastn.ai/integrations/mistral-ai) |
 
 ## Setup
 

@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [respond.io](https://respond.io) |
 | **Authentication** | Access token |
 | **Slug** | `respondio` |
+| **On fastn.ai** | [Embed respond.io in your product](https://fastn.ai/integrations/respond-io) |
 
 ## Setup
 

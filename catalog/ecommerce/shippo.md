@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [goshippo.com](https://goshippo.com) |
 | **Authentication** | API token |
 | **Slug** | `shippo` |
+| **On fastn.ai** | [Embed Shippo in your product](https://fastn.ai/integrations/shippo) |
 
 ## Setup
 

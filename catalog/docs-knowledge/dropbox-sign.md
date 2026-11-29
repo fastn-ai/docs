@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [hellosign.com](https://hellosign.com) |
 | **Authentication** | Username and password |
 | **Slug** | `dropboxSign` |
+| **On fastn.ai** | [Embed Dropbox Sign in your product](https://fastn.ai/integrations/dropbox-sign) |
 
 ## Setup
 

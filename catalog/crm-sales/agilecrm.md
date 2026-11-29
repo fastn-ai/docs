@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [agilecrm.com](https://agilecrm.com) |
 | **Authentication** | Domain, email and API key |
 | **Slug** | `agilecrm` |
+| **On fastn.ai** | [Embed Agile CRM in your product](https://fastn.ai/integrations/agile-crm) |
 
 ## Setup
 

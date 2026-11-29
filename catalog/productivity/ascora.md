@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [ascora.com.au](https://ascora.com.au) |
 | **Authentication** | API key |
 | **Slug** | `ascora` |
+| **On fastn.ai** | [Embed Ascora in your product](https://fastn.ai/integrations/ascora) |
 
 ## Setup
 

@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [pingdom.com](https://pingdom.com) |
 | **Authentication** | API key |
 | **Slug** | `pingdom` |
+| **On fastn.ai** | [Embed Pingdom in your product](https://fastn.ai/integrations/pingdom) |
 
 ## Setup
 

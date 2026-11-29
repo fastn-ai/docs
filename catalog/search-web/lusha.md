@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [lusha.com](https://lusha.com) |
 | **Authentication** | API key |
 | **Slug** | `lusha` |
+| **On fastn.ai** | [Embed Lusha in your product](https://fastn.ai/integrations/lusha-connect) |
 
 ## Setup
 
