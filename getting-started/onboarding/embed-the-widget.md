@@ -117,9 +117,23 @@ See [Call a webhook trigger](../../operate/triggers/using-a-webhook-trigger.md).
 
 ### In the onboarding
 
-Setup step 3, **Set up the widget**, is yours. Make the widget match your product with **Customize it in** your AI tool, or **Or change it in the widget builder**. Then, under **Who adds it to** your product, choose **I'll add it**, **My developer**, or **My AI tool**. It is done once the widget loads in your product or a customer connects through it, and earns 5 AI credits.
+Setup step 3, **Set up the widget**, opens **Your widget, inside** your product: a live preview of what your customers see.
 
-The going-live item **Add the widget to** your product is your developer's. It has **Preview the widget**, **Open the widget builder**, and **Send to your developer**, which copies a link to the page, then parts 1 to 4 above with their code. The API key it creates is a live, full-access key with identity verification required, not the **Embed backend** preset described in part 1. It shows "Widget found" once the widget loads on your domain, and earns no AI credits.
+1. Make the widget match your product. Click **Customize it in** your AI tool to change its look, which apps it lists and its text from your AI tool, or click **Or change it in the widget builder**.
+2. Under **Who adds it to** your product, choose one:
+   * **I'll add it**: an API key, two backend calls and one iframe. About 15 minutes.
+   * **My developer**: Fastn invites them to your account with the Developer role, and they get the steps ready to copy.
+   * **My AI tool**: your AI tool adds the widget to your product's code. Uses no AI credits.
+
+<figure><img src="../../.gitbook/assets/screens/onboarding-set-up-widget.png" alt="Customize it in Claude and Or change it in the widget builder, then Who adds it to Acme with three choices: I'll add it, selected, My developer, and My AI tool. Below, Next: Go live."><figcaption>Choose who adds the widget to your product.</figcaption></figure>
+
+The step is done once the widget loads in your product or a customer connects through it, and earns 5 AI credits.
+
+The going-live item **Add the widget to** your product is your developer's page. It has **Preview the widget**, **Open the widget builder**, **Send to your developer** (copies a link to the page) and **Embedding guide**, then parts 1 to 4 above with their code. **Create a live API key** makes a live, full-access key with identity verification required, not the **Embed backend** preset described in part 1. Its secret shows once.
+
+<figure><img src="../../.gitbook/assets/screens/onboarding-add-widget-developer.png" alt="Add the widget to Acme: four parts, once. Create an API key, In fastn, with a Create a live API key button. Then Register each customer (Backend, once each), Get an embed token (Backend, each sign-in) and Add the iframe to your page (Frontend, once)."><figcaption>Your developer's page: four parts, each done once.</figcaption></figure>
+
+The item ticks when the widget loads on a page of your product, not in the preview, and shows "Widget found". It earns no AI credits.
 
 ### Related docs
 
