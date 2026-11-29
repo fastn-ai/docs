@@ -13,6 +13,7 @@
   * [Platform tour](getting-started/platform-tour.md)
 * [Architecture](getting-started/architecture.md)
 * [Set up Fastn](getting-started/onboarding/README.md)
+  * [Check your product](getting-started/onboarding/check-your-product.md)
   * [Pick your integrations](getting-started/onboarding/choose-integrations.md)
   * [Set up and add the widget](getting-started/onboarding/embed-the-widget.md)
   * [Your first customer connects](getting-started/onboarding/customers-connect-and-customize.md)
@@ -22,6 +23,7 @@
     * [Service use cases](getting-started/onboarding/use-cases/service.md)
     * [Commerce use cases](getting-started/onboarding/use-cases/commerce.md)
     * [ERP use cases](getting-started/onboarding/use-cases/erp.md)
+  * [Build an integration](getting-started/onboarding/build-an-integration.md)
   * [Set up your organization](tutorials/saas-admin/setting-up-your-organization.md)
 
 ## How-to guides

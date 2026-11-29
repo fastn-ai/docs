@@ -1,5 +1,5 @@
 ---
-description: The going-live item Your first customer connects. Customers connect their own accounts in the widget and adjust each integration; you try it once as a test customer.
+description: Going-live item. Connect an app in your product as a test customer, the way your customers will.
 layout:
   width: default
   title:
@@ -16,9 +16,42 @@ layout:
 
 # Your first customer connects
 
-Your customers connect their own accounts in the widget and adjust each integration to how they work. Integrations then run for each customer with that customer's own connections and settings.
+## Overview
 
-**Required to go live.** Each customer adjusts an integration's mappings and filters to fit their own data. Doing this once yourself, as a test customer inside your product, checks your product, the widget, the connection, and the workflow together.
+This guide explains how to complete the going-live item **Your first customer connects**.
+
+You open your product as a test customer and connect an app in the widget, the way your customers will. It checks your product, the widget, the connection and the integration together. Fastn counts you as live when a customer connects.
+
+## Before you start
+
+Before you connect as your first customer, ensure:
+
+* The widget is in your product. See [Add the widget to your product](embed-the-widget.md#add-the-widget-to-your-product).
+* You can sign in to your product as a test customer, and to an account in one of the apps you picked.
+
+## Connect as your first customer
+
+1. On the onboarding page, open **Your first customer connects**.
+
+   **You should see:** **Try it as your first customer**.
+
+2. Click **Open** your product, and sign in as a test customer where the widget is embedded.
+3. In the widget, click **Connect** on one of the apps you picked, then sign in to it on the app's own page and approve access.
+4. Customize it the way your customers will: what syncs, and which fields. Click **Save**.
+
+   **You should see:** each event from your product under **Live in** your product on the onboarding page: widget loaded, connected, customized and first run.
+
+   <figure><img src="../../.gitbook/assets/screens/onboarding-first-customer.png" alt="Try it as your first customer: three steps in Acme as a test customer, an Open Acme button, and below it Live in Acme, 1 customer connected, with the event cin8 connected Cin7 Core, signed in on Cin7 Core's own page."><figcaption>Each real event from your product appears under <strong>Live in</strong> your product.</figcaption></figure>
+
+5. Click **Finish**. It unlocks once a customer connects.
+
+{% hint style="info" %}
+If the customer can't run integrations, check that it's active. A customer in **Pending admin activation** can't run integrations until an admin activates it. See [Customers](../../operate/customers.md).
+{% endhint %}
+
+## About customer connections
+
+Each customer connects their own accounts in the widget, and adjusts each integration to how they work. Integrations then run for each customer with that customer's own connections and settings.
 
 ### What it's made of
 
@@ -57,18 +90,8 @@ Your customers connect their own accounts in the widget and adjust each integrat
 * **The widget assistant** opens from the sparkle button at the bottom right of the widget (**Ask the assistant**). It can add or remove fields, narrow which records sync, fix field pairings, and change direction. It can't add an app you don't offer, re-sync old records, change the schedule, or add custom logic.
 * **Limits.** Customers share your plan's limits. Change one customer's in **Settings** → **Billing** → **Customize customer limits**.
 
-### In the onboarding
+## See also
 
-The going-live item **Your first customer connects** opens **Try it as your first customer**:
-
-1. Click **Open** your product, and sign in as a test customer where the widget is embedded.
-2. In the widget, connect one of the apps you picked in [setup step 2](choose-integrations.md), and sign in to it.
-3. Customize it the way your customers will: what syncs, and the fields. Save.
-
-<figure><img src="../../.gitbook/assets/screens/onboarding-first-customer.png" alt="Try it as your first customer: three steps in Acme as a test customer, an Open Acme button, and below it Live in Acme, 1 customer connected, with the event cin8 connected Cin7 Core, signed in on Cin7 Core's own page."><figcaption>Each real event from your product appears under <strong>Live in</strong> your product.</figcaption></figure>
-
-Onboarding lists each real event from your product (widget loaded, connected, customized, first run) and unlocks **Finish** on the first customer connection. This item earns no AI credits.
-
-### Related docs
-
-[Customers](../../operate/customers.md) · [Manage customers](../../tutorials/saas-admin/managing-customers.md) · [Connection statuses](../../build/connections/statuses.md) · [Customize an integration](../../tutorials/end-user/customizing-your-integrations.md) · [Extend a pre-built integration](../../tutorials/end-user/extending-a-prebuilt-integration.md) · [Get alerted](../../tutorials/end-user/getting-alerted.md) · [Troubleshooting](../../operate/troubleshooting.md)
+* [Connect your product](connect-your-product.md) and [Build an integration](build-an-integration.md): the optional going-live items.
+* [Customize an integration](../../tutorials/end-user/customizing-your-integrations.md): what your customers see.
+* [Manage customers](../../tutorials/saas-admin/managing-customers.md) · [Connection statuses](../../build/connections/statuses.md) · [Troubleshooting](../../operate/troubleshooting.md)
