@@ -17,6 +17,7 @@
   * [Set up and add the widget](getting-started/onboarding/embed-the-widget.md)
   * [Your first customer connects](getting-started/onboarding/customers-connect-and-customize.md)
   * [Connect your product](getting-started/onboarding/connect-your-product.md)
+    * [Get your product ready to connect](getting-started/onboarding/get-your-product-ready-to-connect.md)
     * [CRM use cases](getting-started/onboarding/use-cases/crm.md)
     * [Service use cases](getting-started/onboarding/use-cases/service.md)
     * [Commerce use cases](getting-started/onboarding/use-cases/commerce.md)

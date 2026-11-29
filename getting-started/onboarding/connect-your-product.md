@@ -101,13 +101,33 @@ During onboarding, Fastn researches your product and shows what it found: what i
 * **Import:** bring in a connector from another Fastn workspace.
 * **Request:** Fastn's team builds it for you.
 
-Private API? Build it from your AI tool or by hand, and add your webhooks so your events reach Fastn. No API at all? Use your database, file transfer or an MCP server.
+Private API? Upload its OpenAPI file, or build it from your AI tool or by hand, and add your webhooks so your events reach Fastn. No API or webhooks at all? Your AI coding tool can build them in your product's code: see [Get your product ready to connect](get-your-product-ready-to-connect.md). Or connect through your database, file transfer or an MCP server.
 
 ### 2. Test, publish and register
 
 1. **Test:** connect your own test account and run each action until it shows **Live tested**.
 2. **Publish:** publish the connector to Live. Go to **Integrations → Connectors**, open your connector, and on **Overview → Versions** click **Publish to live**. Customers only run the Live version.
 3. **Register:** add it as your [product connector](../../manage/saas-connectors.md), so your customers can connect to it. Go to **Build → Connect your product**, click **Connect your product**, pick your connector, add its connection scopes, then click **Add connector**.
+
+## In the onboarding
+
+Connecting your product is the optional going-live item **Connect** followed by your product's name. An admin does it.
+
+1. On the onboarding page, click **Open** next to **Connect** your product. Fastn checks whether it already has a connector for your product. If it does, there's nothing to build.
+2. If Fastn has no API docs for your product, it asks **How should fastn connect to** your product? first. Pick what you have today, then click **Continue**:
+   * **We have an API**: paste a docs link, or upload an OpenAPI file if the API isn't public. Fastn builds the connector from it.
+   * **We have nothing yet**: Fastn gives you a prompt that has your AI coding tool build the bare minimum in your product's code. See [Get your product ready to connect](get-your-product-ready-to-connect.md).
+   * **Connect to our database or files instead**: Fastn reads the data directly through a database or SFTP connection, with no code. Good for syncing data out; real-time events and writing back need an API or webhooks.
+
+   Not sure? **Talk to us** emails the Fastn team.
+
+   <figure><img src="../../.gitbook/assets/screens/onboarding-how-should-fastn-connect.png" alt="How should fastn connect to Osano? Three choices: We have an API, We have nothing yet, and Connect to our database or files instead. Below: Not sure? Talk to us, Other ways to connect, Do it later, and a Choose an option button."><figcaption>When Fastn has no API docs for your product, it asks what you have.</figcaption></figure>
+3. Choose who builds the connector:
+   * **Your AI tool** (recommended): Claude, ChatGPT, Gemini, Cursor and more. About 25 minutes, and no Fastn AI credits.
+   * **The Fastn agent**: does it for you, using Fastn AI credits. On Scale and Enterprise. On Launch, this option reads **Upgrade to use the fastn agent**.
+   * **Start small**: the Fastn agent builds two actions now, and the rest later. Also on Scale and Enterprise.
+
+**Do it later** leaves the item for later. It earns no Fastn AI credits.
 
 ## Common questions
 
@@ -121,7 +141,7 @@ No. Pull works with your API alone. Webhooks make it instant.
 
 ### What if my API is private, or I don't have one?
 
-Build the connector from your AI tool or by hand. Without an API, connect through your database, file transfer or an MCP server.
+For a private API, upload its OpenAPI file, or build the connector from your AI tool or by hand. With no API or webhooks at all, your AI coding tool can add them to your product's code: see [Get your product ready to connect](get-your-product-ready-to-connect.md). You can also connect through your database, file transfer or an MCP server.
 
 ### Can each of my customers use a different system?
 
