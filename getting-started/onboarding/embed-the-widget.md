@@ -119,7 +119,7 @@ See [Call a webhook trigger](../../operate/triggers/using-a-webhook-trigger.md).
 
 Setup step 3, **Set up the widget**, opens **Your widget, inside** your product: a live preview of what your customers see.
 
-1. Make the widget match your product. Click **Customize it in** your AI tool to change its look, which apps it lists and its text from your AI tool, or click **Or change it in the widget builder**.
+1. Make the widget match your product. Click **Customize it in** your AI tool to match your brand, change what the widget shows and says, or build your own layout from a screenshot or a design. Or click **Or change it in the widget builder**.
 2. Under **Who adds it to** your product, choose one:
    * **I'll add it**: an API key, two backend calls and one iframe. About 15 minutes.
    * **My developer**: Fastn invites them to your account with the Developer role, and they get the steps ready to copy.
