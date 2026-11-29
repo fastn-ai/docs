@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [leexi.ai](https://leexi.ai) |
 | **Authentication** | Username and password |
 | **Slug** | `leexi` |
+| **On fastn.ai** | [Embed Leexi in your product](https://fastn.ai/integrations/leexi) |
 
 ## Setup
 

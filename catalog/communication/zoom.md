@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [zoom.us](https://zoom.us) |
 | **Authentication** | OAuth 2.0 |
 | **Slug** | `zoom` |
+| **On fastn.ai** | [Embed Zoom in your product](https://fastn.ai/integrations/zoom) |
 
 ## Setup
 

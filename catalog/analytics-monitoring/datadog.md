@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [datadoghq.com](https://datadoghq.com) |
 | **Authentication** | API key and application key |
 | **Slug** | `datadog` |
+| **On fastn.ai** | [Embed Datadog in your product](https://fastn.ai/integrations/datadog) |
 
 ## Setup
 

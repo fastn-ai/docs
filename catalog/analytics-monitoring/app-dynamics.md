@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [appdynamics.com](https://appdynamics.com) |
 | **Authentication** | Controller host, client ID and secret |
 | **Slug** | `appDynamics` |
+| **On fastn.ai** | [Embed AppDynamics in your product](https://fastn.ai/integrations/appdynamics) |
 
 ## Setup
 

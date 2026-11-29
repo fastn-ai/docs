@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [apollo.io](https://apollo.io) |
 | **Authentication** | API key, OAuth 2.0 |
 | **Slug** | `apollo` |
+| **On fastn.ai** | [Embed Apollo in your product](https://fastn.ai/integrations/apollo) |
 
 ## Setup
 

@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [todoist.com](https://todoist.com) |
 | **Authentication** | Access token |
 | **Slug** | `todoist` |
+| **On fastn.ai** | [Embed Todoist in your product](https://fastn.ai/integrations/todoist) |
 
 ## Setup
 

@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [lob.com](https://lob.com) |
 | **Authentication** | Username and password |
 | **Slug** | `lob` |
+| **On fastn.ai** | [Embed Lob in your product](https://fastn.ai/integrations/lob) |
 
 ## Setup
 

@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [avoma.com](https://avoma.com) |
 | **Authentication** | Access token |
 | **Slug** | `avoma` |
+| **On fastn.ai** | [Embed Avoma in your product](https://fastn.ai/integrations/avoma) |
 
 ## Setup
 

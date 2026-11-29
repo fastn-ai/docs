@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [openrouter.ai](https://openrouter.ai) |
 | **Authentication** | Access token |
 | **Slug** | `openrouter` |
+| **On fastn.ai** | [Embed OpenRouter in your product](https://fastn.ai/integrations/openrouter) |
 
 ## Setup
 

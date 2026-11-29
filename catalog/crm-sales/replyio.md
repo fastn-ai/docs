@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [reply.io](https://reply.io) |
 | **Authentication** | API key |
 | **Slug** | `replyio` |
+| **On fastn.ai** | [Embed Reply.io in your product](https://fastn.ai/integrations/reply-io) |
 
 ## Setup guide
 This guide shows you where to find the Reply.io API key that Fastn needs to connect a Reply.io account.

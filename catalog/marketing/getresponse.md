@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [getresponse.com](https://getresponse.com) |
 | **Authentication** | API key |
 | **Slug** | `getresponse` |
+| **On fastn.ai** | [Embed GetResponse in your product](https://fastn.ai/integrations/getresponse) |
 
 ## Setup
 

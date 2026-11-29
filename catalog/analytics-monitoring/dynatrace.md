@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [dynatrace.com](https://dynatrace.com) |
 | **Authentication** | Environment URL and API token |
 | **Slug** | `dynatrace` |
+| **On fastn.ai** | [Embed Dynatrace in your product](https://fastn.ai/integrations/dynatrace) |
 
 ## Setup
 

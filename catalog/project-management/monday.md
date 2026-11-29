@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [monday.com](https://monday.com) |
 | **Authentication** | Access token |
 | **Slug** | `monday` |
+| **On fastn.ai** | [Embed monday.com in your product](https://fastn.ai/integrations/monday) |
 
 ## Setup
 

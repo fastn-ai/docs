@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [contactout.com](https://contactout.com) |
 | **Authentication** | API key |
 | **Slug** | `contactout` |
+| **On fastn.ai** | [Embed ContactOut in your product](https://fastn.ai/integrations/contactout) |
 
 ## Setup
 

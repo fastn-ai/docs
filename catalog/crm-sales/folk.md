@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [folk.app](https://folk.app) |
 | **Authentication** | Access token |
 | **Slug** | `folk` |
+| **On fastn.ai** | [Embed folk in your product](https://fastn.ai/integrations/folk) |
 
 ## Setup
 

@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [pdfmonkey.io](https://pdfmonkey.io) |
 | **Authentication** | Access token |
 | **Slug** | `pdfmonkey` |
+| **On fastn.ai** | [Embed PDFMonkey in your product](https://fastn.ai/integrations/pdfmonkey) |
 
 ## Setup
 

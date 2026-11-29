@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [detrack.com](https://detrack.com) |
 | **Authentication** | API key |
 | **Slug** | `detrack` |
+| **On fastn.ai** | [Embed Detrack in your product](https://fastn.ai/integrations/detrack) |
 
 ## Setup guide
 This guide covers where to find the Detrack API key that Fastn uses to connect, and how to start workflows from Detrack job status events.

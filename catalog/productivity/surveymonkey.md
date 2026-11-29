@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [surveymonkey.com](https://surveymonkey.com) |
 | **Authentication** | Access token |
 | **Slug** | `surveymonkey` |
+| **On fastn.ai** | [Embed SurveyMonkey in your product](https://fastn.ai/integrations/surveymonkey) |
 
 ## Setup
 

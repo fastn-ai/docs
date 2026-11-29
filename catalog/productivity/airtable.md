@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [airtable.com](https://airtable.com) |
 | **Authentication** | Access token, OAuth 2.0 |
 | **Slug** | `airtable` |
+| **On fastn.ai** | [Embed Airtable in your product](https://fastn.ai/integrations/airtable) |
 
 ## Setup
 

@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [demio.com](https://demio.com) |
 | **Authentication** | API key and secret |
 | **Slug** | `demio` |
+| **On fastn.ai** | [Embed Demio in your product](https://fastn.ai/integrations/demio) |
 
 ## Setup
 

@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [people.zoho.com](https://people.zoho.com) |
 | **Authentication** | OAuth 2.0 |
 | **Slug** | `zohoPeople` |
+| **On fastn.ai** | [Embed Zoho People in your product](https://fastn.ai/integrations/zoho-people) |
 
 ## Setup
 

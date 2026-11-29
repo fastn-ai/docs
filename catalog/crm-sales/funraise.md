@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [funraise.io](https://funraise.io) |
 | **Authentication** | API key |
 | **Slug** | `funraise` |
+| **On fastn.ai** | [Embed Funraise in your product](https://fastn.ai/integrations/funraise) |
 
 ## Setup
 

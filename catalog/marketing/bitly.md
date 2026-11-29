@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [bitly.com](https://bitly.com) |
 | **Authentication** | Access token |
 | **Slug** | `bitly` |
+| **On fastn.ai** | [Embed Bitly in your product](https://fastn.ai/integrations/bitly) |
 
 ## Setup
 

@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [airparser.com](https://airparser.com) |
 | **Authentication** | API key |
 | **Slug** | `airparser` |
+| **On fastn.ai** | [Embed Airparser in your product](https://fastn.ai/integrations/airparser) |
 
 ## Setup
 

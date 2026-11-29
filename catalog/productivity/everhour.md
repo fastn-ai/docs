@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [everhour.com](https://everhour.com) |
 | **Authentication** | API key |
 | **Slug** | `everhour` |
+| **On fastn.ai** | [Embed Everhour in your product](https://fastn.ai/integrations/everhour) |
 
 ## Setup
 

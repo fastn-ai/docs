@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [posthog.com](https://posthog.com) |
 | **Authentication** | API key |
 | **Slug** | `posthog` |
+| **On fastn.ai** | [Embed PostHog in your product](https://fastn.ai/integrations/posthog) |
 
 ## Setup
 

@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [agiled.app](https://agiled.app) |
 | **Authentication** | API token |
 | **Slug** | `agiled` |
+| **On fastn.ai** | [Embed Agiled in your product](https://fastn.ai/integrations/agiled) |
 
 ## Setup guide
 This guide shows you where to find the Agiled API token that Fastn needs to connect an Agiled workspace, and how to start workflows from Agiled events.

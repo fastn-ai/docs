@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [hn.algolia.com](https://hn.algolia.com) |
 | **Authentication** | No sign-in needed |
 | **Slug** | `hackernews` |
+| **On fastn.ai** | [Embed Hacker News in your product](https://fastn.ai/integrations/hacker-news) |
 
 ## Setup
 

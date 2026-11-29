@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [livechat.com](https://livechat.com) |
 | **Authentication** | Username and password |
 | **Slug** | `livechat` |
+| **On fastn.ai** | [Embed LiveChat in your product](https://fastn.ai/integrations/livechat) |
 
 ## Setup
 

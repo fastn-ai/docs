@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [zoho.com](https://zoho.com) |
 | **Authentication** | OAuth 2.0 |
 | **Slug** | `zohoCreator` |
+| **On fastn.ai** | [Embed Zoho Creator in your product](https://fastn.ai/integrations/zoho-creator) |
 
 ## Setup
 

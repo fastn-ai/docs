@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [elevenlabs.io](https://elevenlabs.io) |
 | **Authentication** | API key |
 | **Slug** | `elevenlabs` |
+| **On fastn.ai** | [Embed ElevenLabs in your product](https://fastn.ai/integrations/elevenlabs) |
 
 ## Setup
 

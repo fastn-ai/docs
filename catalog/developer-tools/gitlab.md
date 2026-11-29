@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [gitlab.com](https://gitlab.com) |
 | **Authentication** | OAuth 2.0, Personal access token |
 | **Slug** | `gitlab` |
+| **On fastn.ai** | [Embed GitLab in your product](https://fastn.ai/integrations/gitlab) |
 
 ## Setup
 

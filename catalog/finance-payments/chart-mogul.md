@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [chartmogul.com](https://chartmogul.com) |
 | **Authentication** | Username and password |
 | **Slug** | `chartMogul` |
+| **On fastn.ai** | [Embed ChartMogul in your product](https://fastn.ai/integrations/chart-mogul) |
 
 ## Setup
 

@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [hootsuite.com](https://hootsuite.com) |
 | **Authentication** | OAuth 2.0 |
 | **Slug** | `hootsuite` |
+| **On fastn.ai** | [Embed Hootsuite in your product](https://fastn.ai/integrations/hootsuite) |
 
 ## Setup
 

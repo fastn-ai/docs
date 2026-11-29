@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [docs.google.com](https://docs.google.com) |
 | **Authentication** | OAuth 2.0 |
 | **Slug** | `googleDocs` |
+| **On fastn.ai** | [Embed Google Docs in your product](https://fastn.ai/integrations/google-docs) |
 
 ## Setup
 

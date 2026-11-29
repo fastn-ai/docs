@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [graph.microsoft.com](https://graph.microsoft.com) |
 | **Authentication** | OAuth 2.0 |
 | **Slug** | `microsoftIntune` |
+| **On fastn.ai** | [Embed Microsoft Intune in your product](https://fastn.ai/integrations/microsoft-intune) |
 
 ## Setup guide
 This guide shows how to register your own Microsoft Entra app for Microsoft Intune and add it to Fastn, so your customers sign in to Intune through your app.

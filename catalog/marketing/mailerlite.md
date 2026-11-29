@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [mailerlite.com](https://mailerlite.com) |
 | **Authentication** | Access token |
 | **Slug** | `mailerlite` |
+| **On fastn.ai** | [Embed MailerLite in your product](https://fastn.ai/integrations/mailerlite) |
 
 ## Setup
 

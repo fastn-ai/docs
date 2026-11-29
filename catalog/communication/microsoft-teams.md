@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [teams.microsoft.com](https://teams.microsoft.com) |
 | **Authentication** | OAuth 2.0 |
 | **Slug** | `microsoftTeams` |
+| **On fastn.ai** | [Embed Microsoft Teams in your product](https://fastn.ai/integrations/microsoft-teams) |
 
 ## Setup
 

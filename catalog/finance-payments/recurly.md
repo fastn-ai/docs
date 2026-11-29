@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [recurly.com](https://recurly.com) |
 | **Authentication** | API key |
 | **Slug** | `recurly` |
+| **On fastn.ai** | [Embed Recurly in your product](https://fastn.ai/integrations/recurly) |
 
 ## Setup
 

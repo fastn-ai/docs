@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [clickup.com](https://clickup.com) |
 | **Authentication** | OAuth 2.0 |
 | **Slug** | `clickup` |
+| **On fastn.ai** | [Embed ClickUp in your product](https://fastn.ai/integrations/clickup) |
 
 ## Setup
 

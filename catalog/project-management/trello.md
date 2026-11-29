@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [trello.com](https://trello.com) |
 | **Authentication** | API key and token, OAuth 2.0 |
 | **Slug** | `trello` |
+| **On fastn.ai** | [Embed Trello in your product](https://fastn.ai/integrations/trello) |
 
 ## Setup
 

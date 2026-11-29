@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [codereadr.com](https://codereadr.com) |
 | **Authentication** | API key |
 | **Slug** | `codereadr` |
+| **On fastn.ai** | [Embed CodeREADr in your product](https://fastn.ai/integrations/codereadr) |
 
 ## Setup
 

@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [getharvest.com](https://getharvest.com) |
 | **Authentication** | Account ID and access token |
 | **Slug** | `harvest` |
+| **On fastn.ai** | [Embed Harvest in your product](https://fastn.ai/integrations/harvest) |
 
 ## Setup
 

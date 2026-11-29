@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [knack.com](https://knack.com) |
 | **Authentication** | Application ID and API key |
 | **Slug** | `knack` |
+| **On fastn.ai** | [Embed Knack in your product](https://fastn.ai/integrations/knack) |
 
 ## Setup
 

@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [bugherd.com](https://bugherd.com) |
 | **Authentication** | Username and password |
 | **Slug** | `bugherd` |
+| **On fastn.ai** | [Embed BugHerd in your product](https://fastn.ai/integrations/bugherd) |
 
 ## Setup
 

@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [searchconsole.googleapis.com](https://searchconsole.googleapis.com) |
 | **Authentication** | OAuth 2.0 |
 | **Slug** | `googleSearchConsole` |
+| **On fastn.ai** | [Embed Google Search Console in your product](https://fastn.ai/integrations/google-search-console) |
 
 ## Setup
 

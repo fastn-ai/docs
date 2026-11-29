@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [mixpanel.com](https://mixpanel.com) |
 | **Authentication** | Username and password |
 | **Slug** | `mixpanel` |
+| **On fastn.ai** | [Embed Mixpanel in your product](https://fastn.ai/integrations/mixpanel) |
 
 ## Setup
 

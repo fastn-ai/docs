@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [bettercontact.rocks](https://bettercontact.rocks) |
 | **Authentication** | API key |
 | **Slug** | `bettercontact` |
+| **On fastn.ai** | [Embed BetterContact in your product](https://fastn.ai/integrations/bettercontact) |
 
 ## Setup
 

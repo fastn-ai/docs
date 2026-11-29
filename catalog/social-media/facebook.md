@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [facebook.com](https://facebook.com) |
 | **Authentication** | OAuth 2.0 |
 | **Slug** | `facebook` |
+| **On fastn.ai** | [Embed Facebook in your product](https://fastn.ai/integrations/facebook) |
 
 ## Setup
 

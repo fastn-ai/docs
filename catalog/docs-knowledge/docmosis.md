@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [docmosis.com](https://docmosis.com) |
 | **Authentication** | API key |
 | **Slug** | `docmosis` |
+| **On fastn.ai** | [Embed Docmosis in your product](https://fastn.ai/integrations/docmosis) |
 
 ## Setup
 

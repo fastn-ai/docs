@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [heygen.com](https://heygen.com) |
 | **Authentication** | API key |
 | **Slug** | `heygen` |
+| **On fastn.ai** | [Embed HeyGen in your product](https://fastn.ai/integrations/heygen) |
 
 ## Setup
 

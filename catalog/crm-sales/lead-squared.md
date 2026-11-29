@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [leadsquared.com](https://leadsquared.com) |
 | **Authentication** | Access key and secret key |
 | **Slug** | `leadSquared` |
+| **On fastn.ai** | [Embed LeadSquared in your product](https://fastn.ai/integrations/leadsquared) |
 
 ## Setup
 

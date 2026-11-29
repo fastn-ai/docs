@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [littlegreenlight.com](https://littlegreenlight.com) |
 | **Authentication** | Access token, Username and password |
 | **Slug** | `littleGreenLight` |
+| **On fastn.ai** | [Embed Little Green Light in your product](https://fastn.ai/integrations/littlegreenlight) |
 
 ## Setup guide
 This guide shows where your customers find the Little Green Light (LGL) API key that Fastn uses to connect to their LGL account, and how they enter it.

@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [rollbar.com](https://rollbar.com) |
 | **Authentication** | Access token |
 | **Slug** | `rollbar` |
+| **On fastn.ai** | [Embed Rollbar in your product](https://fastn.ai/integrations/rollbar) |
 
 ## Setup
 

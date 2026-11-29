@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [vercel.com](https://vercel.com) |
 | **Authentication** | Access token |
 | **Slug** | `vercel` |
+| **On fastn.ai** | [Embed Vercel in your product](https://fastn.ai/integrations/vercel) |
 
 ## Setup
 

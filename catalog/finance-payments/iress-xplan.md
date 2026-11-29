@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [iressopen.com.au](https://iressopen.com.au) |
 | **Authentication** | API key or token |
 | **Slug** | `iressXplan` |
+| **On fastn.ai** | [Embed Iress Xplan in your product](https://fastn.ai/integrations/iress-xplan) |
 
 ## Setup
 

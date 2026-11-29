@@ -12,6 +12,7 @@ hidden: true
 | **Category** | [Search and web](README.md) |
 | **Authentication** | API key |
 | **Slug** | `parallel` |
+| **On fastn.ai** | [Embed Parallel in your product](https://fastn.ai/integrations/parallel) |
 
 ## Setup
 

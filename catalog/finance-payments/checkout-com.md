@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [checkout.com](https://checkout.com) |
 | **Authentication** | Secret key |
 | **Slug** | `checkoutCom` |
+| **On fastn.ai** | [Embed Checkout.com in your product](https://fastn.ai/integrations/checkout-com) |
 
 ## Setup
 

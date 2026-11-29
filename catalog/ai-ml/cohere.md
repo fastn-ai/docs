@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [cohere.com](https://cohere.com) |
 | **Authentication** | Access token |
 | **Slug** | `cohere` |
+| **On fastn.ai** | [Embed Cohere in your product](https://fastn.ai/integrations/cohere) |
 
 ## Setup
 

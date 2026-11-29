@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [baserow.io](https://baserow.io) |
 | **Authentication** | Database token or email and password |
 | **Slug** | `baserow` |
+| **On fastn.ai** | [Embed Baserow in your product](https://fastn.ai/integrations/baserow) |
 
 ## Setup
 

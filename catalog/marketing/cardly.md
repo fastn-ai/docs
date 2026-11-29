@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [card.ly](https://card.ly) |
 | **Authentication** | API key |
 | **Slug** | `cardly` |
+| **On fastn.ai** | [Embed Cardly in your product](https://fastn.ai/integrations/cardly) |
 
 ## Setup
 

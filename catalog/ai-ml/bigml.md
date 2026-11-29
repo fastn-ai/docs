@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [bigml.com](https://bigml.com) |
 | **Authentication** | Username and API key |
 | **Slug** | `bigml` |
+| **On fastn.ai** | [Embed BigML in your product](https://fastn.ai/integrations/bigml) |
 
 ## Setup
 

@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [clearout.io](https://clearout.io) |
 | **Authentication** | API key |
 | **Slug** | `clearout` |
+| **On fastn.ai** | [Embed Clearout in your product](https://fastn.ai/integrations/clearout) |
 
 ## Setup
 

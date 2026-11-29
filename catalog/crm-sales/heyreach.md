@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [heyreach.io](https://heyreach.io) |
 | **Authentication** | API key |
 | **Slug** | `heyreach` |
+| **On fastn.ai** | [Embed HeyReach in your product](https://fastn.ai/integrations/heyreach) |
 
 ## Setup
 

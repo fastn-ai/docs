@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [databricks.com](https://databricks.com) |
 | **Authentication** | Host and access token, OAuth 2.0 |
 | **Slug** | `databricks` |
+| **On fastn.ai** | [Embed Databricks in your product](https://fastn.ai/integrations/databricks) |
 
 ## Setup
 

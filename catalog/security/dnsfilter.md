@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [dnsfilter.com](https://dnsfilter.com) |
 | **Authentication** | Access token |
 | **Slug** | `dnsfilter` |
+| **On fastn.ai** | [Embed DNSFilter in your product](https://fastn.ai/integrations/dnsfilter) |
 
 ## Setup
 

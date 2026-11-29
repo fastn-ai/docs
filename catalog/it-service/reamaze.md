@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [reamaze.com](https://reamaze.com) |
 | **Authentication** | Username and password |
 | **Slug** | `reamaze` |
+| **On fastn.ai** | [Embed Re:amaze in your product](https://fastn.ai/integrations/re-amaze) |
 
 ## Setup
 

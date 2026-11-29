@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [meet.google.com](https://meet.google.com) |
 | **Authentication** | OAuth 2.0 |
 | **Slug** | `googleMeet` |
+| **On fastn.ai** | [Embed Google Meet in your product](https://fastn.ai/integrations/google-meet) |
 
 ## Setup
 

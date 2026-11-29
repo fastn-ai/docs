@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [stripe.com](https://stripe.com) |
 | **Authentication** | Access token |
 | **Slug** | `stripe` |
+| **On fastn.ai** | [Embed Stripe in your product](https://fastn.ai/integrations/stripe) |
 
 ## Setup
 

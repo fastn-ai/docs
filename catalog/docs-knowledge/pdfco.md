@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [pdf.co](https://pdf.co) |
 | **Authentication** | API key |
 | **Slug** | `pdfco` |
+| **On fastn.ai** | [Embed PDF.co in your product](https://fastn.ai/integrations/pdf-co) |
 
 ## Setup
 

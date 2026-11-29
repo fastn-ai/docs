@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [bannerbear.com](https://bannerbear.com) |
 | **Authentication** | API key |
 | **Slug** | `bannerbear` |
+| **On fastn.ai** | [Embed Bannerbear in your product](https://fastn.ai/integrations/bannerbear) |
 
 ## Setup
 

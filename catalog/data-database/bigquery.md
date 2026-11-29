@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [cloud.google.com](https://cloud.google.com) |
 | **Authentication** | OAuth 2.0 |
 | **Slug** | `bigquery` |
+| **On fastn.ai** | [Embed BigQuery in your product](https://fastn.ai/integrations/bigquery) |
 
 ## Setup
 

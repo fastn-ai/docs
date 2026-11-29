@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [carbone.io](https://carbone.io) |
 | **Authentication** | API key |
 | **Slug** | `carbone` |
+| **On fastn.ai** | [Embed Carbone in your product](https://fastn.ai/integrations/carbone) |
 
 ## Setup
 

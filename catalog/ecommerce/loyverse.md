@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [loyverse.com](https://loyverse.com) |
 | **Authentication** | Access token |
 | **Slug** | `loyverse` |
+| **On fastn.ai** | [Embed Loyverse in your product](https://fastn.ai/integrations/loyverse) |
 
 ## Setup
 

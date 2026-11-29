@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [deepl.com](https://deepl.com) |
 | **Authentication** | API key |
 | **Slug** | `deepl` |
+| **On fastn.ai** | [Embed DeepL in your product](https://fastn.ai/integrations/deepl) |
 
 ## Setup
 

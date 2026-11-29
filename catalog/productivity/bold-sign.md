@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [boldsign.com](https://boldsign.com) |
 | **Authentication** | OAuth 2.0 |
 | **Slug** | `boldSign` |
+| **On fastn.ai** | [Embed BoldSign in your product](https://fastn.ai/integrations/boldsign) |
 
 ## Setup
 

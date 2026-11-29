@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [partnerstack.com](https://partnerstack.com) |
 | **Authentication** | Access token |
 | **Slug** | `partnerstack` |
+| **On fastn.ai** | [Embed PartnerStack in your product](https://fastn.ai/integrations/partnerstack) |
 
 ## Setup
 

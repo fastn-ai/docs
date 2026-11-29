@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [companycam.com](https://companycam.com) |
 | **Authentication** | Access token |
 | **Slug** | `companyCam` |
+| **On fastn.ai** | [Embed CompanyCam in your product](https://fastn.ai/integrations/companycam) |
 
 ## Setup
 

@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [looker.com](https://looker.com) |
 | **Authentication** | Host, client ID and secret |
 | **Slug** | `looker` |
+| **On fastn.ai** | [Embed Looker in your product](https://fastn.ai/integrations/looker) |
 
 ## Setup
 

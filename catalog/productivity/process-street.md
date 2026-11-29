@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [process.st](https://process.st) |
 | **Authentication** | API key |
 | **Slug** | `processStreet` |
+| **On fastn.ai** | [Embed Process Street in your product](https://fastn.ai/integrations/process-street) |
 
 ## Setup
 

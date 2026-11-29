@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [ecologi.com](https://ecologi.com) |
 | **Authentication** | Access token |
 | **Slug** | `ecologi` |
+| **On fastn.ai** | [Embed Ecologi in your product](https://fastn.ai/integrations/ecologi) |
 
 ## Setup
 

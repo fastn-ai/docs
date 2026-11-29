@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [crowdin.com](https://crowdin.com) |
 | **Authentication** | API key |
 | **Slug** | `crowdin` |
+| **On fastn.ai** | [Embed Crowdin in your product](https://fastn.ai/integrations/crowdin) |
 
 ## Setup
 

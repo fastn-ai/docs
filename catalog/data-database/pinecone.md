@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [pinecone.io](https://pinecone.io) |
 | **Authentication** | API key |
 | **Slug** | `pinecone` |
+| **On fastn.ai** | [Embed Pinecone in your product](https://fastn.ai/integrations/pinecone) |
 
 ## Setup
 

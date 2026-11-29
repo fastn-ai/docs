@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [bitbucket.org](https://bitbucket.org) |
 | **Authentication** | OAuth 2.0, Username and password |
 | **Slug** | `bitbucket` |
+| **On fastn.ai** | [Embed Bitbucket in your product](https://fastn.ai/integrations/bitbucket) |
 
 ## Setup
 

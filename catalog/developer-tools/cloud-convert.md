@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [cloudconvert.com](https://cloudconvert.com) |
 | **Authentication** | Access token |
 | **Slug** | `cloudConvert` |
+| **On fastn.ai** | [Embed CloudConvert in your product](https://fastn.ai/integrations/cloudconvert) |
 
 ## Setup
 

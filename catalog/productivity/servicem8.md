@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [servicem8.com](https://servicem8.com) |
 | **Authentication** | API key, Username and password |
 | **Slug** | `servicem8` |
+| **On fastn.ai** | [Embed ServiceM8 in your product](https://fastn.ai/integrations/servicem8) |
 
 ## Setup
 

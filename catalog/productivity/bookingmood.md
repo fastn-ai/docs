@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [bookingmood.com](https://bookingmood.com) |
 | **Authentication** | Access token |
 | **Slug** | `bookingmood` |
+| **On fastn.ai** | [Embed Bookingmood in your product](https://fastn.ai/integrations/bookingmood) |
 
 ## Setup
 

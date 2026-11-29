@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [aha.io](https://aha.io) |
 | **Authentication** | Access token |
 | **Slug** | `aha` |
+| **On fastn.ai** | [Embed Aha! in your product](https://fastn.ai/integrations/aha) |
 
 ## Setup
 

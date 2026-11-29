@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [xero.com](https://xero.com) |
 | **Authentication** | OAuth 2.0 |
 | **Slug** | `xero` |
+| **On fastn.ai** | [Embed Xero in your product](https://fastn.ai/integrations/xero) |
 
 ## Setup
 

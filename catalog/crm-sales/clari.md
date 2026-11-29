@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [clari.com](https://clari.com) |
 | **Authentication** | API key |
 | **Slug** | `clari` |
+| **On fastn.ai** | [Embed Clari in your product](https://fastn.ai/integrations/clari) |
 
 ## Setup
 

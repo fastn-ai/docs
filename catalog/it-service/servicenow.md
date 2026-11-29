@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [servicenow.com](https://servicenow.com) |
 | **Authentication** | Instance URL, username and password |
 | **Slug** | `servicenow` |
+| **On fastn.ai** | [Embed ServiceNow in your product](https://fastn.ai/integrations/servicenow) |
 
 ## Setup guide
 This guide explains which ServiceNow values Fastn asks for when you connect, and where to find each one in your ServiceNow instance.

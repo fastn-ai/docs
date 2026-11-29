@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [diffbot.com](https://diffbot.com) |
 | **Authentication** | API token |
 | **Slug** | `diffbot` |
+| **On fastn.ai** | [Embed Diffbot in your product](https://fastn.ai/integrations/diffbot) |
 
 ## Setup
 

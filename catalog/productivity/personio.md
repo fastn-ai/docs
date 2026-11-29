@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [personio.de](https://personio.de) |
 | **Authentication** | OAuth 2.0 |
 | **Slug** | `personio` |
+| **On fastn.ai** | [Embed Personio in your product](https://fastn.ai/integrations/personio) |
 
 ## Setup
 

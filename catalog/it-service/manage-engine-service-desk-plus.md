@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [manageengine.com](https://manageengine.com) |
 | **Authentication** | OAuth 2.0 |
 | **Slug** | `manageEngineServiceDeskPlus` |
+| **On fastn.ai** | [Embed ManageEngine ServiceDesk Plus in your product](https://fastn.ai/integrations/servicedesk-plus) |
 
 ## Setup
 

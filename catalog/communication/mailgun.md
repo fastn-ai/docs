@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [mailgun.com](https://mailgun.com) |
 | **Authentication** | Username and password |
 | **Slug** | `mailgun` |
+| **On fastn.ai** | [Embed Mailgun in your product](https://fastn.ai/integrations/mailgun) |
 
 ## Setup
 

@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [graph.microsoft.com](https://graph.microsoft.com) |
 | **Authentication** | OAuth 2.0 |
 | **Slug** | `microsoftExcel` |
+| **On fastn.ai** | [Embed Microsoft Excel in your product](https://fastn.ai/integrations/excel) |
 
 ## Setup
 

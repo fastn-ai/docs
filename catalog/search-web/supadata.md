@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [supadata.ai](https://supadata.ai) |
 | **Authentication** | API key |
 | **Slug** | `supadata` |
+| **On fastn.ai** | [Embed Supadata in your product](https://fastn.ai/integrations/supadata) |
 
 ## Setup
 

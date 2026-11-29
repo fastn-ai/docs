@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [salesforce.com](https://salesforce.com) |
 | **Authentication** | OAuth 2.0 |
 | **Slug** | `vlocity` |
+| **On fastn.ai** | [Embed Vlocity in your product](https://fastn.ai/integrations/vlocity) |
 
 ## Setup
 

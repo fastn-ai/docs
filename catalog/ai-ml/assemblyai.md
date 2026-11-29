@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [assemblyai.com](https://assemblyai.com) |
 | **Authentication** | API key |
 | **Slug** | `assemblyai` |
+| **On fastn.ai** | [Embed AssemblyAI in your product](https://fastn.ai/integrations/assemblyai) |
 
 ## Setup
 

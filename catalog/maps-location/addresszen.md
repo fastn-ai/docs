@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [addresszen.com](https://addresszen.com) |
 | **Authentication** | API key |
 | **Slug** | `addresszen` |
+| **On fastn.ai** | [Embed AddressZen in your product](https://fastn.ai/integrations/addresszen) |
 
 ## Setup
 

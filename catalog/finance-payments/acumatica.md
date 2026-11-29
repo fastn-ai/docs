@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [acumatica.com](https://acumatica.com) |
 | **Authentication** | Instance URL, username and password, OAuth 2.0 |
 | **Slug** | `acumatica` |
+| **On fastn.ai** | [Embed Acumatica in your product](https://fastn.ai/integrations/acumatica) |
 
 ## Setup
 

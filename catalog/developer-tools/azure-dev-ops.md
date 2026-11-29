@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [dev.azure.com](https://dev.azure.com) |
 | **Authentication** | OAuth 2.0 |
 | **Slug** | `azureDevOps` |
+| **On fastn.ai** | [Embed Azure DevOps in your product](https://fastn.ai/integrations/azure-devops) |
 
 ## Setup
 

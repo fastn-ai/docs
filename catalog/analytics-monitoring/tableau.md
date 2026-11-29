@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [tableau.com](https://tableau.com) |
 | **Authentication** | Username and password, or personal access token |
 | **Slug** | `tableau` |
+| **On fastn.ai** | [Embed Tableau in your product](https://fastn.ai/integrations/tableau) |
 
 ## Setup
 

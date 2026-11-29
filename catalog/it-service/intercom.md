@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [intercom.com](https://intercom.com) |
 | **Authentication** | Access token, OAuth 2.0 |
 | **Slug** | `intercom` |
+| **On fastn.ai** | [Embed Intercom in your product](https://fastn.ai/integrations/intercom) |
 
 ## Setup guide
 

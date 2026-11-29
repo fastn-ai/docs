@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [getbeamer.com](https://getbeamer.com) |
 | **Authentication** | API key |
 | **Slug** | `beamer` |
+| **On fastn.ai** | [Embed Beamer in your product](https://fastn.ai/integrations/beamer) |
 
 ## Setup
 

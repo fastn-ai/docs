@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [squareup.com](https://squareup.com) |
 | **Authentication** | Access token, OAuth 2.0 |
 | **Slug** | `square` |
+| **On fastn.ai** | [Embed Square in your product](https://fastn.ai/integrations/square) |
 
 ## Setup
 

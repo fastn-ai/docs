@@ -12,6 +12,7 @@ hidden: true
 | **Category** | [Project management](README.md) |
 | **Authentication** | Access token |
 | **Slug** | `productboard` |
+| **On fastn.ai** | [Embed Productboard in your product](https://fastn.ai/integrations/productboard) |
 
 ## Setup
 

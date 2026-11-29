@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [refiner.io](https://refiner.io) |
 | **Authentication** | Access token |
 | **Slug** | `refiner` |
+| **On fastn.ai** | [Embed Refiner in your product](https://fastn.ai/integrations/refiner) |
 
 ## Setup
 

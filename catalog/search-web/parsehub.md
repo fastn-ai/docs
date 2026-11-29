@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [parsehub.com](https://parsehub.com) |
 | **Authentication** | API key |
 | **Slug** | `parsehub` |
+| **On fastn.ai** | [Embed ParseHub in your product](https://fastn.ai/integrations/parsehub) |
 
 ## Setup
 

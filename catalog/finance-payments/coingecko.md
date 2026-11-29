@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [coingecko.com](https://coingecko.com) |
 | **Authentication** | API key |
 | **Slug** | `coingecko` |
+| **On fastn.ai** | [Embed CoinGecko in your product](https://fastn.ai/integrations/coingecko) |
 
 ## Setup
 

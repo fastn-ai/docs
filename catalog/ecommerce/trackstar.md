@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [trackstarhq.com](https://trackstarhq.com) |
 | **Authentication** | API key |
 | **Slug** | `trackstar` |
+| **On fastn.ai** | [Embed Trackstar in your product](https://fastn.ai/integrations/trackstar) |
 
 ## Setup
 

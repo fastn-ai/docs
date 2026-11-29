@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [mural.co](https://mural.co) |
 | **Authentication** | OAuth 2.0 |
 | **Slug** | `mural` |
+| **On fastn.ai** | [Embed Mural in your product](https://fastn.ai/integrations/mural) |
 
 ## Setup
 

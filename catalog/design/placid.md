@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [placid.app](https://placid.app) |
 | **Authentication** | API token |
 | **Slug** | `placid` |
+| **On fastn.ai** | [Embed Placid in your product](https://fastn.ai/integrations/placid) |
 
 ## Setup
 

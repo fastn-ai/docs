@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [people.googleapis.com](https://people.googleapis.com) |
 | **Authentication** | OAuth 2.0 |
 | **Slug** | `googleContacts` |
+| **On fastn.ai** | [Embed Google Contacts in your product](https://fastn.ai/integrations/google-contacts) |
 
 ## Setup
 

@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [sheets.google.com](https://sheets.google.com) |
 | **Authentication** | OAuth 2.0 |
 | **Slug** | `googleSheets` |
+| **On fastn.ai** | [Embed Google Sheets in your product](https://fastn.ai/integrations/google-sheets) |
 
 ## Setup
 

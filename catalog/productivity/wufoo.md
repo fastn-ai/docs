@@ -12,6 +12,7 @@ hidden: true
 | **Category** | [Productivity](README.md) |
 | **Authentication** | Subdomain and API key |
 | **Slug** | `wufoo` |
+| **On fastn.ai** | [Embed Wufoo in your product](https://fastn.ai/integrations/wufoo) |
 
 ## Setup
 

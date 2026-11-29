@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [odoo.com](https://odoo.com) |
 | **Authentication** | Instance URL and API key |
 | **Slug** | `odoo` |
+| **On fastn.ai** | [Embed Odoo in your product](https://fastn.ai/integrations/odoo) |
 
 ## Setup
 

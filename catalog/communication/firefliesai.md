@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [fireflies.ai](https://fireflies.ai) |
 | **Authentication** | Access token |
 | **Slug** | `firefliesai` |
+| **On fastn.ai** | [Embed Fireflies.ai in your product](https://fastn.ai/integrations/fireflies-ai) |
 
 ## Setup
 

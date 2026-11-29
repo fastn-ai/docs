@@ -12,6 +12,7 @@ hidden: true
 | **Category** | [Analytics and monitoring](README.md) |
 | **Authentication** | API key |
 | **Slug** | `fullstory` |
+| **On fastn.ai** | [Embed Fullstory in your product](https://fastn.ai/integrations/fullstory) |
 
 ## Setup
 

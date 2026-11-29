@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [ai.google.dev](https://ai.google.dev) |
 | **Authentication** | API key, OAuth 2.0 |
 | **Slug** | `googleGemini` |
+| **On fastn.ai** | [Embed Google Gemini in your product](https://fastn.ai/integrations/gemini) |
 
 ## Setup
 

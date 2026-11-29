@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [livesession.io](https://livesession.io) |
 | **Authentication** | Access token |
 | **Slug** | `livesession` |
+| **On fastn.ai** | [Embed LiveSession in your product](https://fastn.ai/integrations/livesession) |
 
 ## Setup
 

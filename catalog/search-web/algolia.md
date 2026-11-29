@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [algolia.com](https://algolia.com) |
 | **Authentication** | Application ID and API key |
 | **Slug** | `algolia` |
+| **On fastn.ai** | [Embed Algolia in your product](https://fastn.ai/integrations/algolia) |
 
 ## Setup
 

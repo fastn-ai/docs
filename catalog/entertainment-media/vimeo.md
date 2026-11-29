@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [vimeo.com](https://vimeo.com) |
 | **Authentication** | OAuth 2.0 |
 | **Slug** | `vimeo` |
+| **On fastn.ai** | [Embed Vimeo in your product](https://fastn.ai/integrations/vimeo) |
 
 ## Setup
 

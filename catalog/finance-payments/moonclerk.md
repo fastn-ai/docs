@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [moonclerk.com](https://moonclerk.com) |
 | **Authentication** | API key |
 | **Slug** | `moonclerk` |
+| **On fastn.ai** | [Embed MoonClerk in your product](https://fastn.ai/integrations/moonclerk) |
 
 ## Setup
 

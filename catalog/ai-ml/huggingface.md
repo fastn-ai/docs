@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [huggingface.co](https://huggingface.co) |
 | **Authentication** | Access token |
 | **Slug** | `huggingface` |
+| **On fastn.ai** | [Embed Hugging Face in your product](https://fastn.ai/integrations/hugging-face) |
 
 ## Setup
 
@@ -43,7 +44,7 @@ For more detail, see [Connect an app](../../build/connectors/connect-an-app.md).
 
 <summary>View 4 more actions</summary>
 
-<table><thead><tr><th width="240">Action</th><th width="260">Slug</th><th>What it does</th></tr></thead><tbody><tr><td>List Models</td><td><code>listModels</code></td><td>List/search models on the Hub. FREE / zero-cost. Supports search, author, filter (tags), sort, direction, limit, full, config.</td></tr><tr><td>List Router Models</td><td><code>listRouterModels</code></td><td>List models available through the Inference Providers router (OpenAI /v1/models style), including per-provider pricing/context.</td></tr><tr><td>List Spaces</td><td><code>listSpaces</code></td><td>List/search Spaces on the Hub. FREE / zero-cost. Supports search, author, filter, sort, direction, limit, full.</td></tr><tr><td>Who Am I</td><td><code>whoami</code></td><td>Return the authenticated user/org info for the hf_ token. FREE / zero-cost — ideal for validating a connection.</td></tr></tbody></table>
+<table><thead><tr><th width="240">Action</th><th width="260">Slug</th><th>What it does</th></tr></thead><tbody><tr><td>List Models</td><td><code>listModels</code></td><td>List/search models on the Hub. FREE / zero-cost. Supports search, author, filter (tags), sort, direction, limit, full, config.</td></tr><tr><td>List Router Models</td><td><code>listRouterModels</code></td><td>List models available through the Inference Providers router (OpenAI /v1/models style), including per-provider pricing/context.</td></tr><tr><td>List Spaces</td><td><code>listSpaces</code></td><td>List/search Spaces on the Hub. FREE / zero-cost. Supports search, author, filter, sort, direction, limit, full.</td></tr><tr><td>Who Am I</td><td><code>whoami</code></td><td>Return the authenticated user/org info for the hf_ token. FREE / zero-cost - ideal for validating a connection.</td></tr></tbody></table>
 
 </details>
 

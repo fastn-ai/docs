@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [adyen.com](https://adyen.com) |
 | **Authentication** | API key |
 | **Slug** | `adyen` |
+| **On fastn.ai** | [Embed Adyen in your product](https://fastn.ai/integrations/adyen) |
 
 ## Setup
 

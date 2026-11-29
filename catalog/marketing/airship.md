@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [airship.com](https://airship.com) |
 | **Authentication** | API key or token |
 | **Slug** | `airship` |
+| **On fastn.ai** | [Embed Airship in your product](https://fastn.ai/integrations/airship) |
 
 ## Setup
 

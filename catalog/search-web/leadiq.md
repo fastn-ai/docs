@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [leadiq.com](https://leadiq.com) |
 | **Authentication** | Username and password |
 | **Slug** | `leadiq` |
+| **On fastn.ai** | [Embed LeadIQ in your product](https://fastn.ai/integrations/leadiq-api) |
 
 ## Setup
 

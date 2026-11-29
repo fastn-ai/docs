@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [acumbamail.com](https://acumbamail.com) |
 | **Authentication** | Auth token |
 | **Slug** | `acumbamail` |
+| **On fastn.ai** | [Embed Acumbamail in your product](https://fastn.ai/integrations/acumbamail) |
 
 ## Setup
 

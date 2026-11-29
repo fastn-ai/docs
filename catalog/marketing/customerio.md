@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [customer.io](https://customer.io) |
 | **Authentication** | Site ID and API key |
 | **Slug** | `customerio` |
+| **On fastn.ai** | [Embed Customer.io in your product](https://fastn.ai/integrations/customer-io) |
 
 ## Setup
 

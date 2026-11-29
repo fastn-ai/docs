@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [books.zoho.com](https://books.zoho.com) |
 | **Authentication** | OAuth 2.0 |
 | **Slug** | `zohoBooks` |
+| **On fastn.ai** | [Embed Zoho Books in your product](https://fastn.ai/integrations/zoho-books) |
 
 ## Setup
 

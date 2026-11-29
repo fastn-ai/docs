@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [boxhero.io](https://boxhero.io) |
 | **Authentication** | Access token |
 | **Slug** | `boxHero` |
+| **On fastn.ai** | [Embed BoxHero in your product](https://fastn.ai/integrations/boxhero) |
 
 ## Setup guide
 This guide shows you how to get a BoxHero API token and connect BoxHero to Fastn. BoxHero uses a bearer token, so you don't need to create an OAuth app.

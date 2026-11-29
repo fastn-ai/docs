@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [wrike.com](https://wrike.com) |
 | **Authentication** | OAuth 2.0 |
 | **Slug** | `wrike` |
+| **On fastn.ai** | [Embed Wrike in your product](https://fastn.ai/integrations/wrike) |
 
 ## Setup
 

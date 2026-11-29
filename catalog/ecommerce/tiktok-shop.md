@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [tiktokglobalshop.com](https://tiktokglobalshop.com) |
 | **Authentication** | OAuth 2.0 |
 | **Slug** | `tiktokShop` |
+| **On fastn.ai** | [Embed TikTok Shop in your product](https://fastn.ai/integrations/tiktok-shop) |
 
 ## Setup
 

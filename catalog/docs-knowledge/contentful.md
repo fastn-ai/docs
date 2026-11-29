@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [contentful.com](https://contentful.com) |
 | **Authentication** | Access token |
 | **Slug** | `contentful` |
+| **On fastn.ai** | [Embed Contentful in your product](https://fastn.ai/integrations/contentful) |
 
 ## Setup
 

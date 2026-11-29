@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [browserless.io](https://browserless.io) |
 | **Authentication** | API key |
 | **Slug** | `browserless` |
+| **On fastn.ai** | [Embed Browserless in your product](https://fastn.ai/integrations/browserless) |
 
 ## Setup
 

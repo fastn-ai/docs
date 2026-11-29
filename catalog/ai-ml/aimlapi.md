@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [aimlapi.com](https://aimlapi.com) |
 | **Authentication** | Access token |
 | **Slug** | `aimlapi` |
+| **On fastn.ai** | [Embed AI/ML API in your product](https://fastn.ai/integrations/ai-ml-api) |
 
 ## Setup
 

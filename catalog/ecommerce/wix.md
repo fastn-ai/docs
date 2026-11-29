@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [wix.com](https://wix.com) |
 | **Authentication** | API key and site ID, OAuth 2.0 |
 | **Slug** | `wix` |
+| **On fastn.ai** | [Embed Wix in your product](https://fastn.ai/integrations/wix) |
 
 ## Setup guide
 This guide shows where your customers find the Wix values Fastn asks for when they connect Wix, using either a Wix API key or a Wix headless OAuth client.

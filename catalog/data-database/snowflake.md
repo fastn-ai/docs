@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [snowflake.com](https://snowflake.com) |
 | **Authentication** | Account identifier and access token |
 | **Slug** | `snowflake` |
+| **On fastn.ai** | [Embed Snowflake in your product](https://fastn.ai/integrations/snowflake) |
 
 ## Setup
 

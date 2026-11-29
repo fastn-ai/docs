@@ -12,6 +12,7 @@ hidden: true
 | **Category** | [Project management](README.md) |
 | **Authentication** | API token |
 | **Slug** | `shortcut` |
+| **On fastn.ai** | [Embed Shortcut in your product](https://fastn.ai/integrations/shortcut) |
 
 ## Setup
 

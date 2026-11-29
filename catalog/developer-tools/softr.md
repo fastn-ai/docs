@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [softr.io](https://softr.io) |
 | **Authentication** | API key |
 | **Slug** | `softr` |
+| **On fastn.ai** | [Embed Softr in your product](https://fastn.ai/integrations/softr) |
 
 ## Setup
 

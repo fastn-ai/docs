@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [mailjet.com](https://mailjet.com) |
 | **Authentication** | Username and password |
 | **Slug** | `mailjet` |
+| **On fastn.ai** | [Embed Mailjet in your product](https://fastn.ai/integrations/mailjet) |
 
 ## Setup
 

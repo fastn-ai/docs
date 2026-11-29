@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [tasks.googleapis.com](https://tasks.googleapis.com) |
 | **Authentication** | OAuth 2.0 |
 | **Slug** | `googleTasks` |
+| **On fastn.ai** | [Embed Google Tasks in your product](https://fastn.ai/integrations/google-tasks) |
 
 ## Setup
 

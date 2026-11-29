@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [classmarker.com](https://classmarker.com) |
 | **Authentication** | API key and secret |
 | **Slug** | `classMarker` |
+| **On fastn.ai** | [Embed ClassMarker in your product](https://fastn.ai/integrations/classmarker) |
 
 ## Setup
 

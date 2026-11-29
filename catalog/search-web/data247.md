@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [data247.com](https://data247.com) |
 | **Authentication** | Username and password |
 | **Slug** | `data247` |
+| **On fastn.ai** | [Embed Data247 in your product](https://fastn.ai/integrations/data247) |
 
 ## Setup
 

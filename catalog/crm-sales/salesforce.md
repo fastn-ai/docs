@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [salesforce.com](https://salesforce.com) |
 | **Authentication** | OAuth 2.0 |
 | **Slug** | `salesforce` |
+| **On fastn.ai** | [Embed Salesforce in your product](https://fastn.ai/integrations/salesforce) |
 
 ## Setup guide
 This guide shows how to create your own Salesforce external client app for OAuth and add it to Fastn, so your customers sign in to Salesforce through your app.

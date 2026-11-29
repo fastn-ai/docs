@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [bugbug.io](https://bugbug.io) |
 | **Authentication** | API key |
 | **Slug** | `bugbug` |
+| **On fastn.ai** | [Embed BugBug in your product](https://fastn.ai/integrations/bugbug) |
 
 ## Setup
 

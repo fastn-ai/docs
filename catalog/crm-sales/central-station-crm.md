@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [centralstationcrm.net](https://centralstationcrm.net) |
 | **Authentication** | Account name and API key |
 | **Slug** | `centralStationCrm` |
+| **On fastn.ai** | [Embed CentralStationCRM in your product](https://fastn.ai/integrations/centralstationcrm) |
 
 ## Setup guide
 

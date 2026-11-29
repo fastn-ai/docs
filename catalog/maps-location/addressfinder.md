@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [addressfinder.com](https://addressfinder.com) |
 | **Authentication** | OAuth 2.0 |
 | **Slug** | `addressfinder` |
+| **On fastn.ai** | [Embed Addressfinder in your product](https://fastn.ai/integrations/addressfinder) |
 
 ## Setup
 

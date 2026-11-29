@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [dartai.com](https://dartai.com) |
 | **Authentication** | Access token |
 | **Slug** | `dart` |
+| **On fastn.ai** | [Embed Dart in your product](https://fastn.ai/integrations/dart) |
 
 ## Setup
 

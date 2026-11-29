@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [nutshell.com](https://nutshell.com) |
 | **Authentication** | Username and password |
 | **Slug** | `nutshell` |
+| **On fastn.ai** | [Embed Nutshell in your product](https://fastn.ai/integrations/nutshell) |
 
 ## Setup
 

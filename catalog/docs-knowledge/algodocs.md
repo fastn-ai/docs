@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [algodocs.com](https://algodocs.com) |
 | **Authentication** | API key, Username and password |
 | **Slug** | `algodocs` |
+| **On fastn.ai** | [Embed AlgoDocs in your product](https://fastn.ai/integrations/algodocs) |
 
 ## Setup
 

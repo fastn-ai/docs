@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [kusto.windows.net](https://kusto.windows.net) |
 | **Authentication** | OAuth 2.0 |
 | **Slug** | `azureDataExplorer` |
+| **On fastn.ai** | [Embed Azure Data Explorer in your product](https://fastn.ai/integrations/azure-data-explorer) |
 
 ## Setup
 

@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [zerobounce.net](https://zerobounce.net) |
 | **Authentication** | API key |
 | **Slug** | `zeroBounce` |
+| **On fastn.ai** | [Embed ZeroBounce in your product](https://fastn.ai/integrations/zerobounce) |
 
 ## Setup
 

@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [elasticemail.com](https://elasticemail.com) |
 | **Authentication** | API key |
 | **Slug** | `elasticEmail` |
+| **On fastn.ai** | [Embed Elastic Email in your product](https://fastn.ai/integrations/elastic-email) |
 
 ## Setup
 

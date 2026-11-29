@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [confluent.cloud](https://confluent.cloud) |
 | **Authentication** | Username and password |
 | **Slug** | `confluentCloud` |
+| **On fastn.ai** | [Embed Confluent Cloud in your product](https://fastn.ai/integrations/confluent-cloud) |
 
 ## Setup
 

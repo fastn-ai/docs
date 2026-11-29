@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [abyssale.com](https://abyssale.com) |
 | **Authentication** | API key |
 | **Slug** | `abyssale` |
+| **On fastn.ai** | [Embed Abyssale in your product](https://fastn.ai/integrations/abyssale) |
 
 ## Setup
 

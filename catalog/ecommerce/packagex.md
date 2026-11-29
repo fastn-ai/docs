@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [packagex.io](https://packagex.io) |
 | **Authentication** | API key |
 | **Slug** | `packagex` |
+| **On fastn.ai** | [Embed PackageX in your product](https://fastn.ai/integrations/packagex) |
 
 ## Setup
 

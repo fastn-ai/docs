@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [calendly.com](https://calendly.com) |
 | **Authentication** | Access token, OAuth 2.0 |
 | **Slug** | `calendly` |
+| **On fastn.ai** | [Embed Calendly in your product](https://fastn.ai/integrations/calendly) |
 
 ## Setup
 

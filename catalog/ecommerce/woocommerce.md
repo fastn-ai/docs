@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [woocommerce.com](https://woocommerce.com) |
 | **Authentication** | Username and password |
 | **Slug** | `woocommerce` |
+| **On fastn.ai** | [Embed WooCommerce in your product](https://fastn.ai/integrations/woocommerce) |
 
 ## Setup guide
 This guide shows you how to generate WooCommerce REST API keys on your WordPress site and connect your store to Fastn with them.
