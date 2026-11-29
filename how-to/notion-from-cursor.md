@@ -1,5 +1,8 @@
 ---
-description: Connect Cursor to Fastn, connect your Notion account, and ask Cursor's agent to find and summarize your Notion meeting notes.
+description: >-
+  In this guide, you'll learn how to connect Fastn (UCL) to Cursor and use its
+  AI assistant to retrieve a summary from Notion for a specific meeting; all
+  without writing any integration code.
 layout:
   width: default
   title:
@@ -14,67 +17,56 @@ layout:
     visible: true
 ---
 
-# Connect Cursor to Notion
+# Connect Fastn to Cursor and access data from Notion
 
-## Overview
+In this guide, you connect Cursor to Fastn and use Cursor's AI assistant to fetch a meeting summary from Notion. Cursor reaches Notion through the [Fastn MCP server](../build/mcp-gateway/README.md), using your own Notion account. No integration code needed.
 
-This guide shows how to connect Cursor to Notion and ask Cursor's agent for data that lives in Notion, such as the summary of a meeting, with no integration code. Cursor reaches Notion through the [Fastn MCP server](../build/mcp-gateway/README.md), using your own Notion account.
+**Before you start:** you need a Fastn account with the **Developer** role or above, Cursor installed and signed in, and access to the Notion workspace that holds your meeting notes.
 
-The same steps work in Claude, VS Code and every other AI tool the Fastn MCP server supports.
+### Connect Cursor to Fastn
 
-## Before you start
+* Download and install the latest version of [Cursor](https://cursor.com) on your desktop, and sign in.
+* In Fastn, click **Connect your AI tool** in the top bar, pick **Cursor**, and click **Add to Cursor**.
+* Cursor opens **Install MCP server?** with the server URL `https://mcp.fastn.dev/fastn-workspace` filled in. Click **Install**, then **Authenticate**, and sign in to Fastn in your browser.
+* You should now see Fastn listed as **Connected** in Cursor under **Customize** → **MCPs**.
 
-* You have a Fastn account with the **Developer** role or above.
-* You have Cursor, signed in.
-* You can sign in to the Notion workspace that holds your meeting notes.
+To add Fastn to Cursor by hand instead, see [Cursor](../build/mcp-gateway/cursor.md#add-it-by-hand).
 
-## Connect Cursor and Notion
+### Connect your Notion account to Fastn
 
-1. Add Fastn to Cursor. Follow [Cursor](../build/mcp-gateway/cursor.md): in Fastn, click **Connect your AI tool**, pick **Cursor**, click **Add to Cursor**, then authenticate.
+* In Cursor, click **Toggle AI Pane** to open the assistant, and ask:
 
-   **You should see:** Fastn under **Connected** in Cursor's **Customize** → **MCPs**.
-2. In a new chat with Cursor's agent, ask it to connect Notion:
+  ```
+  Using Fastn, connect my Notion account.
+  ```
 
-   ```
-   Using Fastn, connect my Notion account.
-   ```
+* Approve the tool call. The assistant gives you a link: open it, sign in to Notion, and approve access. Notion asks which pages to share, so include the pages or database that hold your meeting notes.
+* Your Notion account now appears as `Active` under **Operate → Connections** in Fastn.
 
-   Approve the tool call. The agent gives you a link; open it, sign in to Notion and approve access. Notion asks which pages to share: include the pages or database that hold your meeting notes.
+### Use Cursor to fetch a meeting summary from Notion
 
-   **You should see:** the agent confirm that Notion is connected. In Fastn, the connection is listed under **Operate → Connections** with the status `Active`.
+* In the assistant, give a command like:
 
-## Ask for your meeting notes
+  ```
+  Using Fastn, fetch the summary from Notion for the meeting titled "Meeting Name"
+  ```
 
-1. Ask the agent for the meeting by name:
-
-   ```
-   Using Fastn, find the Notion page for the meeting "Weekly product sync" and summarize it.
-   ```
-
-   The agent uses Notion's **Search** action to find the page, then **Get Block Children** to read its content. Approve each tool call when Cursor asks.
-
-   **You should see:** the meeting summary in the chat.
-2. To work from a database of meetings instead, name the database:
-
-   ```
-   Using Fastn, list last week's meetings in my "Meeting notes" database in Notion.
-   ```
-
-   The agent uses **Query Data Source** to read the database's rows.
-
-   **You should see:** a list of meeting pages, which you can ask the agent to open or summarize.
+* The assistant uses Notion's **Search** action to find the page, then **Get Block Children** to read its content. If your meetings live in a database, it uses **Query Data Source**. Approve each tool call when Cursor asks.
+* The meeting summary appears directly in your AI pane, ready for review or further processing.
 
 {% hint style="warning" %}
-The agent can also change Notion, for example add blocks to a page. Review each tool call before you approve it.
+The assistant can also change Notion, for example add blocks to a page. Review each tool call before you approve it.
 {% endhint %}
 
-## Troubleshooting
+### Troubleshooting
 
-* **The agent cannot find the page.** Notion only shows Fastn the pages you shared when you connected. Connect again and share the page or database.
-* **The agent does not use Fastn.** Start the message with *Using Fastn*, and check that Fastn is under **Connected** in Cursor.
+* **The assistant cannot find the page.** Notion only shows Fastn the pages you shared when you connected. Connect again and share the page or database.
+* **The assistant does not use Fastn.** Start the message with *Using Fastn*, and check that Fastn is **Connected** in Cursor.
 
-## What's next
+You can follow the same steps in Claude, VS Code, or any other AI tool the [Fastn MCP server](../build/mcp-gateway/README.md#how-your-ai-tool-connects) supports.
 
-* [Create a Google Doc and share it in Slack](google-doc-to-slack.md)
-* [Assign Jira issues from your AI tool](assign-jira-issues.md)
-* [Fastn Connect](../build/fastn-connect.md): give your own AI agent your customers' apps, the same way.
+### What's next
+
+* [Create a Google Doc and share it to Slack](google-doc-to-slack.md)
+* [Connect Fastn for task assignment in Jira](assign-jira-issues.md)
+* [About Unified Context Layer (Fastn Connect)](../build/fastn-connect.md)

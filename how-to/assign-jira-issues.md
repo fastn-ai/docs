@@ -1,5 +1,7 @@
 ---
-description: Ask your AI tool to assign Jira issues in plain language, through the Fastn MCP server.
+description: >-
+  In this guide, you'll learn how to use your AI assistant with Fastn (UCL) to
+  assign Jira tasks with natural language; no integration code needed.
 layout:
   width: default
   title:
@@ -14,55 +16,48 @@ layout:
     visible: true
 ---
 
-# Assign Jira issues from your AI tool
+# Connect Fastn for task assignment in Jira
 
-## Overview
+In this guide, you assign Jira tasks by asking your AI assistant in plain language. Your AI tool reaches Jira through the [Fastn MCP server](../build/mcp-gateway/README.md), using your own Jira account.
 
-This guide shows how to assign a Jira issue by asking your AI tool, for example *Assign PROJ-42 to Maya*. Your AI tool reaches Jira through the [Fastn MCP server](../build/mcp-gateway/README.md), using your own Jira account, with no integration code.
+**Before you start:** you need a Fastn account with the **Developer** role or above, an AI tool such as Claude or Cursor connected to Fastn (see [Fastn MCP server](../build/mcp-gateway/README.md#how-your-ai-tool-connects)), and a Jira Cloud account that can assign issues in the project.
 
-The examples use Claude. Cursor, VS Code and every other AI tool the Fastn MCP server supports work the same way.
+### Connect your Jira account to Fastn
 
-## Before you start
+For this use case, you connect the Jira app, which includes the **Assign Issue** action.
 
-* You have a Fastn account with the **Developer** role or above.
-* Your AI tool is connected to Fastn. See [Fastn MCP server](../build/mcp-gateway/README.md#how-your-ai-tool-connects), or the guide for [Claude](../build/mcp-gateway/claude.md).
-* You have a Jira Cloud account that can assign issues in the project.
+* In your AI assistant, ask:
 
-## Connect Jira
+  ```
+  Using Fastn, connect my Jira account.
+  ```
 
-1. In a new chat, ask your AI tool to connect Jira:
+* Approve the tool call, open the link it gives you, and authenticate your Jira account. Jira then appears as `Active` under **Operate → Connections** in Fastn.
 
-   ```
-   Using Fastn, connect my Jira account.
-   ```
+> ⚠️ You may need to be a Jira project admin or have the right permissions to link your account successfully.
 
-   Approve the tool call. The AI tool gives you a link; open it, sign in to Atlassian and approve access for your Jira site.
+### Use your AI assistant to perform actions
 
-   **You should see:** the Jira connection under **Operate → Connections** in Fastn, with the status `Active`.
+* In the AI assistant, enter a prompt describing the action you want to perform. For example:
 
-## Assign an issue
+  > _Using Fastn, assign "Task Name" to "User's name" in Jira_
 
-1. Ask for the assignment by issue key and person:
-
-   ```
-   Using Fastn, assign PROJ-42 to Maya Patel in Jira.
-   ```
-
-   Jira assigns issues by account ID, not by name. The AI tool uses Jira's **Find Users Assignable To Issues** action to find the person's account ID, then **Assign Issue**. Approve each tool call.
-
-   **You should see:** the AI tool confirm the change, and Maya Patel as the assignee on PROJ-42 in Jira.
+* Jira assigns issues by account ID, so the assistant first uses Jira's **Find Users Assignable To Issues** action to find the person, then **Assign Issue**. Approve each tool call.
+* Once successful, the task ownership is updated in your Jira workspace.
 
 {% hint style="info" %}
-If two people match the name, the AI tool should ask which one you mean. Use a full name or an email address to avoid assigning the wrong person.
+If two people match the name, the assistant should ask which one you mean. Use a full name or an email address to avoid assigning the wrong person.
 {% endhint %}
 
-## Troubleshooting
+> This setup allows you to automate and streamline task management in Jira using natural language, making workflows faster and more efficient.
+
+### Troubleshooting
 
 * **Jira refuses the assignment.** Your Jira account needs the **Assign issues** permission in that project, and the person needs **Assignable user**. Ask your Jira admin.
-* **The AI tool does not use Fastn.** Start the message with *Using Fastn*, and check that Fastn is connected in your AI tool.
+* **The assistant does not use Fastn.** Start the message with *Using Fastn*, and check that Fastn is connected in your AI tool.
 
-## What's next
+### What's next
 
-* [Connect Cursor to Notion](notion-from-cursor.md)
-* [Create a Google Doc and share it in Slack](google-doc-to-slack.md)
-* [Fastn Connect](../build/fastn-connect.md): give your own AI agent your customers' apps, the same way.
+* [Connect Fastn to Cursor and access data from Notion](notion-from-cursor.md)
+* [Create a Google Doc and share it to Slack](google-doc-to-slack.md)
+* [About Unified Context Layer (Fastn Connect)](../build/fastn-connect.md)

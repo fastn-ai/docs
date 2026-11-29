@@ -30,9 +30,9 @@
   * [Read and write a customer's CRM records](how-to/crm-records.md)
   * [Run an integration for one customer](how-to/run-for-a-customer.md)
   * [Start an integration from your product's events](how-to/events-from-your-product.md)
-  * [Connect Cursor to Notion](how-to/notion-from-cursor.md)
-  * [Create a Google Doc and share it in Slack](how-to/google-doc-to-slack.md)
-  * [Assign Jira issues from your AI tool](how-to/assign-jira-issues.md)
+  * [Connect Fastn to Cursor and access data from Notion](how-to/notion-from-cursor.md)
+  * [Create a Google Doc and share it to Slack](how-to/google-doc-to-slack.md)
+  * [Connect Fastn for task assignment in Jira](how-to/assign-jira-issues.md)
 
 ## Build
 
@@ -55,7 +55,7 @@
     * [Cline](build/mcp-gateway/cline.md)
     * [Lovable](build/mcp-gateway/lovable.md)
     * [Bolt](build/mcp-gateway/bolt.md)
-  * [Fastn Connect (unified context layer)](build/fastn-connect.md)
+  * [About Unified Context Layer (Fastn Connect)](build/fastn-connect.md)
   * [Fastn for AI agents](reference/ai-agents.md)
 * [Connect your product](manage/saas-connectors.md)
   * [Webhooks](manage/saas-webhooks.md)

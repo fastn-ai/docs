@@ -1,5 +1,8 @@
 ---
-description: Ask your AI tool to create a Google Doc and post its link in a Slack channel, through the Fastn MCP server.
+description: >-
+  In this guide, you'll create a Google Doc with some content and automatically
+  share it to a Slack channel. We'll use Fastn to connect the two apps and make
+  the workflow run in just a few steps.
 layout:
   width: default
   title:
@@ -14,66 +17,63 @@ layout:
     visible: true
 ---
 
-# Create a Google Doc and share it in Slack
+# Create a Google Doc and share it to Slack
 
-## Overview
+In this guide, you create a Google Doc with some content and share it to a Slack channel, by asking your AI tool in plain language. Your AI tool reaches both apps through the [Fastn MCP server](../build/mcp-gateway/README.md), using your own accounts.
 
-This guide shows how to ask your AI tool, in plain language, to create a Google Doc and post its link in a Slack channel. Your AI tool reaches both apps through the [Fastn MCP server](../build/mcp-gateway/README.md), using your own accounts, with no integration code.
+**Before you start:** you need a Fastn account with the **Developer** role or above, and an AI tool such as Claude or Cursor connected to Fastn. See [Fastn MCP server](../build/mcp-gateway/README.md#how-your-ai-tool-connects).
 
-The examples use Claude. Cursor, VS Code and every other AI tool the Fastn MCP server supports work the same way.
+### Google Docs
 
-## Before you start
+* In your AI tool, ask:
 
-* You have a Fastn account with the **Developer** role or above.
-* Your AI tool is connected to Fastn. See [Fastn MCP server](../build/mcp-gateway/README.md#how-your-ai-tool-connects), or the guide for [Claude](../build/mcp-gateway/claude.md).
-* You can sign in to Google and to your Slack workspace.
+  ```
+  Using Fastn, connect my Google Docs account.
+  ```
 
-## Connect Google Docs and Slack
+* Approve the tool call, open the link it gives you, and authenticate your Google account. Google Docs then appears as `Active` under **Operate → Connections** in Fastn.
 
-1. In a new chat, ask your AI tool to connect both apps:
+### Slack
 
-   ```
-   Using Fastn, connect my Google Docs and Slack accounts.
-   ```
+* Similarly, connect Slack:
 
-   Approve the tool calls. For each app, the AI tool gives you a link; open it, sign in and approve access.
+  ```
+  Using Fastn, connect my Slack account.
+  ```
 
-   **You should see:** both connections listed under **Operate → Connections** in Fastn, with the status `Active`.
+* Approve the tool call, open the link, and sign in to your Slack workspace. You will now see both apps under **Operate → Connections**.
 
-## Create the doc and share it
+### Creating a Google Doc and sending it to Slack
 
-1. Ask for the document:
+* In your AI tool, enter a prompt describing the action you want to perform. For example:
 
-   ```
-   Using Fastn, create a Google Doc titled "Launch plan" with a short outline: goals, timeline, owners.
-   ```
+  > _Using Fastn, create a Google Doc titled "MCP Server"_
 
-   The AI tool uses Google Docs' **Create Document** action, then **Append Text** to add the outline. Approve each tool call.
+  The AI tool uses Google Docs' **Create Document** action, and **Append Text** if you ask it to add content.
 
-   **You should see:** the new doc's link in the chat, and the doc in your Google Drive.
-2. Ask it to share the doc in Slack:
+* Next, you can give a command to add content to the document or send it to a Slack channel right away:
 
-   ```
-   Using Fastn, post the link to that doc in the #product channel in Slack.
-   ```
+  > _Send the doc to Slack channel \*channel\_name\*_
 
-   The AI tool uses Slack's **List Conversations** action to find the channel, then **Post Message** to send the link.
+  The AI tool uses Slack's **List Conversations** action to find the channel, then **Post Message** to send the link.
 
-   **You should see:** the message with the doc's link in the Slack channel.
+* For every command, your AI tool asks you to confirm before it runs a Fastn tool. Approve it.
 
-You can also ask for both in one message: *Using Fastn, create a Google Doc titled "Launch plan" and post its link in #product.*
+Once successful, you will see a success message in your AI tool, and the document's link is posted to the Slack channel.
 
 {% hint style="warning" %}
 Messages are posted with your Slack account, and everyone in the channel sees them. Check the channel name in the tool call before you approve it.
 {% endhint %}
 
-## Troubleshooting
+> This setup allows you to automate and streamline document creation and sharing it across different apps using natural language, making workflows faster and more efficient.
+
+### Troubleshooting
 
 * **Slack refuses the post.** The channel may be private, or Fastn's Slack app is not a member of it. Add the app to the channel in Slack, or pick a channel you can post in.
 * **The AI tool does not use Fastn.** Start the message with *Using Fastn*, and check that Fastn is connected in your AI tool.
 
-## What's next
+### What's next
 
-* [Connect Cursor to Notion](notion-from-cursor.md)
-* [Assign Jira issues from your AI tool](assign-jira-issues.md)
-* [Fastn Connect](../build/fastn-connect.md): give your own AI agent your customers' apps, the same way.
+* [Connect Fastn to Cursor and access data from Notion](notion-from-cursor.md)
+* [Connect Fastn for task assignment in Jira](assign-jira-issues.md)
+* [About Unified Context Layer (Fastn Connect)](../build/fastn-connect.md)
