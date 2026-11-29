@@ -1,5 +1,5 @@
 ---
-description: An optional going-live item. Connect your product's API to Fastn once, as a connector, and register it as your product connector.
+description: Connect your product to Fastn once, so Fastn can move data between your product and each customer's systems.
 layout:
   width: default
   title:
@@ -16,60 +16,117 @@ layout:
 
 # Connect your product
 
-Connect your product to Fastn. Fastn learns your product's API once, as a connector, and you register it as your product connector. Every integration then reads from and writes to your product through that connector, for each customer.
+Connect your product to Fastn once. After that, Fastn moves data between your product and each of your customers' systems, such as their CRM, service desk, store or ERP. It always acts as that customer, with their permissions.
 
-**Optional.** Needed when an integration reads or writes your product's data: it then does so through this connector, and each customer gets their own connection to it. Customers can connect the apps you picked without it.
+This page uses two examples throughout, both connected to their customers' Salesforce: a quoting (CPQ) app, a traditional SaaS product, and an AI voice assistant, a product built around an AI agent.
 
-### What it's made of
+## What can you connect?
 
-| Component | What it is |
-| --- | --- |
-| Connector | The definition of your API in Fastn: its actions, auth methods, and webhook config. It holds no credentials |
-| Actions | One operation each, such as list, get, or create a record. Workflows, the Fastn agent, and your AI tool call actions, never your API directly |
-| Auth methods | How a customer signs in to your product: API key, OAuth 2.0, Basic, Bearer, Custom fields, and more. An optional verification action checks that the credential works |
-| Webhook config (optional) | How Fastn subscribes to your product's events, so they can start workflows |
-| Versions | Every change is saved as a Test version. Customers run the Live version until you publish |
-| Product connector and connection scopes | Your connector, registered as your product. A connection scope is one capability of your API, such as `billing`; each customer holds one connection per connection scope |
+Any product with a way in. It doesn't need a modern API.
 
-### Ways to do it
-
-| Way | Best when | What you get |
+| Your product | Connects through | Example |
 | --- | --- | --- |
-| Catalog connector | Your product is already in Fastn's catalog | A connector Fastn maintains. Nothing to build |
-| Your AI tool | Your team works in Claude, ChatGPT, Gemini, Cursor, or similar | The connector built and tested from your chat, through Fastn's MCP server. Uses no AI credits |
-| Fastn agent | You want Fastn to build it from your API docs or OpenAPI file | The connector built and tested by the Fastn agent. Paid plans only (Scale, Enterprise). Uses AI credits |
-| By hand | You want full control | An empty connector you fill in action by action (you can paste a curl command) |
-| Import | You have a connector exported from another Fastn workspace | The connector from a Fastn .json bundle, without connections |
-| Request | You want Fastn's team to build it | A connector built by Fastn's team, with no committed date |
+| Traditional SaaS app | Its API and webhooks | The quoting app |
+| AI agent | Fastn's actions, used as the agent's tools through MCP or the API | The AI voice assistant |
+| Legacy application | Its database, file transfer (SFTP, FTP) or an MCP server | An older order system that drops nightly files over SFTP |
 
-No public REST API? A connector can also use MCP (your MCP server's URL), a database (Postgres, MySQL, MSSQL, Redshift, MongoDB), or file transfer (SFTP, FTP, FTPS). If Fastn can't reach your data at all yet, it tells you what it needs.
+## Which way does the data move?
 
-### Use cases and scenarios
+There are four patterns, and most products use more than one. In each, data moves by push or by pull:
 
-| Use case | Example | What your connector needs |
+* **Push:** data is sent the moment something happens, by a webhook or an API call.
+* **Pull:** Fastn asks for the data through an API, on a schedule or when it's needed.
+
+You pick push or pull for each side. Fastn handles the customer's side, whichever it is.
+
+### Data in
+
+Fastn reads the customer's system and writes into your product.
+
+**Example:** when a rep starts a quote, the account, opportunity and price list come in from the customer's Salesforce.
+
+* **Push:** Salesforce notifies Fastn the moment the opportunity changes, and Fastn sends it to the quoting app's API or webhook.
+* **Pull:** Fastn checks Salesforce for changes on a schedule, or the quoting app calls Fastn's API when a rep opens a quote.
+
+### Data out
+
+Fastn takes data from your product and writes it into the customer's system.
+
+**Example:** when the buyer signs the quote, Fastn marks the Salesforce opportunity as won, with the final amount.
+
+* **Push:** the quoting app sends a "quote signed" webhook to Fastn, and Fastn updates Salesforce through its API.
+* **Pull:** Fastn checks the quoting app's API for newly signed quotes every few minutes, then updates Salesforce.
+
+### Two-way sync
+
+A change on either side shows up on the other. Records are matched by a key both sides share, such as a product code or an email.
+
+**Example:** products and prices stay matched, whether they change in Salesforce or in the quoting app.
+
+* **How:** it's data in and data out running together. Each side either pushes its changes by webhook or is checked on a schedule, and Fastn writes each change to the other side through its API or webhook.
+
+### AI agents
+
+Your product's own AI agent works directly in each customer's systems through Fastn, reading and updating records with that customer's permissions.
+
+**Example:** a caller asks the AI voice assistant for a demo. While still on the call, the assistant looks up the caller in Salesforce, creates the lead and books the meeting with the right rep.
+
+* **On request:** someone asks the agent, as in the call above. The agent pulls what it needs from Salesforce and writes back through Fastn's actions, right away.
+* **Push:** an event triggers the agent. Salesforce notifies Fastn the moment a new lead is assigned, and Fastn wakes the voice assistant to call the lead back within minutes.
+* **Pull:** the agent runs on a schedule. Every morning, it checks Salesforce for leads with no follow-up and calls them.
+
+## What can you build?
+
+The same patterns work with every system your customers run. These four need the most per-customer setup, because every company runs them its own way. Each page has one use case for each pattern.
+
+| System of record | Tools | SaaS products that need it |
 | --- | --- | --- |
-| Data into your product | A customer's CRM deals appear in your product | Create and update actions |
-| Data out of your product | A new record in your product becomes a Jira ticket | Read actions and events |
-| Two-way sync | Contacts stay in sync with the customer's CRM | Read and write actions, events, and a key to match records, such as email |
-| AI agents in your product | A customer's AI tool reads and updates records in your product | Clear action names and descriptions: agents pick actions by them |
+| [CRM](use-cases/crm.md) | Salesforce, HubSpot, Dynamics 365 | AI sales reps (SDRs), quoting (CPQ), call recording, sales compensation, customer success |
+| [Service](use-cases/service.md) | ServiceNow, Jira, Zendesk | AI support agents, monitoring, security scanning, product management |
+| [Commerce](use-cases/commerce.md) | Shopify, BigCommerce, Akeneo | Shipping, inventory, returns, loyalty, product information (PIM) |
+| [ERP](use-cases/erp.md) | NetSuite, Sage Intacct, SAP | Field service, bill payments (AP automation), subscription billing, financial planning (FP&A) |
 
-### Before you go live
+## How do you set it up?
 
-1. **Test it.** Connect your own test account and run each action until it shows Live tested.
-2. **Publish it to Live.** **Integrations** → **Connectors** → your connector → **Overview** → **Versions** → **Publish to live**. Customers only run the Live version.
-3. **Register it as your product connector.** **Build** → **Connect your product** → **Connect your product** (or **Add another product connector** once one exists). In the **Connect your product** panel, pick your connector, add its connection scopes, then click **Add connector**.
+You connect your product once, as a [connector](../../build/connectors/README.md). Each of your customers then connects their own account.
 
-### In the onboarding
+### 1. Build the connector
 
-Setup step 1, **Check your product**, checks your domain, researches your product, and shows **Here's what we found**, where you click **Looks right** or **Edit** on each row. That step earns 15 AI credits.
+During onboarding, Fastn researches your product and shows what it found: what it does, its data, its API and its webhooks. You confirm or edit it, then pick how to build the connector:
 
-Connecting your product comes later, as the optional going-live item **Connect** followed by your product's name. An admin does it; a developer sees *An admin does this*. Choose who builds the connector:
+* **Already in Fastn's catalog:** nothing to build.
+* **From your AI tool:** build it from Claude, ChatGPT, Gemini or Cursor, through the [Fastn MCP server](../../build/building-from-your-ai-agent.md). No Fastn AI credits used.
+* **With the Fastn agent:** Fastn builds it from your API docs or OpenAPI file. Uses Fastn AI credits, on the Scale and Enterprise plans.
+* **By hand:** add actions one by one, or paste a curl command.
+* **Import:** bring in a connector from another Fastn workspace.
+* **Request:** Fastn's team builds it for you.
 
-* **Your AI tool** (recommended): builds it through the Fastn MCP server, with no AI credits.
-* **The Fastn agent**, or **Start small** (two actions now, the rest later): on Scale and Enterprise, using AI credits. On Launch this option reads **Upgrade to use the Fastn agent**.
+Private API? Build it from your AI tool or by hand, and add your webhooks so your events reach Fastn. No API at all? Use your database, file transfer or an MCP server.
 
-If your product is already in the catalog, there's nothing to build. This item earns no AI credits.
+### 2. Test, publish and register
 
-### Related docs
+1. **Test:** connect your own test account and run each action until it shows **Live tested**.
+2. **Publish:** publish the connector to Live. Go to **Integrations → Connectors**, open your connector, and on **Overview → Versions** click **Publish to live**. Customers only run the Live version.
+3. **Register:** add it as your [product connector](../../manage/saas-connectors.md), so your customers can connect to it. Go to **Build → Connect your product**, click **Connect your product**, pick your connector, add its connection scopes, then click **Add connector**.
 
-[Connectors](../../build/connectors/README.md) · [Connect your product](../../manage/saas-connectors.md) · [Add Fastn to Claude](../../build/mcp-gateway/claude.md) · [Build from your AI tool](../../build/building-from-your-ai-agent.md) · [Build with fastn agent](../../build/agent/README.md)
+## Common questions
+
+### Does work have to start from an event in my product?
+
+No. Work can start from an event in your product, a change in the customer's system, a schedule, or an AI agent.
+
+### Do I need webhooks?
+
+No. Pull works with your API alone. Webhooks make it instant.
+
+### What if my API is private, or I don't have one?
+
+Build the connector from your AI tool or by hand. Without an API, connect through your database, file transfer or an MCP server.
+
+### Can each of my customers use a different system?
+
+Yes. Each customer connects the system they already use, set up their own way.
+
+### My product is an AI agent. Does this work?
+
+Yes. Your agent uses Fastn's actions as its tools, through MCP or the API, and acts in each customer's systems with their permissions.
