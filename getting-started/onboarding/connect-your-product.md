@@ -101,7 +101,7 @@ During onboarding, Fastn researches your product and shows what it found: what i
 * **Import:** bring in a connector from another Fastn workspace.
 * **Request:** Fastn's team builds it for you.
 
-Private API? Build it from your AI tool or by hand, and add your webhooks so your events reach Fastn. No API at all? Use your database, file transfer or an MCP server.
+Private API? Upload its OpenAPI file, or build it from your AI tool or by hand, and add your webhooks so your events reach Fastn. No API or webhooks at all? Your AI coding tool can build them in your product's code: see [Get your product ready to connect](get-your-product-ready-to-connect.md). Or connect through your database, file transfer or an MCP server.
 
 ### 2. Test, publish and register
 
@@ -114,13 +114,16 @@ Private API? Build it from your AI tool or by hand, and add your webhooks so you
 Connecting your product is the optional going-live item **Connect** followed by your product's name. An admin does it.
 
 1. On the onboarding page, click **Open** next to **Connect** your product. Fastn checks whether it already has a connector for your product. If it does, there's nothing to build.
-2. Choose who builds the connector:
+2. If Fastn has no API docs for your product, it asks **How should fastn connect to** your product? first. Pick what you have today, then click **Continue**:
+   * **We have an API**: paste a docs link, or upload an OpenAPI file if the API isn't public. Fastn builds the connector from it.
+   * **We have nothing yet**: Fastn gives you a prompt that has your AI coding tool build the bare minimum in your product's code. See [Get your product ready to connect](get-your-product-ready-to-connect.md).
+   * **Connect to our database or files instead**: Fastn reads the data directly through a database or SFTP connection, with no code. Good for syncing data out; real-time events and writing back need an API or webhooks.
+
+   Not sure? **Talk to us** emails the Fastn team.
+3. Choose who builds the connector:
    * **Your AI tool** (recommended): Claude, ChatGPT, Gemini, Cursor and more. About 25 minutes, and no Fastn AI credits.
    * **The Fastn agent**: does it for you, using Fastn AI credits. On Scale and Enterprise. On Launch, this option reads **Upgrade to use the fastn agent**.
    * **Start small**: the Fastn agent builds two actions now, and the rest later. Also on Scale and Enterprise.
-3. If Fastn didn't find your API docs in setup step 1, it asks for them first. Paste a docs link or upload an OpenAPI file, or choose **Connect through a database or SFTP instead**.
-
-<figure><img src="../../.gitbook/assets/screens/onboarding-connect-your-product-docs.png" alt="Connect Acme: fastn needs your API docs. A field for a docs URL or an OpenAPI file, then Connect through a database or SFTP instead, No docs to share? Talk to us at support@fastn.ai, and Continue and Do it later buttons."><figcaption>When Fastn has no API docs for your product, it asks for them first.</figcaption></figure>
 
 **Do it later** leaves the item for later. It earns no Fastn AI credits.
 
@@ -136,7 +139,7 @@ No. Pull works with your API alone. Webhooks make it instant.
 
 ### What if my API is private, or I don't have one?
 
-Build the connector from your AI tool or by hand. Without an API, connect through your database, file transfer or an MCP server.
+For a private API, upload its OpenAPI file, or build the connector from your AI tool or by hand. With no API or webhooks at all, your AI coding tool can add them to your product's code: see [Get your product ready to connect](get-your-product-ready-to-connect.md). You can also connect through your database, file transfer or an MCP server.
 
 ### Can each of my customers use a different system?
 
