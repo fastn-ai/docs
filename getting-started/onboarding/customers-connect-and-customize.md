@@ -59,7 +59,15 @@ Your customers connect their own accounts in the widget and adjust each integrat
 
 ### In the onboarding
 
-The going-live item **Your first customer connects** opens **Try it as your first customer**. Open your product where the widget is embedded, as a test customer, and connect one of the apps you picked in [setup step 2](choose-integrations.md). Onboarding lists each real event from your product (widget loaded, connected, customized, first run) and unlocks **Finish** on the first customer connection. This item earns no AI credits.
+The going-live item **Your first customer connects** opens **Try it as your first customer**:
+
+1. Click **Open** your product, and sign in as a test customer where the widget is embedded.
+2. In the widget, connect one of the apps you picked in [setup step 2](choose-integrations.md), and sign in to it.
+3. Customize it the way your customers will: what syncs, and the fields. Save.
+
+<figure><img src="../../.gitbook/assets/screens/onboarding-first-customer.png" alt="Try it as your first customer: three steps in Acme as a test customer, an Open Acme button, and below it Live in Acme, 1 customer connected, with the event cin8 connected Cin7 Core, signed in on Cin7 Core's own page."><figcaption>Each real event from your product appears under <strong>Live in</strong> your product.</figcaption></figure>
+
+Onboarding lists each real event from your product (widget loaded, connected, customized, first run) and unlocks **Finish** on the first customer connection. This item earns no AI credits.
 
 ### Related docs
 
