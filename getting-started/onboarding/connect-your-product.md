@@ -120,6 +120,8 @@ Connecting your product is the optional going-live item **Connect** followed by 
    * **Connect to our database or files instead**: Fastn reads the data directly through a database or SFTP connection, with no code. Good for syncing data out; real-time events and writing back need an API or webhooks.
 
    Not sure? **Talk to us** emails the Fastn team.
+
+   <figure><img src="../../.gitbook/assets/screens/onboarding-how-should-fastn-connect.png" alt="How should fastn connect to Osano? Three choices: We have an API, We have nothing yet, and Connect to our database or files instead. Below: Not sure? Talk to us, Other ways to connect, Do it later, and a Choose an option button."><figcaption>When Fastn has no API docs for your product, it asks what you have.</figcaption></figure>
 3. Choose who builds the connector:
    * **Your AI tool** (recommended): Claude, ChatGPT, Gemini, Cursor and more. About 25 minutes, and no Fastn AI credits.
    * **The Fastn agent**: does it for you, using Fastn AI credits. On Scale and Enterprise. On Launch, this option reads **Upgrade to use the fastn agent**.

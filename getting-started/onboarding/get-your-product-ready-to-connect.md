@@ -40,11 +40,13 @@ If your product has an API but its docs aren't public, you don't need this guide
 
    If Fastn has no API docs for your product, it asks **How should fastn connect to** your product?
 
+   <figure><img src="../../.gitbook/assets/screens/onboarding-how-should-fastn-connect.png" alt="How should fastn connect to Osano? Three choices: We have an API, We have nothing yet, and Connect to our database or files instead. Below: Not sure? Talk to us, Other ways to connect, Do it later, and a Choose an option button."><figcaption>Pick what your product has today.</figcaption></figure>
+
 2. Select **We have nothing yet**, and click **Continue**.
 
    **You should see:** **Get** your product **ready to connect**, with a prompt for your AI tool.
 
-   <figure><img src="../../.gitbook/assets/screens/onboarding-get-ready-to-connect.png" alt="Get Cin7 ready to connect: Cin7 has no API or webhooks yet. A prompt card with Your AI tool set to Claude, the line Run it inside Cin7's code, a three-line prompt that uses fastn's product_integration_surface skill, Copy the prompt and Open Claude buttons, and a link reading fastn not in Claude yet? Add it. Below: Have API docs or an OpenAPI file now? Add them."><figcaption>The prompt to run in your product's code.</figcaption></figure>
+   <figure><img src="../../.gitbook/assets/screens/onboarding-get-ready-to-connect.png" alt="Get Osano ready to connect: Osano has no API or webhooks yet. A prompt card with Your AI tool set to Claude, the line Run it inside Osano's code, a three-line prompt that uses fastn's product_integration_surface skill, Copy the prompt and Open Claude buttons, and a link reading fastn not in Claude yet? Add it. Below: Have API docs or an OpenAPI file now? Add them, and Do it later."><figcaption>The prompt to run in your product's code.</figcaption></figure>
 
 3. In **Your AI tool**, select the tool you'll use. If Fastn isn't connected to it yet, click **fastn not in** your tool **yet? Add it**.
 4. Click **Copy the prompt**. The prompt reads:
