@@ -56,7 +56,7 @@ The **Get started** card at the bottom of the sidebar shows how many of the seve
 
 ### AI credits
 
-Onboarding can earn up to 50 AI credits: 15, 10, and 5 for the setup steps, and 20 for building an integration. The top bar of the onboarding page shows how many you've earned. They are used after any monthly credits and never expire. Launch has no monthly AI credits from 1 December 2026, and Launch accounts created from 25 November 2026 start with none, so these are a Launch account's only AI credits. Building in your own AI tool uses none. See [Billing and limits](../../manage/billing.md#credits).
+You earn up to 50 AI credits as you finish onboarding, shown in the tables above. The top bar of the onboarding page shows how many you've earned. Building in your own AI tool uses none. For how credits are spent, see [Billing and limits](../../manage/billing.md#credits).
 
 To build a first integration outside onboarding, see [Quickstart: your first integration](../quickstart.md).
 
