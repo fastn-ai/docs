@@ -109,6 +109,21 @@ Private API? Build it from your AI tool or by hand, and add your webhooks so you
 2. **Publish:** publish the connector to Live. Go to **Integrations → Connectors**, open your connector, and on **Overview → Versions** click **Publish to live**. Customers only run the Live version.
 3. **Register:** add it as your [product connector](../../manage/saas-connectors.md), so your customers can connect to it. Go to **Build → Connect your product**, click **Connect your product**, pick your connector, add its connection scopes, then click **Add connector**.
 
+## In the onboarding
+
+Connecting your product is the optional going-live item **Connect** followed by your product's name. An admin does it.
+
+1. On the onboarding page, click **Open** next to **Connect** your product. Fastn checks whether it already has a connector for your product. If it does, there's nothing to build.
+2. Choose who builds the connector:
+   * **Your AI tool** (recommended): Claude, ChatGPT, Gemini, Cursor and more. About 25 minutes, and no Fastn AI credits.
+   * **The Fastn agent**: does it for you, using Fastn AI credits. On Scale and Enterprise. On Launch, this option reads **Upgrade to use the fastn agent**.
+   * **Start small**: build a few actions now, and the rest later.
+3. If Fastn didn't find your API docs in setup step 1, it asks for them first. Paste a docs link or upload an OpenAPI file, or choose **Connect through a database or SFTP instead**.
+
+<figure><img src="../../.gitbook/assets/screens/onboarding-connect-your-product-docs.png" alt="Connect Acme: fastn needs your API docs. A field for a docs URL or an OpenAPI file, then Connect through a database or SFTP instead, No docs to share? Talk to us at support@fastn.ai, and Continue and Do it later buttons."><figcaption>When Fastn has no API docs for your product, it asks for them first.</figcaption></figure>
+
+**Do it later** leaves the item for later. It earns no Fastn AI credits.
+
 ## Common questions
 
 ### Does work have to start from an event in my product?
