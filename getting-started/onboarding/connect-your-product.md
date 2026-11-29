@@ -117,7 +117,7 @@ Connecting your product is the optional going-live item **Connect** followed by 
 2. Choose who builds the connector:
    * **Your AI tool** (recommended): Claude, ChatGPT, Gemini, Cursor and more. About 25 minutes, and no Fastn AI credits.
    * **The Fastn agent**: does it for you, using Fastn AI credits. On Scale and Enterprise. On Launch, this option reads **Upgrade to use the fastn agent**.
-   * **Start small**: build a few actions now, and the rest later.
+   * **Start small**: the Fastn agent builds two actions now, and the rest later. Also on Scale and Enterprise.
 3. If Fastn didn't find your API docs in setup step 1, it asks for them first. Paste a docs link or upload an OpenAPI file, or choose **Connect through a database or SFTP instead**.
 
 <figure><img src="../../.gitbook/assets/screens/onboarding-connect-your-product-docs.png" alt="Connect Acme: fastn needs your API docs. A field for a docs URL or an OpenAPI file, then Connect through a database or SFTP instead, No docs to share? Talk to us at support@fastn.ai, and Continue and Do it later buttons."><figcaption>When Fastn has no API docs for your product, it asks for them first.</figcaption></figure>
