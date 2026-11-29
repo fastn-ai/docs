@@ -35,7 +35,7 @@ Your role changes the path. A CTO, engineering lead or developer gets a shorter 
 
 | Step | What you do | Done when | AI credits |
 | --- | --- | --- | --- |
-| **1. Check your product** | Fastn reads your product's site for your API, your competitors and the apps your customers use. It takes one to three minutes. Then, on **Here's what we found**, click **Looks right** or edit each row. | You confirm what Fastn found | 15 |
+| **1. Check your product** | Fastn reads your product's site for your API, your competitors and the apps your customers use. It takes one to three minutes. Then, on **Here's what we found**, click **Looks right** or edit each row. If Fastn found no API docs and no webhooks, it asks **How should fastn connect to** your product: **We have an API**, **We send webhooks**, **We have nothing yet**, or **Connect to our database or files instead**. | You confirm what Fastn found | 15 |
 | **2. Pick your integrations** | Pick every app your customers need. Each app that has a connector in Fastn appears in your widget, ready for customers to connect, with nothing to build. You need at least one pick to go on. See [Pick your integrations](choose-integrations.md). | Your widget offers at least one app, or the whole catalog is on | 10 |
 | **3. Set up the widget** | Make the widget match your product, and choose who adds it: **I'll add it**, **My developer** or **My AI tool**. See [Set up and add the widget](embed-the-widget.md). | The widget loads in your product, or a customer connects through it | 5 |
 
@@ -56,7 +56,7 @@ The **Get started** card at the bottom of the sidebar shows how many of the seve
 
 ### AI credits
 
-Onboarding can earn up to 50 AI credits: 15, 10, and 5 for the setup steps, and 20 for building an integration. The top bar of the onboarding page shows how many you've earned. They are used after any monthly credits and never expire. Launch has no monthly AI credits from 1 December 2026, and Launch accounts created from 25 November 2026 start with none, so these are a Launch account's only AI credits. Building in your own AI tool uses none. See [Billing and limits](../../manage/billing.md#credits).
+You earn up to 50 AI credits as you finish onboarding, shown in the tables above. The top bar of the onboarding page shows how many you've earned. Building in your own AI tool uses none. For how credits are spent, see [Billing and limits](../../manage/billing.md#credits).
 
 To build a first integration outside onboarding, see [Quickstart: your first integration](../quickstart.md).
 
