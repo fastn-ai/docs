@@ -36,9 +36,9 @@ Codex detects that Fastn uses OAuth and starts the sign-in straight away. It pri
 {% step %}
 #### Sign in to Fastn
 
-In the browser, sign in to Fastn if asked. If you belong to more than one Fastn org, pick the workspace Codex works in and click **Connect**. When the terminal prints *Successfully logged in.*, you are done.
+In the browser, sign in to Fastn if asked. If you belong to more than one Fastn organization, pick the workspace Codex works in and click **Connect**. See [Choose the workspace](README.md#choose-the-workspace). When the terminal prints *Successfully logged in.*, you are done.
 
-<figure><img src="../../.gitbook/assets/mcp-codex-choose-workspace.webp" alt="Fastn's page titled Which workspace should Codex (chatgpt.com) use?, with The org selected in Fastn chosen, a list of orgs and a Connect button"><figcaption><strong>The org selected in Fastn</strong> follows whichever org you have open in the Fastn dashboard; picking a named org pins Codex to it.</figcaption></figure>
+<figure><img src="../../.gitbook/assets/mcp-codex-choose-workspace.webp" alt="Fastn's page titled Which workspace should Codex (chatgpt.com) use?, with The org selected in Fastn chosen, a list of organizations and a Connect button"><figcaption>With more than one Fastn organization, pick the one Codex works in.</figcaption></figure>
 
 If the browser does not open, copy the URL Codex printed. To sign in again later, run `codex mcp login fastn`.
 {% endstep %}
@@ -71,12 +71,12 @@ url = "https://mcp.fastn.dev/fastn-workspace"
 Ask Codex to use Fastn by name the first time. For example:
 
 ```
-codex "Use the fastn MCP server: call its whoami tool and tell me the org name."
+codex "Use the fastn MCP server: call its whoami tool and tell me the organization name."
 ```
 
-Codex calls `fastnPlatform__whoami` and answers with the name of the org you picked when signing in. From there, ask for the integration in one sentence. See [Build from your AI tool](../building-from-your-ai-agent.md) for what happens next.
+Codex calls `fastnPlatform__whoami` and answers with the name of the organization you picked when signing in. From there, ask for the integration in one sentence. See [Build from your AI tool](../building-from-your-ai-agent.md) for what happens next.
 
 ## Troubleshooting
 
-* **Codex answers from the wrong org.** Run `codex mcp logout fastn`, then `codex mcp login fastn`, and pick the workspace again.
+* **Codex answers from the wrong organization.** Run `codex mcp logout fastn`, then `codex mcp login fastn`, and pick the workspace again.
 * **Fastn's tools are missing in the IDE extension.** The extension reads the same `~/.codex/config.toml`. Restart the extension after adding Fastn.

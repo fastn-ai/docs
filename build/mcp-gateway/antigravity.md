@@ -56,9 +56,9 @@ Fastn shows a red dot and an *Unauthorized* error until you sign in. Click **Aut
 {% step %}
 #### Pick the workspace
 
-Fastn opens in your browser. Sign in if asked. If you belong to more than one Fastn org, pick the workspace Antigravity works in and click **Connect**.
+Fastn opens in your browser. Sign in if asked. If you belong to more than one Fastn organization, pick the workspace Antigravity works in and click **Connect**. See [Choose the workspace](README.md#choose-the-workspace).
 
-<figure><img src="../../.gitbook/assets/mcp-antigravity-choose-workspace.webp" alt="Fastn's page titled Which workspace should Google Antigravity (antigravity.google) use?, with The org selected in Fastn chosen, a list of orgs and a Connect button"><figcaption><strong>The org selected in Fastn</strong> follows whichever org you have open in the Fastn dashboard; picking a named org pins Antigravity to it.</figcaption></figure>
+<figure><img src="../../.gitbook/assets/mcp-antigravity-choose-workspace.webp" alt="Fastn's page titled Which workspace should Google Antigravity (antigravity.google) use?, with The org selected in Fastn chosen, a list of organizations and a Connect button"><figcaption>With more than one Fastn organization, pick the one Antigravity works in.</figcaption></figure>
 {% endstep %}
 
 {% step %}
@@ -92,4 +92,4 @@ The CLI reads the same `~/.gemini/config/mcp_config.json`. Run `agy`, then type 
 
 * **Fastn never appears in Customizations.** Check the file uses `serverUrl` and is valid JSON, then click refresh under **MCP Servers**.
 * **The code is rejected.** Codes are single use. Click **Authenticate** again and paste the new code.
-* **Antigravity works on the wrong org.** Click **Sign out** on the Fastn row, then **Authenticate**, and pick the workspace again.
+* **Antigravity works on the wrong organization.** Click **Sign out** on the Fastn row, then **Authenticate**, and pick the workspace again.

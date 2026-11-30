@@ -46,9 +46,9 @@ Fastn shows *This MCP server requires authentication to get started.* Click **Au
 
 <figure><img src="../../.gitbook/assets/mcp-cline-needs-auth.webp" alt="Cline's MCP list with Fastn, a status dot, the message This MCP server requires authentication to get started, and Authenticate and Delete Server buttons"><figcaption>Cline signs in with OAuth, so no token is needed.</figcaption></figure>
 
-Fastn opens in your browser. Sign in if asked. If you belong to more than one Fastn org, pick the workspace Cline works in and click **Connect**.
+Fastn opens in your browser. Sign in if asked. If you belong to more than one Fastn organization, pick the workspace Cline works in and click **Connect**. See [Choose the workspace](README.md#choose-the-workspace).
 
-<figure><img src="../../.gitbook/assets/mcp-cline-choose-workspace.webp" alt="Fastn's page titled Which workspace should Cline use?, with The org selected in Fastn chosen, a list of orgs and a Connect button"><figcaption><strong>The org selected in Fastn</strong> follows whichever org you have open in the Fastn dashboard; picking a named org pins Cline to it.</figcaption></figure>
+<figure><img src="../../.gitbook/assets/mcp-cline-choose-workspace.webp" alt="Fastn's page titled Which workspace should Cline use?, with The org selected in Fastn chosen, a list of organizations and a Connect button"><figcaption>With more than one Fastn organization, pick the one Cline works in.</figcaption></figure>
 
 The browser shows *Authentication Successful* and closes itself. Back in VS Code, Fastn's dot turns green in Cline's list.
 {% endstep %}
@@ -56,7 +56,7 @@ The browser shows *Authentication Successful* and closes itself. Back in VS Code
 
 ## Use it
 
-Start a new Cline task and ask for the outcome in one sentence. To check the connection first, ask *Who am I in Fastn?* Cline asks before it runs a Fastn tool; approve it, and it answers with the org you picked when signing in.
+Start a new Cline task and ask for the outcome in one sentence. To check the connection first, ask *Who am I in Fastn?* Cline asks before it runs a Fastn tool; approve it, and it answers with the organization you picked when signing in.
 
 From here Cline works through the same steps as every AI tool: see [Build from your AI tool](../building-from-your-ai-agent.md).
 
@@ -83,4 +83,4 @@ Then click **Authenticate** on Fastn's row, as in step 3.
 
 * **`Invalid value for 'tools': maximum number of items is 128`.** The model Cline is using accepts at most 128 tools, and Fastn exposes more. Pick a different model in Cline's settings; the error comes from the model provider, not from Fastn.
 * **Fastn fails with a 405 error.** The `type` is wrong. Use `streamableHttp` (camelCase), not `sse` or `streamable-http`.
-* **Cline works on the wrong org.** Delete Fastn from Cline's **MCP** list, add it again, and pick the workspace when you authenticate.
+* **Cline works on the wrong organization.** Delete Fastn from Cline's **MCP** list, add it again, and pick the workspace when you authenticate.

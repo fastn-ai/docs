@@ -69,7 +69,7 @@ Each editor stores its MCP servers in an `mcp.json` file under the key `servers`
 {% endtab %}
 {% endtabs %}
 
-If you belong to more than one Fastn org, Fastn asks which workspace Copilot works in. Pick it and click **Connect**. **The org selected in Fastn** follows whichever org you have open in the Fastn dashboard; picking a named org pins Copilot to it.
+If you belong to more than one Fastn organization, Fastn asks which workspace Copilot works in. Pick it and click **Connect**. See [Choose the workspace](README.md#choose-the-workspace).
 
 ## Use it
 
@@ -88,4 +88,4 @@ Copilot's cloud agent (the coding agent that works on issues and pull requests o
 
 * **Fastn is added but Copilot never uses it.** Check that the chat is in **Agent** mode and that Fastn is turned on under the tools icon.
 * **The tools icon or the MCP settings are missing.** On Copilot Business or Enterprise, ask an organization owner to turn on the **MCP servers in Copilot** policy. Then update the Copilot extension or plugin.
-* **Copilot works on the wrong org.** Remove Fastn from `mcp.json`, sign out of Fastn in the editor, then add it again, and pick the workspace when you sign in. In VS Code, follow the steps in [VS Code](vscode.md#troubleshooting).
+* **Copilot works on the wrong organization.** Remove Fastn from `mcp.json`, sign out of Fastn in the editor, then add it again, and pick the workspace when you sign in. In VS Code, follow the steps in [VS Code](vscode.md#troubleshooting).
