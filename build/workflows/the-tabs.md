@@ -76,7 +76,7 @@ Shows what a sync changed, record by record. It stays empty until the workflow's
 Shows how to call this workflow from your backend, with a curl command you can copy:
 
 ```http
-POST https://api.fastn.dev/api/v1/workflows/<wfId>/execute
+POST https://api.fastn.dev/v1/workflows/<wfId>/execute
 ```
 
 Two headers steer it (`X-fastn-Test-Mode` and `x-fastn-env`) and you authenticate with an API key. The copied curl uses a test key (`fsk_test_<your-key>`) with `X-fastn-Test-Mode: true` and `x-fastn-env: test`; with a live key (`fsk_live_<your-key>`), drop the test-mode header. The [HTTP API reference](../../reference/api.md) covers it in full.

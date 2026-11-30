@@ -44,7 +44,7 @@ async function getFastnToken({ customerId, userId }) {
       .digest("hex");
   }
 
-  const res = await fetch(`${FASTN_API_URL}/api/v1/embed/token`, {
+  const res = await fetch(`${FASTN_API_URL}/v1/embed/token`, {
     method: "POST",
     headers,
     body: JSON.stringify({ userId }),

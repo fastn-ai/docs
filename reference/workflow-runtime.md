@@ -107,7 +107,7 @@ The slug is the one on the connector's Overview tab. Available actions and their
 
 Calls a [unified API](../build/unified-apis/README.md) (one canonical entity, served by whichever provider the running customer has connected), rather than naming a specific connector.
 
-This is the runtime counterpart to the `GET|POST /api/v1/unified/{category}/{entity}` endpoints on the Unified APIs page. Use it wherever you would otherwise write a branch per CRM: Fastn routes the call to `hubspot`, `salesforce`, or `zohoCrm`, so your code does not have to. The workflow editor's autocomplete shows the exact call shape.
+This is the runtime counterpart to the `GET|POST /v1/unified/{category}/{entity}` endpoints on the Unified APIs page. Use it wherever you would otherwise write a branch per CRM: Fastn routes the call to `hubspot`, `salesforce`, or `zohoCrm`, so your code does not have to. The workflow editor's autocomplete shows the exact call shape.
 
 ---
 

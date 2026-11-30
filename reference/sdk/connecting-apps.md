@@ -188,7 +188,7 @@ Answer:
 
 `orgId` is your customer id. The token is for the customer you created it for.
 
-`expiresIn` is in seconds: the token lasts eight hours. Treat the token as a credential. How the browser side uses it is in [Embedding the widget](../../embed/embedding/README.md) and [Token API](../../embed/embedding/token-api.md).
+`expiresIn` is in seconds: the token lasts eight hours. Treat the token as a credential. How the browser side uses it is in [Embedding the widget](../../embed/embedding/README.md) and [Embed token API](../../embed/embedding/token-api.md).
 
 ---
 

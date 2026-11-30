@@ -91,7 +91,7 @@ In this part, your backend gets a short-lived token from Fastn, and your fronten
 Check that your key works before you write code. Replace `<your-key>` with your API key, and `<your-customer-id>` with the External ID from step 1.2:
 
 ```bash
-curl -X POST https://api.fastn.dev/api/v1/embed/token \
+curl -X POST https://api.fastn.dev/v1/embed/token \
   -H "Authorization: Bearer fsk_test_<your-key>" \
   -H "X-fastn-Test-Mode: true" \
   -H "x-org-id: <your-customer-id>" \
@@ -108,7 +108,7 @@ Add a function to your backend that does the same request. Keep the API key in a
 ```javascript
 // Server-side only. Uses the fetch built into Node.js 18+.
 async function getFastnToken({ customerId, userId, userEmail, userName }) {
-  const res = await fetch("https://api.fastn.dev/api/v1/embed/token", {
+  const res = await fetch("https://api.fastn.dev/v1/embed/token", {
     method: "POST",
     headers: {
       "Authorization": `Bearer ${process.env.FASTN_API_KEY}`,
@@ -155,7 +155,7 @@ const { token } = await fetch("/api/fastn-token").then((r) => r.json());
 
 // The token names the customer and user, so the URL needs nothing else.
 const iframe = document.createElement("iframe");
-iframe.src = `https://api.fastn.dev/api/v1/embed/iframe?token=${token}`;
+iframe.src = `https://api.fastn.dev/v1/embed/iframe?token=${token}`;
 iframe.style.width = "100%";
 iframe.style.height = "100%";
 iframe.style.border = "none";

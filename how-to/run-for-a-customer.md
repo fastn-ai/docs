@@ -40,7 +40,7 @@ Before you run a workflow for a customer, ensure:
    The `input` object arrives in the workflow as `ctx.input`. To get the right fields, copy the ready curl from the workflow's **API** tab. This example uses a Test key, so it also sends `X-fastn-Test-Mode: true`:
 
    ```bash
-   curl -X POST https://api.fastn.dev/api/v1/workflows/WORKFLOW_ID/execute \
+   curl -X POST https://api.fastn.dev/v1/workflows/WORKFLOW_ID/execute \
      -H "Authorization: Bearer fsk_test_<your-key>" \
      -H "X-fastn-Test-Mode: true" \
      -H "x-fastn-env: test" \
@@ -61,7 +61,7 @@ Before you run a workflow for a customer, ensure:
 3. If the response was `202`, get the run with its execution id until it finishes.
 
    ```bash
-   curl https://api.fastn.dev/api/v1/workflows/WORKFLOW_ID/executions/EXECUTION_ID \
+   curl https://api.fastn.dev/v1/workflows/WORKFLOW_ID/executions/EXECUTION_ID \
      -H "Authorization: Bearer fsk_test_<your-key>" \
      -H "X-fastn-Test-Mode: true"
    ```
