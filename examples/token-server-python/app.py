@@ -43,7 +43,7 @@ def get_fastn_token(customer_id: str, user_id: str) -> str:
         headers["x-identity-hmac"] = identity_hash(customer_id, user_id)
 
     res = requests.post(
-        f"{FASTN_API_URL}/api/v1/embed/token",
+        f"{FASTN_API_URL}/v1/embed/token",
         headers=headers,
         json={"userId": user_id},
         timeout=30,

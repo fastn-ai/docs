@@ -135,7 +135,12 @@ The same workflow serves all of your customers, and headers on the request say w
 | `x-fastn-connections`           | The connections the installation uses.                         |
 | `x-fastn-installation-config`   | The configuration values that installation was set up with.    |
 
-**Naming the customer:** `x-org-id` is the one header that names a customer. Send your own id for the customer (the `orgId` you gave it when you created it) or Fastn's id for it. It must be one of your customers, or the call returns `404 IDENTITY_ORG_NOT_FOUND`. A partner backend can sign it: send `x-user-id` too, with `x-identity-hmac` (see [Verify caller identity](../manage/identity-verification.md)). A key set to Enforce must send them on every call (`401 IDENTITY_HEADERS_REQUIRED`). On a key pinned to one customer, `x-org-id` naming any other customer is refused with `400 IDENTITY_HEADERS_CONFLICT`, and so is a request whose `x-org-id` and `?orgId=` name two different customers. On a key limited to some customers, a customer outside that list is refused with `403 API_KEY_SCOPE_MISMATCH`, and a key that covers several customers must name one in `x-org-id` (`400 API_KEY_SCOPE_AMBIGUOUS`). Leave `x-org-id` out to act as your own organization, although a key set to Enforce still needs a signed `x-user-id`.
+**Naming the customer:** `x-org-id` is the one header that names a customer. Send your own id for it or Fastn's id for it; see [Find a customer's id](../tutorials/developer/finding-your-org-identifier.md). Leave it out to act as your own organization.
+
+* **A key set to Enforce** under [Verify caller identity](../manage/identity-verification.md) must also send `x-user-id` and `x-identity-hmac` on every call, even with no `x-org-id` (`401 IDENTITY_HEADERS_REQUIRED`).
+* **A key limited to one customer** refuses an `x-org-id` that names any other customer, and a request whose `x-org-id` and `?orgId=` name two different customers (`400 IDENTITY_HEADERS_CONFLICT`).
+* **A key limited to some customers** refuses a customer outside them (`403 API_KEY_SCOPE_MISMATCH`), and when it covers several, the call must name one in `x-org-id` (`400 API_KEY_SCOPE_AMBIGUOUS`).
+* **An `x-org-id` that isn't one of your customers** returns `404 IDENTITY_ORG_NOT_FOUND`.
 
 `x-fastn-connections` and `x-fastn-installation-config` are only read together with `x-installation-id`. On `/execute`, Fastn reloads the named installation and overlays its stored connections and configuration on the headers, so callers name an installation; they cannot pick connections by sending them.
 
@@ -173,62 +178,23 @@ A [webhook trigger](../build/triggers/README.md) gives you a public URL. Whether
 
 ## Embed tokens
 
-Tokens that scope the widget to one customer. Mint them from your backend with your API key; never expose the API key to a browser.
+An embed token opens the widget for one of your customers. Mint it from your backend with your API key, and never expose the key to a browser.
 
-### Mint a token
+| Endpoint | What it does |
+| --- | --- |
+| `POST /v1/embed/token` | Mint a token for a customer. It lasts eight hours. |
+| `POST /v1/embed/token/refresh` | Swap a live token for a new one, for up to seven days per session. |
 
-```
-POST /v1/embed/token
-```
-
-| Header            | Value                    |
-| ----------------- | ------------------------ |
-| `Authorization`   | `Bearer <API key>` (or `X-API-Key: <API key>`) |
-| `x-org-id`        | The customer: Fastn's id for it, or your own id for it |
-| `x-user-id`       | Optional. Your id for the user |
-| `x-identity-hmac` | Hex HMAC-SHA256 of `<x-org-id>\n<x-user-id>`, signed with the key's identity secret. Required when the key's **Verify caller identity** is set to Enforce |
-
-`x-org-id` names the customer the token is for, and with these headers the body can be empty. A key set to Enforce must send the signed headers: a request without them is `401 IDENTITY_HEADERS_REQUIRED`, even when the body names the customer. A key without identity verification can send `{"orgId": "…"}` in the body instead, with the same value; if you send both, they must name the same customer (`400 IDENTITY_ORG_MISMATCH`). A request that names no customer is refused with `400` `EMBED_TOKEN_REQUIRES_END_ORG_ID`. A key limited to a single customer names it with `orgId` in the body, set to Fastn's id for it: with such a key your own id for the customer is `404 Tenant not found`.
-
-```json
-{
-  "data": {
-    "token": "emb_…",
-    "userId": "…",
-    "role": "end_user",
-    "tierId": null,
-    "expiresAt": "…",
-    "expiresIn": 28800,
-    "orgId": "acme_customer_42"
-  }
-}
-```
-
-The token is `data.token`. `expiresIn` is **28800 seconds: eight hours**. `orgId` is the customer the token is scoped to, under your own id for it, and the returned role is always `end_user`.
-
-Every body field and error: [Generate embed tokens](../tutorials/developer/generating-embed-tokens.md).
-
-### Refresh
-
-```
-POST /v1/embed/token/refresh
-```
-
-The body is `{"token": "emb_…"}`, and no API key is sent: the token is the credential. The answer carries `data.token`, `data.role`, `data.expiresAt`, and `data.expiresIn`, with no `userId` or `tierId`. `expiresIn` is the seconds the new token has left, below 28800 near the seven-day cap.
-
-{% hint style="warning" %}
-**Refresh is capped at seven days per session.** At the cap the widget posts `fastn:session-expired` to the parent window and stops: refreshing again does not extend it. Listen for that message and start a new session by minting a fresh token. A host app that assumes refresh is indefinite strands long-lived sessions.
-{% endhint %}
-
-### Using the token
-
-The iframe endpoint takes it on the query string:
+The page then loads the widget with the token:
 
 ```
 https://api.fastn.dev/v1/embed/iframe?token=emb_…
 ```
 
-That URL carries a live credential. Treat it like one: build it server-side per session, and do not log or share it. Full setup in [Embedding the widget](../embed/embedding/README.md).
+That URL carries a live credential: build it per session, and don't log or share it.
+
+* Every header, body field and error: [Embed token API](../embed/embedding/token-api.md).
+* The backend function, with code: [Generate embed tokens](../tutorials/developer/generating-embed-tokens.md).
 
 ---
 

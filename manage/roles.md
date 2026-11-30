@@ -66,7 +66,7 @@ Eleven resources, 44 permissions in all:
 Some things are gated by role directly rather than by a grantable permission, and cannot be turned on or off per user:
 
 * **Use the AI assistant**: the agent service checks the caller's role. Every built-in role except Viewer has it.
-* **Read the audit log**: `/api/v1/audit-log` is restricted to account owners and admins.
+* **Read the audit log**: `/v1/audit-log` is restricted to account owners and admins.
 * **Manage the Unified API catalog**: Platform Admin only. Admin and Owner can read and execute the catalog but not change it.
 
 ### Custom roles

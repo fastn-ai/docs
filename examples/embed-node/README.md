@@ -26,8 +26,8 @@ Open http://localhost:3000.
 
 ## How it works
 
-* `server.js` calls `POST /api/v1/embed/token` with your API key and the customer in `x-org-id`, and returns only `data.token`.
-* `public/index.html` fetches a fresh token on every load and opens `https://api.fastn.dev/api/v1/embed/iframe?token=...`.
+* `server.js` calls `POST /v1/embed/token` with your API key and the customer in `x-org-id`, and returns only `data.token`.
+* `public/index.html` fetches a fresh token on every load and opens `https://api.fastn.dev/v1/embed/iframe?token=...`.
 * If your key verifies caller identity, set `FASTN_IDENTITY_SECRET` and the server signs `x-org-id` and `x-user-id` as `x-identity-hmac`.
 
 Before going live, replace `currentUser()` with your own session lookup, and set **Allowed Origins** in the widget builder to your domains. See the [embedding quickstart](https://docs.fastn.ai/embed/embedding/embedding-quickstart).

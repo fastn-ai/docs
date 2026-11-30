@@ -42,7 +42,7 @@ Then choose how to mount it.
 {% hint style="danger" %}
 **The snippet on this tab contains a live token.** It is there so you can paste it and see the widget working in seconds, and it is not safe for production: anyone with the URL can act as that customer until the token expires.
 
-For production, mint short-lived tokens from your backend and keep them out of the URL. The [SDK](sdk.md) is built for that pattern, and the [Token API](token-api.md) is how you mint them.
+For production, mint short-lived tokens from your backend and keep them out of the URL. The [SDK](sdk.md) is built for that pattern, and the [Embed token API](token-api.md) is how you mint them.
 {% endhint %}
 
 ## Shareable links
@@ -78,5 +78,5 @@ A shareable link suits the cases where you cannot embed at all: onboarding a cus
 
 * [Iframe](iframe.md)
 * [SDK](sdk.md)
-* [Token API](token-api.md)
+* [Embed token API](token-api.md)
 * [Integration flow](integration-flow.md)

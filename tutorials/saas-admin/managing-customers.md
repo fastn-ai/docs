@@ -35,11 +35,7 @@ Each company using your product is a customer. Each customer gets an isolated sp
 
 #### Which identifier to use
 
-API calls and widget configuration identify a customer. Use Fastn's customer id, or the External ID shown on the customer (your own id if you set one when creating the customer; otherwise it defaults to the slug). An identifier that matches neither returns 404 "Tenant not found".
-
-{% hint style="info" %}
-Pick one convention early. Changing identifiers later means updating every API call.
-{% endhint %}
+API calls and the widget name a customer by Fastn's customer id or by its External ID. For which to use, and where to find each, see [Find a customer's id](../developer/finding-your-org-identifier.md).
 
 ### Customer isolation
 
@@ -107,5 +103,5 @@ The columns are **Who**, **Action**, **Resource**, **Customer**, **Result**, and
 
 ### Next steps
 
-* Use the customer's id in a token request: [Find your org identifier](../developer/finding-your-org-identifier.md).
+* Use the customer's id in a token request: [Find a customer's id](../developer/finding-your-org-identifier.md).
 * Run a workflow for one customer: [Run an integration for one customer](../../how-to/run-for-a-customer.md).

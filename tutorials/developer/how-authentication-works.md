@@ -42,7 +42,7 @@ Fastn uses a few credentials, each held by a different party. Your API key stays
 
 A call acts for one of your customers when it sends `x-org-id`: your own id for the customer (its **External ID**), or Fastn's id for it. Leave it out to act as your own organization.
 
-A key can reach every customer or only the ones you pick. A backend that serves many customers uses a key that reaches every customer, and names one in each call. See [Find your org identifier](finding-your-org-identifier.md) and [Scoping a call to a customer](../../reference/api.md#scoping-a-call-to-a-customer).
+A key can reach every customer or only the ones you pick. A backend that serves many customers uses a key that reaches every customer, and names one in each call. See [Find a customer's id](finding-your-org-identifier.md) and [Scoping a call to a customer](../../reference/api.md#scoping-a-call-to-a-customer).
 
 ### Test and Live keys
 

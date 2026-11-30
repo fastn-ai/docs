@@ -45,7 +45,7 @@ import { FastnHub } from '@fastn-ai/embed/react';
 />
 ```
 
-Here `/api/fastn-token` is your own backend route, which mints a token with the [Token API](token-api.md) and returns `{ "token": "emb_..." }` to the browser, never the API key. Copy the exact props from the dashboard's generated snippet. They are rendered there for the customer you selected.
+Here `/api/fastn-token` is your own backend route, which mints a token with the [Embed token API](token-api.md) and returns `{ "token": "emb_..." }` to the browser, never the API key. Copy the exact props from the dashboard's generated snippet. They are rendered there for the customer you selected.
 
 ### Build your own UI
 
@@ -56,7 +56,7 @@ Here `/api/fastn-token` is your own backend route, which mints a token with the 
 Not an npm install: a hosted bundle you load with a `<script>` tag.
 
 ```html
-<script src="https://YOUR_FASTN_HOST/api/v1/embed/assets/fastn-embed.min.js"></script>
+<script src="https://YOUR_FASTN_HOST/v1/embed/assets/fastn-embed.min.js"></script>
 ```
 
 ```javascript

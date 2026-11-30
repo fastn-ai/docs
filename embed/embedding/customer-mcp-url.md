@@ -23,7 +23,7 @@ A customer MCP URL connects a customer's AI client, such as Claude or Cursor, to
 Call this with the customer's [embed token](token-api.md). Mint the token on your backend as usual, and always send `userId` for the person the connection is for. Without it, the token gets a random user id: the call still works, but the client sees none of that person's own connections.
 
 ```bash
-curl -X POST https://api.fastn.dev/api/v1/embed/mcp-connect-codes \
+curl -X POST https://api.fastn.dev/v1/embed/mcp-connect-codes \
   -H "Authorization: Bearer <embed token>" \
   -H "Content-Type: application/json" \
   -d '{}'
@@ -77,8 +77,8 @@ Call these from your backend with a key that acts for your own organization and 
 
 | Task | Call |
 | --- | --- |
-| List one customer's connections | `GET /api/v1/embed/share-links?kind=mcp&orgId=<your id for the customer>` |
-| Disconnect one | `DELETE /api/v1/embed/share-links/{id}` |
+| List one customer's connections | `GET /v1/embed/share-links?kind=mcp&orgId=<your id for the customer>` |
+| Disconnect one | `DELETE /v1/embed/share-links/{id}` |
 
 The list returns the newest 200 rows, including disconnected ones. Skip any row with a `revoked_at`. Leave out `orgId` and it spans all your customers, so always send it when you show the list to a customer. Rows do not say which person connected. Disconnecting a row that is already disconnected returns `404`.
 

@@ -23,7 +23,7 @@ Common errors when embedding Fastn, with their causes and fixes.
 
 Embed tokens expire after 8 hours. If a token is hardcoded into your frontend or cached and reused, it works until it expires, then the iframe loads blank with no obvious error.
 
-**Fix:** Generate a fresh token from your backend on each page load. Never hardcode or cache tokens. See [Generate embed tokens](generating-embed-tokens.md).
+**Fix:** Generate a fresh token from your backend on each page load. Never hardcode or cache tokens. See [Generate embed tokens](generating-embed-tokens.md#generate-a-token-for-each-page-load).
 
 **Also check:** In production, confirm `FASTN_API_KEY` is bound on the runtime, not only present in CI. An undefined API key means token generation fails silently. See [Deployment](deployment.md).
 
@@ -31,7 +31,9 @@ Embed tokens expire after 8 hours. If a token is hardcoded into your frontend or
 
 **Most likely cause:** the wrong customer identifier.
 
-For `x-org-id`, or `orgId` in the body, use Fastn's customer id, or the External ID shown on the customer (your own id if you set one when creating the customer; otherwise it defaults to the slug). An id that matches neither returns `404`: `IDENTITY_ORG_NOT_FOUND` for `x-org-id`, `Tenant not found` for `orgId`. With a key limited to a single customer, only Fastn's id works in `orgId`. See [Generate embed tokens](generating-embed-tokens.md).
+`x-org-id` returns `404 IDENTITY_ORG_NOT_FOUND`, or `orgId` returns `404 Tenant not found`, when the id matches none of your customers.
+
+**Fix:** Send Fastn's customer id or the customer's External ID. With a key limited to a single customer, only Fastn's id works, in `orgId`. See [Find a customer's id](finding-your-org-identifier.md).
 
 ### 401 on the token request
 
@@ -39,7 +41,7 @@ For `x-org-id`, or `orgId` in the body, use Fastn's customer id, or the External
 
 Such a key refuses a token request that names the customer only in the body, or in `x-org-id` with no hash: `401 IDENTITY_HEADERS_REQUIRED` when there are no identity headers, `401 IDENTITY_HMAC_INVALID` when the hash is missing or wrong.
 
-**Fix:** Send `x-org-id`, `x-user-id`, and `x-identity-hmac`, computed with the key's identity secret. See [Generate embed tokens](generating-embed-tokens.md).
+**Fix:** Send `x-org-id`, `x-user-id`, and `x-identity-hmac`, computed with the key's identity secret. See [Generate embed tokens](generating-embed-tokens.md) and [Embed token API](../../embed/embedding/token-api.md#errors).
 
 ### Requests fail with a test key
 
@@ -63,4 +65,4 @@ The iframe URL takes the token alone (`?token=<token>`); an older snippet that a
 
 The token is nested under `data` in the response: `response.data.token`, not `response.token`.
 
-**Fix:** Read `json.data.token`. See [Generate embed tokens](generating-embed-tokens.md).
+**Fix:** Read `json.data.token`. See [Embed token API](../../embed/embedding/token-api.md#response).

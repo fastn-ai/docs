@@ -47,7 +47,7 @@ For every option in the dialog, see [API keys](../../manage/api-keys.md).
 Ask Fastn for an embed token for your customer. Replace `<your-customer-id>` with the customer's External ID:
 
 ```bash
-curl -X POST https://api.fastn.dev/api/v1/embed/token \
+curl -X POST https://api.fastn.dev/v1/embed/token \
   -H "Authorization: Bearer $FASTN_API_KEY" \
   -H "X-fastn-Test-Mode: true" \
   -H "x-org-id: <your-customer-id>" \

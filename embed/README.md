@@ -40,14 +40,14 @@ One HTML tag, with a token minted by your backend for the signed-in customer.
 
 ```html
 <iframe
-  src="https://api.fastn.dev/api/v1/embed/iframe?token=YOUR_EMBED_TOKEN"
+  src="https://api.fastn.dev/v1/embed/iframe?token=YOUR_EMBED_TOKEN"
   style="width:100%; height:600px; border:none"
   allow="clipboard-write"
   referrerpolicy="strict-origin-when-cross-origin"
 ></iframe>
 ```
 
-[Iframe](embedding/iframe.md) · [Token API](embedding/token-api.md) · [Embedding quickstart](../tutorials/developer/embedding-quickstart.md)
+[Iframe](embedding/iframe.md) · [Embed token API](embedding/token-api.md) · [Embedding quickstart](../tutorials/developer/embedding-quickstart.md)
 {% endtab %}
 
 {% tab title="SDK" %}

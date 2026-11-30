@@ -56,7 +56,7 @@ Beyond those, the surest way to see what your organization actually emits is the
 
 ### Who can read it
 
-Restricted to account owners and admins. This is enforced by role at the API layer (`/api/v1/audit-log`) and cannot be granted or revoked per user. See [Roles](roles.md).
+Restricted to account owners and admins. This is enforced by role at the API layer (`/v1/audit-log`) and cannot be granted or revoked per user. See [Roles](roles.md).
 
 ### What to look for
 

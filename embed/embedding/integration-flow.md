@@ -107,7 +107,7 @@ Pass the token to your frontend and embed the iframe:
 
 ```html
 <iframe
-  src="https://api.fastn.dev/api/v1/embed/iframe?token=<token>"
+  src="https://api.fastn.dev/v1/embed/iframe?token=<token>"
   style="width:100%;height:600px;border:none"
   allow="clipboard-write"
   referrerpolicy="strict-origin-when-cross-origin">
@@ -125,7 +125,7 @@ This endpoint needs an API key with full access (the **Admin** preset). An **Emb
 **Endpoint**
 
 ```
-POST https://api.fastn.dev/api/v1/orgs
+POST https://api.fastn.dev/v1/orgs
 ```
 
 **Headers**
@@ -170,7 +170,7 @@ Do not send the new customer's id as `x-org-id`. It names a customer that must a
 **Endpoint**
 
 ```
-POST https://api.fastn.dev/api/v1/embed/token
+POST https://api.fastn.dev/v1/embed/token
 ```
 
 **Headers**
@@ -191,7 +191,7 @@ x-identity-hmac: <IDENTITY_HASH>  // optional, recommended for security
 { "userId": "<USER_ID>" }
 ```
 
-Send `userId` (or an attested `x-user-id`) so each person at the customer gets their own session; without one, every token gets a random user id. `x-identity-hmac` is required when the API key's identity verification is set to Enforce. The full field list is on [Token API](token-api.md), and every error, with a curl for each way of naming the customer, is in [Generate embed tokens](../../tutorials/developer/generating-embed-tokens.md).
+Send `userId` (or an attested `x-user-id`) so each person at the customer gets their own session; without one, every token gets a random user id. `x-identity-hmac` is required when the API key's identity verification is set to Enforce. The full field list is on [Embed token API](token-api.md), and every error, with a curl for each way of naming the customer, is in [Generate embed tokens](../../tutorials/developer/generating-embed-tokens.md).
 
 **Response**
 
@@ -220,7 +220,7 @@ This call needs a key with `connections.create`, and the lookups below need `con
 **Endpoint**
 
 ```
-POST https://api.fastn.dev/api/v1/connections
+POST https://api.fastn.dev/v1/connections
 ```
 
 **Headers**
@@ -249,8 +249,8 @@ x-identity-hmac: <IDENTITY_HASH>  // optional, recommended for security
 
 | Field | Required | Meaning |
 | --- | --- | --- |
-| `connectorId` | Yes | The connector. For your own product, `GET /api/v1/saas-connectors` lists it. |
-| `authMethodId` | Yes | The auth method on that connector. `GET /api/v1/auth-methods?connectorId=<CONNECTOR_ID>` lists them. |
+| `connectorId` | Yes | The connector. For your own product, `GET /v1/saas-connectors` lists it. |
+| `authMethodId` | Yes | The auth method on that connector. `GET /v1/auth-methods?connectorId=<CONNECTOR_ID>` lists them. |
 | `credentials` | Yes | The values for that auth method. |
 | `orgId` | No | The customer, if you do not send `x-org-id`: your own id for it, or Fastn's id for it. If you send both, they must match. **With neither, the connection is created on your own organization, not a customer's.** |
 | `name` | No | A display name, unique per connector and customer. A name already in use returns `409`. Leave it out and Fastn generates one. |
@@ -260,7 +260,7 @@ x-identity-hmac: <IDENTITY_HASH>  // optional, recommended for security
 **The field names in `credentials` come from the auth method.** Each method lists them under `inputContract.properties`, so read them before you build this call. A method whose contract has a `token` field takes `{ "token": "..." }`:
 
 ```bash
-curl "https://api.fastn.dev/api/v1/auth-methods?connectorId=$CONNECTOR_ID" \
+curl "https://api.fastn.dev/v1/auth-methods?connectorId=$CONNECTOR_ID" \
   -H "Authorization: Bearer $FASTN_API_KEY"
 ```
 
@@ -283,7 +283,7 @@ curl "https://api.fastn.dev/api/v1/auth-methods?connectorId=$CONNECTOR_ID" \
 A complete call for one customer:
 
 ```bash
-curl -X POST https://api.fastn.dev/api/v1/connections \
+curl -X POST https://api.fastn.dev/v1/connections \
   -H "Authorization: Bearer $FASTN_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -295,7 +295,7 @@ curl -X POST https://api.fastn.dev/api/v1/connections \
   }'
 ```
 
-The call answers `201` with the new connection. It only creates: to replace a customer's credentials, such as when rotating a token, call `PUT /api/v1/connections/{id}` with the new `credentials`. Other answers:
+The call answers `201` with the new connection. It only creates: to replace a customer's credentials, such as when rotating a token, call `PUT /v1/connections/{id}` with the new `credentials`. Other answers:
 
 | Response | Means |
 | --- | --- |

@@ -104,7 +104,7 @@
   * [Embedding quickstart](tutorials/developer/embedding-quickstart.md)
   * [Iframe](embed/embedding/iframe.md)
   * [SDK](embed/embedding/sdk.md)
-  * [Token API](embed/embedding/token-api.md)
+  * [Embed token API](embed/embedding/token-api.md)
   * [Generate embed tokens](tutorials/developer/generating-embed-tokens.md)
   * [Integration flow](embed/embedding/integration-flow.md)
   * [Customers and isolation](tutorials/developer/understanding-tenancy.md)
@@ -112,7 +112,7 @@
 * [Go-live checklist](embed/embedding/production-checklist.md)
 * [API keys](manage/api-keys.md)
   * [Verify caller identity](manage/identity-verification.md)
-  * [Find your org identifier](tutorials/developer/finding-your-org-identifier.md)
+  * [Find a customer's id](tutorials/developer/finding-your-org-identifier.md)
 
 ## Operate
 

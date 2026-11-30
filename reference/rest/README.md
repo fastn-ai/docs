@@ -25,7 +25,7 @@ This reference lists the REST endpoints you can call with an API key. It is gene
 https://api.fastn.dev
 ```
 
-Paths here start with `/v1`. The same routes also answer under `/api/v1`, which is the form the [HTTP API](../api.md) guide uses.
+Paths here start with `/v1`. The same routes also answer under `/api/v1`, which older examples use.
 
 ## Authentication
 

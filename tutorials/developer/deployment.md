@@ -22,7 +22,7 @@ When you deploy the application you've embedded Fastn into, the main considerati
 
 Your embedded integration needs `FASTN_API_KEY`, your `fsk_` API key, available to the server-side function that generates embed tokens.
 
-The customer id you send as `x-org-id` is not an environment variable. Read it from the signed-in user's session on each request; see [Find your org identifier](finding-your-org-identifier.md). A fixed `FASTN_ORG_ID` is only for a local test with one customer.
+The customer id you send as `x-org-id` is not an environment variable. Read it from the signed-in user's session on each request; see [Find a customer's id](finding-your-org-identifier.md). A fixed `FASTN_ORG_ID` is only for a local test with one customer.
 
 On some hosts, environment variables set in a CI pipeline are not automatically available to the deployed runtime. They bind at deploy time on the hosting target, not from the pipeline's own secrets. If the token function reads an undefined API key in production, token generation fails and the embed renders blank.
 

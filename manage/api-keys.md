@@ -117,7 +117,7 @@ The dialog keeps a live summary sentence at the bottom describing what you have 
 ### Using a key
 
 ```bash
-curl -X POST https://api.fastn.dev/api/v1/workflows/WORKFLOW_ID/execute \
+curl -X POST https://api.fastn.dev/v1/workflows/WORKFLOW_ID/execute \
   -H "Authorization: Bearer fsk_live_<your-key>" \
   -H "Content-Type: application/json" \
   -d '{ "input": { "key": "value" } }'
