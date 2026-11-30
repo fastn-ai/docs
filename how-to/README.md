@@ -30,6 +30,6 @@ Each guide solves one task from start to finish, with code you can copy. They as
 More task guides:
 
 * [Let a customer use their integrations from Claude](../embed/embedding/customer-mcp-url.md)
-* [Create a connection with credentials you already hold](../embed/embedding/integration-flow.md#create-a-connection-for-a-customer)
+* [Create a connection with credentials you already hold](../embed/embedding/create-a-connection.md)
 * [Get alerted when a run fails](../operate/alerts.md)
 * [Code samples](../reference/code-samples.md): every sample in these docs, by task and language

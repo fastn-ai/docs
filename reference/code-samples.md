@@ -38,7 +38,8 @@ Complete projects you can clone and run, in [fastn-ai/docs/examples](https://git
 | Compute the identity hash | Node.js | [Verify caller identity](../manage/identity-verification.md) |
 | Render the widget in an iframe | HTML | [Iframe](../embed/embedding/iframe.md) |
 | Render the widget with the SDK, including React | HTML, JavaScript, React | [SDK](../embed/embedding/sdk.md) |
-| Register a customer and create a connection for them | curl, JavaScript | [Integration flow](../embed/embedding/integration-flow.md) |
+| Register a customer | curl | [Register customers](../embed/embedding/integration-flow.md) |
+| Create a connection for a customer | curl | [Create a connection for a customer](../embed/embedding/create-a-connection.md) |
 | Refresh a token | HTTP | [Tokens](../embed/embedding/token-api.md) |
 | Create a customer MCP URL | curl | [Customer MCP URL](../embed/embedding/customer-mcp-url.md) |
 | Handle widget callbacks | JSON payloads | [Widget callbacks](widget-callbacks.md) |
