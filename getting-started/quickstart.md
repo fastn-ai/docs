@@ -45,11 +45,15 @@ Your AI tool builds the integration through the Fastn MCP server, a connection t
 1. In the Fastn dashboard, click **Connect your AI tool** in the top bar.
 2. Choose your AI tool and follow the steps shown for it.
 3. Sign in with your Fastn account when your AI tool asks. No API key is needed.
-4. In Claude, open a new chat, click **+** → **Connectors**, and switch **fastn** on. Claude only uses Fastn in a chat where it's switched on. For other AI tools, see their page under [Fastn MCP server](../build/mcp-gateway/README.md).
+4. In Claude, open a new chat, click **+** → **Connectors**, and switch **fastn** on. This is the connector you just added, for `https://mcp.fastn.dev/fastn-workspace`. For other AI tools, see their page under [Fastn MCP server](../build/mcp-gateway/README.md).
+
+   {% hint style="warning" %}
+   Claude only uses Fastn in a chat where **fastn** is switched on. Without it, Claude has none of Fastn's tools and can't build the integration.
+   {% endhint %}
 
 <figure><img src="../.gitbook/assets/screens/connect-your-ai-tool.webp" alt="The Connect your AI tool dialog: Claude recommended with Add to Claude, tiles for other AI tools, the MCP server URL https://mcp.fastn.dev/fastn-workspace with Copy, and OAuth 2.0 sign-in with no API key"><figcaption>The <strong>Connect your AI tool</strong> dialog.</figcaption></figure>
 
-**You should see:** Fastn's tools listed in your AI tool.
+**You should see:** Fastn's tools listed in your AI tool. In Claude, **fastn** is switched on under **+** → **Connectors**.
 
 ### Step 2: Describe the integration
 
@@ -79,9 +83,14 @@ Never paste passwords or API keys into the chat.
 
 The agent asks only what it can't work out itself, in one set of questions, with its recommended answer already selected.
 
-1. When it asks whether the integration runs on **your own** accounts or **your customers'** accounts, choose your own. This quickstart posts to your own Slack channel.
+1. When it asks whether the integration is for **yourself**, on your own accounts, or for **your customers**, on their accounts, choose yourself. This quickstart posts to your own Slack channel.
 
-   Choose your customers' accounts when you build an integration to offer in your product, where each customer connects their own apps. See [Embedding quickstart](../tutorials/developer/embedding-quickstart.md).
+   Either way, the agent builds the integration into the widget from step 3. Your answer decides whose accounts the integration uses:
+
+   | Answer | Whose accounts it uses | When to choose it |
+   | --- | --- | --- |
+   | For yourself | The accounts you connected in step 3 | An automation for your own team, like this one |
+   | For your customers | Each customer connects their own accounts in the widget | An integration you offer in your product. See [Embedding quickstart](../tutorials/developer/embedding-quickstart.md). |
 
 2. Answer any other questions, or keep the recommended answers.
 3. If the agent asks you to approve the field mappings or the test cases, review them and approve.
@@ -110,6 +119,8 @@ A **Fully Mock** run uses stored sample responses instead of calling HubSpot and
 **You should see:** the run's output, with each step and its result.
 
 You've built and tested your first integration. Along the way, the agent also published the workflow, added the trigger that starts it when a contact is created, and attached both to the widget from step 3. Its last message tells you how to open that widget.
+
+The field mappings you approved in step 4 are saved with the widget, not written into the workflow's code. To change them later, such as which Slack channel it posts to, open the widget under **Embed → Widget**, or ask the agent.
 
 Nothing goes live for your customers until you deploy it.
 
