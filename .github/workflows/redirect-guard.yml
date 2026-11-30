@@ -1,0 +1,84 @@
+name: Redirect guard
+
+# Catches docs pages that disappear without a redirect, including pages moved
+# or deleted in the GitBook editor, so old links and Google results never 404.
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  pr-check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Moved or deleted pages need a redirect
+        run: |
+          base=${{ github.event.pull_request.base.sha }}
+          removed=$(git diff --name-status -M "$base"...HEAD -- '*.md' | awk '$1 ~ /^(D|R)/ {print $2}' | grep -vE '^(\.github|scripts|examples)/' || true)
+          if [ -z "$removed" ]; then echo "No pages moved or deleted."; exit 0; fi
+          if git diff --name-only "$base"...HEAD | grep -qx '.gitbook.yaml'; then
+            echo "Pages moved or deleted, and .gitbook.yaml changed:"; echo "$removed"; exit 0
+          fi
+          echo "::error::These pages were moved or deleted with no redirect added:"
+          echo "$removed"
+          echo "Add a redirect for each old URL to .gitbook.yaml, or as a permanent site redirect in GitBook (Settings > Redirects, Permanent on). See STYLE-GUIDE.md."
+          exit 1
+
+  live-check:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for GitBook to publish
+        if: github.event_name == 'push'
+        run: sleep 180
+      - name: Restore the pages seen in past runs
+        uses: actions/cache/restore@v4
+        with:
+          path: seen-urls.txt
+          key: seen-urls-${{ github.run_id }}
+          restore-keys: seen-urls-
+      - name: Check every known docs URL
+        id: check
+        run: |
+          set +e
+          python3 scripts/redirect_guard.py --out broken.txt --seen seen-urls.txt | tee report.txt
+          echo "broken=$(wc -l < broken.txt | tr -d ' ')" >> "$GITHUB_OUTPUT"
+      - name: Remember the pages seen
+        uses: actions/cache/save@v4
+        with:
+          path: seen-urls.txt
+          key: seen-urls-${{ github.run_id }}
+      - name: Open or update the issue
+        if: steps.check.outputs.broken != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create docs-404 --color B60205 --description "Docs URL returns 404" 2>/dev/null || true
+          {
+            echo "These docs URLs return **404**. Each needs a redirect to its closest current page, or the page brought back."
+            echo
+            echo "Add each one as a **permanent** site redirect in GitBook (**Settings > Redirects**, **Permanent** on), or in \`.gitbook.yaml\`. See STYLE-GUIDE.md."
+            echo
+            sed 's#^#- https://docs.fastn.ai#' broken.txt
+            echo
+            echo "Found by the Redirect guard workflow: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          } > body.md
+          num=$(gh issue list --label docs-404 --state open --json number --jq '.[0].number')
+          if [ -n "$num" ]; then
+            gh issue edit "$num" --body-file body.md
+          else
+            gh issue create --title "Docs URLs returning 404" --label docs-404 --body-file body.md
+          fi
