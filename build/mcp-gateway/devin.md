@@ -46,9 +46,9 @@ Devin shows **Enable MCP integration**. Tick **I understand and want to proceed*
 {% step %}
 #### Connect and pick the workspace
 
-Click **Connect MCP** on Fastn's row, then **Open** when Devin asks to open the external website. Fastn opens in your browser. Sign in if asked. If you belong to more than one Fastn org, pick the workspace Devin works in and click **Connect**.
+Click **Connect MCP** on Fastn's row, then **Open** when Devin asks to open the external website. Fastn opens in your browser. Sign in if asked. If you belong to more than one Fastn organization, pick the workspace Devin works in and click **Connect**. See [Choose the workspace](README.md#choose-the-workspace).
 
-<figure><img src="../../.gitbook/assets/mcp-devin-choose-workspace.webp" alt="Fastn's page titled Which workspace should Devin use?, with The org selected in Fastn chosen, a list of orgs and a Connect button"><figcaption><strong>The org selected in Fastn</strong> follows whichever org you have open in the Fastn dashboard; picking a named org pins Devin to it.</figcaption></figure>
+<figure><img src="../../.gitbook/assets/mcp-devin-choose-workspace.webp" alt="Fastn's page titled Which workspace should Devin use?, with The org selected in Fastn chosen, a list of organizations and a Connect button"><figcaption>With more than one Fastn organization, pick the one Devin works in.</figcaption></figure>
 
 The browser returns to Devin Desktop, which shows *MCP account linked successfully* and Fastn as **Connected**.
 
@@ -75,4 +75,4 @@ devin mcp login fastn
 
 * **Fastn stays on Needs connection.** Click **Connect MCP** again and finish the sign-in in the browser. If the row doesn't change, switch to another tab under **Customize** and back.
 * **You ran out of free credits.** Devin needs credits to run a session, including one that only calls Fastn. This message comes from Devin, not Fastn.
-* **Devin works on the wrong org.** Remove Fastn under **Customize** → **MCPs**, add it again, and pick the workspace when you sign in.
+* **Devin works on the wrong organization.** Remove Fastn under **Customize** → **MCPs**, add it again, and pick the workspace when you sign in.

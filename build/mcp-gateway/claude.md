@@ -54,9 +54,9 @@ Claude opens the new connector and shows *You're not connected to fastn yet*. Cl
 {% step %}
 #### Pick the workspace
 
-Fastn opens in a new tab. Sign in if you are not already. If you belong to more than one Fastn org, pick the workspace Claude works in (with one org, Fastn skips this screen). **The org selected in Fastn** follows whichever org you have open in the Fastn dashboard; picking a named org pins Claude to it. Click **Connect**.
+Fastn opens in a new tab. Sign in if you are not already. If you belong to more than one Fastn organization, pick the workspace Claude works in, and click **Connect**. See [Choose the workspace](README.md#choose-the-workspace).
 
-<figure><img src="../../.gitbook/assets/mcp-claude-choose-workspace.webp" alt="Fastn's page titled Which workspace should Claude (claude.ai) use?, with The org selected in Fastn chosen and described as Now Docs-test, moves when you switch org in the Fastn dashboard, a list of other orgs, and a Connect button"><figcaption>The list shows every org you belong to. You can change the choice later on the Tools page in Connect.</figcaption></figure>
+<figure><img src="../../.gitbook/assets/mcp-claude-choose-workspace.webp" alt="Fastn's page titled Which workspace should Claude (claude.ai) use?, with The org selected in Fastn chosen and described as Now Docs-test, moves when you switch org in the Fastn dashboard, a list of other organizations, and a Connect button"><figcaption>The list shows every organization you belong to. You can change the choice later on the Tools page in Connect.</figcaption></figure>
 {% endstep %}
 
 {% step %}
@@ -103,7 +103,7 @@ If you belong to more than one Claude workspace (for example Personal and a Team
 ## Troubleshooting
 
 * *A connector with this URL already exists in your organization.* Someone in your Claude organization already added Fastn. Open **Customize** → **Connectors** and connect that one instead of adding another.
-* **Fastn works on the wrong org.** Open the connector, click **Disconnect**, then **Connect** again, and pick the workspace (the picker appears when you belong to more than one Fastn org). If you chose **The org selected in Fastn**, switch org in the Fastn dashboard instead.
+* **Fastn works on the wrong organization.** Open the connector, click **Disconnect**, then **Connect** again, and pick the workspace (the picker appears when you belong to more than one Fastn organization). If you chose **The org selected in Fastn**, switch organization in the Fastn dashboard instead.
 * **Claude Code or the Claude desktop config file.** These are set up separately: see [Claude Code](claude-code.md).
 
 {% hint style="info" %}

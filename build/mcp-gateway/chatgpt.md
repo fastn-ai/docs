@@ -52,9 +52,9 @@ ChatGPT shows **Connect Fastn**. Click **Connect Fastn**.
 
 <figure><img src="../../.gitbook/assets/mcp-chatgpt-connect-dialog.webp" alt="ChatGPT's Connect Fastn dialog explaining what ChatGPT may share with the app, with Connect Fastn and Cancel buttons"><figcaption>ChatGPT asks once per account.</figcaption></figure>
 
-Fastn opens in your browser. Sign in if asked. If you belong to more than one Fastn org, pick the workspace ChatGPT works in, then click **Connect**.
+Fastn opens in your browser. Sign in if asked. If you belong to more than one Fastn organization, pick the workspace ChatGPT works in, then click **Connect**. See [Choose the workspace](README.md#choose-the-workspace).
 
-<figure><img src="../../.gitbook/assets/mcp-chatgpt-choose-workspace.webp" alt="Fastn's page titled Which workspace should ChatGPT (chatgpt.com) use?, with The org selected in Fastn chosen, a list of orgs and a Connect button"><figcaption><strong>The org selected in Fastn</strong> follows whichever org you have open in the Fastn dashboard; picking a named org pins ChatGPT to it.</figcaption></figure>
+<figure><img src="../../.gitbook/assets/mcp-chatgpt-choose-workspace.webp" alt="Fastn's page titled Which workspace should ChatGPT (chatgpt.com) use?, with The org selected in Fastn chosen, a list of organizations and a Connect button"><figcaption>With more than one Fastn organization, pick the one ChatGPT works in.</figcaption></figure>
 
 ChatGPT lists Fastn under your plugins on the **Plugins** page with your account connected. If it shows Fastn as not installed, open it and install it before you use it.
 {% endstep %}
@@ -70,7 +70,7 @@ From here ChatGPT works through the same steps as every AI tool: see [Build from
 
 ## Troubleshooting
 
-* **`token_endpoint_auth_method "private_key_jwt" is not supported`.** ChatGPT sign-in failed this way on Fastn before the fix for it reached your Fastn. Click **Connect Fastn** again.
+* **`token_endpoint_auth_method "private_key_jwt" is not supported`.** Sign-in failed. Click **Connect Fastn** again.
 * **ChatGPT doesn't use Fastn.** Type `@`, select **fastn**, and name it in your message, for example *Using the Fastn plugin, …*.
 * **There's no Add custom MCP server option.** On Business, Enterprise, and Edu, ask a workspace admin for permission to create plugins with MCPs, or ask them to add Fastn for you.
-* **ChatGPT works on the wrong org.** Open Fastn under **Plugins**, remove your connected account, connect again, and pick the workspace.
+* **ChatGPT works on the wrong organization.** Open Fastn under **Plugins**, remove your connected account, connect again, and pick the workspace.

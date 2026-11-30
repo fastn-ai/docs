@@ -52,9 +52,9 @@ Cursor lists Fastn under **Needs Attention** with *Needs authentication*. Click 
 {% step %}
 #### Pick the workspace
 
-Fastn opens in your browser. Sign in if asked. If you belong to more than one Fastn org, pick the workspace Cursor works in and click **Connect**.
+Fastn opens in your browser. Sign in if asked. If you belong to more than one Fastn organization, pick the workspace Cursor works in and click **Connect**. See [Choose the workspace](README.md#choose-the-workspace).
 
-<figure><img src="../../.gitbook/assets/mcp-cursor-choose-workspace.webp" alt="Fastn's page titled Which workspace should Cursor use?, with The org selected in Fastn chosen, a list of orgs and a Connect button"><figcaption><strong>The org selected in Fastn</strong> follows whichever org you have open in the Fastn dashboard; picking a named org pins Cursor to it.</figcaption></figure>
+<figure><img src="../../.gitbook/assets/mcp-cursor-choose-workspace.webp" alt="Fastn's page titled Which workspace should Cursor use?, with The org selected in Fastn chosen, a list of organizations and a Connect button"><figcaption>With more than one Fastn organization, pick the one Cursor works in.</figcaption></figure>
 
 The browser shows *Authorization complete!* Click **Return to Cursor**. Fastn moves to **Connected** in Cursor's list.
 
@@ -90,4 +90,4 @@ Cursor then lists Fastn under **Customize** → **MCPs** with **Authenticate**. 
 
 * **Fastn shows Connected but 0 tools enabled.** The tool list is still loading. Wait a few seconds or reopen **Customize** → **MCPs**.
 * **The agent does not use Fastn.** Check Fastn is under **Connected** in **Customize** → **MCPs**, then name fastn in your message, for example *Using Fastn, …*.
-* **Cursor works on the wrong org.** Remove Fastn from **Customize** → **MCPs**, add it again, and pick the workspace when you authenticate.
+* **Cursor works on the wrong organization.** Remove Fastn from **Customize** → **MCPs**, add it again, and pick the workspace when you authenticate.

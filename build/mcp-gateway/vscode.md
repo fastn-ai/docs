@@ -46,9 +46,9 @@ VS Code opens an **MCP Server: Fastn** page with the URL `https://mcp.fastn.dev/
 
 Installing does not start the server. Press **Cmd+Shift+P** (**Ctrl+Shift+P** on Windows and Linux), run **MCP: List Servers**, pick **fastn**, and choose **Start Server**.
 
-The first time, VS Code asks to let Fastn authenticate. Click **Allow**. Fastn opens in your browser: sign in and, if you belong to more than one Fastn org, pick the workspace VS Code works in and click **Connect**.
+The first time, VS Code asks to let Fastn authenticate. Click **Allow**. Fastn opens in your browser: sign in and, if you belong to more than one Fastn organization, pick the workspace VS Code works in and click **Connect**. See [Choose the workspace](README.md#choose-the-workspace).
 
-<figure><img src="../../.gitbook/assets/mcp-vscode-choose-workspace.webp" alt="Fastn's page titled Which workspace should Visual Studio Code (vscode.dev) use?, with The org selected in Fastn chosen, a list of orgs and a Connect button"><figcaption><strong>The org selected in Fastn</strong> follows whichever org you have open in the Fastn dashboard; picking a named org pins VS Code to it.</figcaption></figure>
+<figure><img src="../../.gitbook/assets/mcp-vscode-choose-workspace.webp" alt="Fastn's page titled Which workspace should Visual Studio Code (vscode.dev) use?, with The org selected in Fastn chosen, a list of organizations and a Connect button"><figcaption>With more than one Fastn organization, pick the one VS Code works in.</figcaption></figure>
 
 The browser then hands you back to VS Code.
 
@@ -65,7 +65,7 @@ If you signed in to Fastn from VS Code before, the server starts without asking.
 3. Ask for the outcome in one sentence. To check the connection first, ask *Who am I in Fastn?*
 4. Copilot asks before it runs a Fastn tool. Click **Allow** (or **Continue**).
 
-<figure><img src="../../.gitbook/assets/mcp-vscode-agent-answer.webp" alt="Copilot's chat in VS Code answering the question Who am I in Fastn after completing 6 steps, naming the signed-in user, their role and the Fastn organization it is acting in"><figcaption>Copilot answers with the Fastn org you picked when signing in.</figcaption></figure>
+<figure><img src="../../.gitbook/assets/mcp-vscode-agent-answer.webp" alt="Copilot's chat in VS Code answering the question Who am I in Fastn after completing 6 steps, naming the signed-in user, their role and the Fastn organization it is acting in"><figcaption>Copilot answers with the Fastn organization you picked when signing in.</figcaption></figure>
 
 From here Copilot works through the same steps as every AI tool: see [Build from your AI tool](../building-from-your-ai-agent.md).
 
@@ -94,4 +94,4 @@ Or add Fastn to `.vscode/mcp.json` in a project. VS Code's key is `servers`, not
 
 * **Fastn is installed but Copilot never uses it.** Check the chat is in **Agent** mode and that Fastn is ticked under the tools icon. Then run **MCP: List Servers** and make sure Fastn is **Running**.
 * **The list shows servers you did not add, or asks you to pick an MCP server "for this session".** That is a GitHub Copilot CLI session, which reads its own config (`~/.copilot/mcp-config.json`). Start a local chat instead.
-* **Copilot works on the wrong org.** Run **MCP: List Servers** → **fastn** → **Stop Server**, sign out of Fastn from the **Accounts** menu (bottom left), then start the server again and pick the workspace.
+* **Copilot works on the wrong organization.** Run **MCP: List Servers** → **fastn** → **Stop Server**, sign out of Fastn from the **Accounts** menu (bottom left), then start the server again and pick the workspace.
