@@ -74,4 +74,5 @@ Pick one per page. Do not mix task steps and reference tables on one page; link 
 
 - Every product fact (a label, a limit, a default, a header) is checked against the app or the platform code before it goes in. Docs that disagree with the product are worse than no docs.
 - Every link is a relative path to a file in this repo, as in `SUMMARY.md`. GitBook turns file paths into the site URLs; never write a site URL path into the source.
-- A page you move or rename gets a line in `.gitbook.yaml` under `redirects`.
+- A page you move, rename or delete keeps its old URL working. In this repo, add a line to `.gitbook.yaml` under `redirects`. In the GitBook editor, add a site redirect in **Settings → Redirects** with **Permanent redirect** on, pointing at the closest current page. A deleted page with search traffic loses it for good without one.
+- The **Redirect guard** workflow checks every docs URL daily and after each change to `main`, and opens a `docs-404` issue for any that return 404. Pull requests that move or delete a page without changing `.gitbook.yaml` fail its check.
