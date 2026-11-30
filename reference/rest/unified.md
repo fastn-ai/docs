@@ -4,232 +4,225 @@ description: "Unified records, the catalog, and your own unified entities."
 
 # Unified API
 
-Base URL, authentication and errors are on the [REST API overview](README.md).
+A unified API gives one set of endpoints for every app of the same kind. For example, `GET /v1/unified/crm/contacts` reads contacts from HubSpot, Salesforce or any other CRM your customer connected, and returns them in one canonical shape. For what unified APIs are and when to use them, see [Unified APIs](../../build/unified-apis/README.md). To copy a working request from the dashboard, see [Set up and use a unified API](../../build/unified-apis/setup-and-usage.md).
 
-## Unified
+Base URL, authentication and the error format are on the [REST API overview](README.md).
 
-### What unified did for one of your own request ids
+## Find categories, entities and endpoints in the dashboard
 
-```http
-GET /v1/unified/calls
-```
+Each **category**, such as CRM, holds **entities**, such as Account or Contact. Each entity is mapped to one or more **providers**, the apps that serve it. To see them, go to **Build → Integrations → Unified APIs** ([Open in Fastn](https://app.fastn.dev/integrations?tab=unified)).
 
-Single-provider calls (get, create, search, update, delete) sent with X-Fastn-Correlation-Id are recorded; this returns them for the caller's org (narrowed to the customer when the call is customer-scoped): provider, the connector service's execution id, the status the caller got, the error code when it failed, and duration. One row per real attempt, including a failure before the provider was called (e.g. 409 UNIFIED_CONNECTION_EXPIRED); replays are not recorded. Rows are kept for 30 days.
+<figure><img src="../../.gitbook/assets/screens/unified-apis.webp" alt="The Unified APIs page: six categories, CRM, Documents, Knowledge Base, Messaging, Project Management and Scheduling, each with its providers and number of entities"><figcaption>Every unified API category, with its providers and entities.</figcaption></figure>
 
-Operation: `listUnifiedCalls`
+Open a category to see each entity's providers, whether you've connected them, and its endpoints. **Copy curl** copies a request you can run.
 
-**Parameters**
+<figure><img src="../../.gitbook/assets/screens/unified-api-entity.png" alt="The Account entity of the CRM category, 0 of 12 connected. Providers lists Capsule CRM, Close, Copper, HubSpot, Salesforce, Zoho CRM and others, each with Connect. Below, Custom fields, then API with a provider filter and three endpoints, GET List, GET Get and POST Create, each with Copy curl and the providers that support it"><figcaption>One entity: its providers, custom fields and endpoints.</figcaption></figure>
 
-| Name | In | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| `correlation_id` | query | string | Yes |  |
+## Endpoints
 
-**Responses**
+| Endpoint | What it does | Permission |
+| --- | --- | --- |
+| **Records** | | |
+| [`GET /v1/unified/categories`](#list-categories-and-entities) | List categories and their entities | `unified.read` |
+| [`GET /v1/unified/{category}/{entity}/providers`](#list-an-entitys-providers) | List an entity's providers and your connection to each | `unified.read` |
+| [`GET /v1/unified/{category}/{entity}`](#list-records) | List records | `unified.read` |
+| [`GET /v1/unified/{category}/{entity}/{id}`](#get-a-record) | Get one record | `unified.read` |
+| [`POST /v1/unified/{category}/{entity}/search`](#search-records) | Search records by filters | `unified.read` |
+| [`POST /v1/unified/{category}/{entity}`](#create-a-record) | Create a record | `unified.execute` |
+| [`PATCH /v1/unified/{category}/{entity}/{id}`](#update-a-record) | Update a record | `unified.execute` |
+| [`DELETE /v1/unified/{category}/{entity}/{id}`](#delete-a-record) | Delete a record | `unified.execute` |
+| [`GET /v1/unified/calls`](#look-up-calls-by-correlation-id) | Look up calls you sent with a correlation id | `unified.read` |
+| **Catalog** | | |
+| [`GET /v1/unified-catalog/categories`](#list-catalog-categories) | List catalog categories with entity counts | `unified.read` |
+| [`GET /v1/unified-catalog/entities`](#list-catalog-entities) | List catalog entities with mapping counts | `unified.read` |
+| [`GET /v1/unified-catalog/entities/{id}`](#get-a-catalog-entity) | Get a catalog entity with its mappings | `unified.read` |
+| **Your own entities and fields** | | |
+| [`GET /v1/unified-custom`](#list-your-entities-and-extensions) | List your entities and extensions | `unified.read` |
+| [`POST /v1/unified-custom/entities`](#create-an-entity) | Create an entity | `unified.customize` |
+| [`PUT /v1/unified-custom/entities/{id}`](#update-an-entity) | Update an entity | `unified.customize` |
+| [`DELETE /v1/unified-custom/entities/{id}`](#delete-an-entity) | Delete an entity and its mappings | `unified.customize` |
+| [`POST /v1/unified-custom/entities/{id}/mappings`](#add-a-mapping) | Map a connector to your entity | `unified.customize` |
+| [`PUT /v1/unified-custom/mappings/{id}`](#update-a-mapping) | Update a mapping | `unified.customize` |
+| [`DELETE /v1/unified-custom/mappings/{id}`](#delete-a-mapping) | Delete a mapping | `unified.customize` |
+| [`POST /v1/unified-custom/entities/{id}/test`](#test-an-entity) | Test an entity on your own connections | `unified.customize` |
+| [`PUT /v1/unified-custom/extensions/{entityId}`](#add-fields-to-a-platform-entity) | Add fields to a platform entity | `unified.customize` |
+| [`DELETE /v1/unified-custom/extensions/{entityId}`](#remove-your-fields-from-a-platform-entity) | Remove your fields from a platform entity | `unified.customize` |
 
-* `200`: Up to 50 call records, newest first
-* `400`: correlation_id missing
+`unified.customize` is held by the Owner, Admin and Developer roles. To set a customer's unified field values, see `updateInstallationUnifiedValues` on [Installations and configs](installations.md).
 
-### List unified categories with their entities
+## Common parameters
+
+The record endpoints share these parameters. Each endpoint below lists which ones it takes.
+
+| Name | In | Description |
+| --- | --- | --- |
+| `category` | path | Category slug, for example `crm`. |
+| `entity` | path | Entity slug within the category, for example `contacts`. |
+| `id` | path | The provider's id for the record. |
+| `provider` | query | Connector slug to send the call to. Leave it out to let Fastn choose. See [How Fastn picks a provider](#how-fastn-picks-a-provider). `400` when it's not a connector slug. |
+| `connection_id` | query | Which connection to use when there are several on the same connector. Ids come from `GET /connections`. An id outside your scope is rejected. |
+| `widget_id` | query | Widget whose unified config values apply to the call. Ignored when you can't see the widget. |
+| `include_remote_data` | query | `true` adds the provider's raw record beside the canonical one. |
+| `x-org-id` | header | The customer the call acts for: your id for the customer, or Fastn's. API keys only. When the key requires identity verification, also send `x-identity-hmac`. See [Authentication](README.md#authentication). |
+| `x-installation-id` | header | Installation whose widget config values apply to the call. Leave it out when the call has no widget. |
+| `Idempotency-Key` | header | Makes a retry safe. See [Idempotency](#idempotency). |
+| `X-Fastn-Correlation-Id` | header | Your own id for the call, such as a job id. It's echoed back, and the call is recorded under it. See [Look up calls by correlation id](#look-up-calls-by-correlation-id). |
+
+### How Fastn picks a provider
+
+* **Reads that list records** (`GET /v1/unified/{category}/{entity}`) go to every provider the caller has connected, and return a map keyed by provider slug. Send `provider`, `connection_id` or a `cursor` to read from one.
+* **Every other call** runs on one provider. When the caller has connected more than one, send `provider` or `connection_id`, or the call fails with `409 UNIFIED_MULTIPLE_PROVIDERS`.
+* A `cursor` belongs to the provider that returned it. Sending it with a different `provider` is a `400`.
+
+To see which providers the caller has connected, call [List an entity's providers](#list-an-entitys-providers).
+
+### Idempotency
+
+Send `Idempotency-Key` on a create, update or delete to make a retry safe. For 24 hours, the same key on the same route, for the same account and customer, returns the first result with `Idempotent-Replayed: true` instead of calling the provider again.
+
+* A key that's still running returns `409 IDEMPOTENCY_IN_PROGRESS`.
+* The same key with a different query string or body returns `422 IDEMPOTENCY_KEY_REUSED`.
+
+## Errors
+
+These errors can come from any record endpoint that calls a provider. Each endpoint below lists only its own extra cases.
+
+| Status | Code | When |
+| --- | --- | --- |
+| `400` | `UNIFIED_VALIDATION_FAILED` | The body or filters don't match the entity: an unknown or read-only field, or no field at all. |
+| `400` | `UNIFIED_PROVIDER_REJECTED` | The provider rejected the request with a 4xx not listed elsewhere in this table. |
+| `401` | `UNIFIED_PROVIDER_AUTH_FAILED` | The provider returned 401 or 403, or said the token is revoked or invalid. |
+| `404` | | Unknown entity, no connected provider, or no such connection. |
+| `404` | `UNIFIED_PROVIDER_NOT_FOUND` | On a get, update or delete: the provider has no record with this id (it returned 404 or 410). |
+| `404` | `UNIFIED_UNSUPPORTED_OPERATION` | The entity's mapping doesn't offer this operation, such as search, update or delete. |
+| `409` | `UNIFIED_MULTIPLE_PROVIDERS` | More than one provider is connected, and the call didn't name one. Send `provider` or `connection_id`. |
+| `409` | `UNIFIED_CONNECTION_EXPIRED` | The connection's sign-in expired. Ask the customer to sign in again, rather than trying another connection. |
+| `424` | `UNIFIED_PROVIDER_FAILED` | The provider returned an error your input didn't cause: an error in a 200 body (such as a GraphQL `errors` array), a 405 or 415, a 404 on a list, search or create, or a 4xx while looking up an input. |
+| `429` | `UNIFIED_PROVIDER_RATE_LIMITED` | The provider rate-limited the call. |
+| `502` | `UNIFIED_PROVIDER_ERROR` | The provider failed (5xx, 408, 423, 425, a timeout, or no answer), or Fastn's connector platform refused the call. |
+
+A provider error carries `providerStatus`, the provider's own status, and a shortened `providerError`. A refusal by Fastn, or a call that got no answer, carries neither.
+
+## Records
+
+### List categories and entities
 
 ```http
 GET /v1/unified/categories
 ```
 
-Lists the unified API categories and their entities visible to the caller (platform catalog plus the caller's org and ancestors' custom entities, with extensions applied). Requires unified.read.
+Lists the categories and entities the caller can use: the platform catalog plus the entities of your account and its parent accounts, with your extensions applied.
 
 Operation: `listUnifiedCategories`
 
-**Responses**
+**Responses:** `200` Categories with their entities.
 
-* `200`: Categories with entities
-
-### List canonical records
-
-```http
-GET /v1/unified/{category}/{entity}
-```
-
-List canonical records; fans out over every connected provider unless ?provider= or a cursor pins one. Lists canonical records of a unified entity. Without provider, connection_id or cursor it fans out over every connected provider; a cursor is pinned to the provider that minted it and is rejected when it contradicts ?provider=. Requires unified.read.
-
-Operation: `listUnifiedRecords`
-
-**Parameters**
-
-| Name | In | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| `x-installation-id` | header | string | No | Installation whose widget config values (unifiedValues) apply to this call. Omit for a call with no widget identity. |
-| `category` | path | string | Yes | Category slug, e.g. crm. |
-| `entity` | path | string | Yes | Entity slug within the category, e.g. contacts. |
-| `provider` | query | string | No | Connector slug to pin the call to. Omitted or empty = resolve from the caller's connected providers. 400 when not a connector slug. |
-| `cursor` | query | string | No | Opaque cursor from a previous page. |
-| `connection_id` | query | string | No | Which of the provider's connections to run against, when the org holds several accounts on the same connector. Ids come from GET /connections; one outside the caller's scope is rejected, not silently ignored. |
-| `page_size` | query | integer | No | Clamped to 1-200. |
-| `include_remote_data` | query | boolean | No | true adds the provider's raw record beside the canonical one. |
-| `widget_id` | query | string | No | Widget whose unified config values (per connector) are applied to the call; ignored when the widget is not visible to the caller. |
-| `x-org-id` | header | string | No | The customer the request acts for: the id you gave the customer when you created it (its external ref), or its Fastn id. API-key calls only; the customer must belong to the key's account. When the key's identity-verification mode is not off, must be proven with x-identity-hmac. |
-
-**Responses**
-
-* `200`: Single-provider { records, nextCursor, hasMore, provider } or slug-keyed multi-provider map. hasMore is true/false when the mapping can paginate (page token or page number) and null when it cannot - never false for a page that may have been truncated.
-* `400`: Invalid cursor, or a cursor that contradicts ?provider=
-* `404`: Unknown entity, no connected provider, or no such connection
-* `424`: UNIFIED_PROVIDER_FAILED: the provider answered with an error the caller's input did not cause: an HTTP-200 error body (e.g. a GraphQL errors array), a 405/415, a 404 on a list, search or create, or any 4xx from a resolveInput lookup. Carries providerStatus and a truncated providerError.
-* `502`: The provider failed (5xx, a transient 408/423/425, timeout, unreachable) or the connector platform refused the call (UNIFIED_PROVIDER_ERROR). A provider that answered is never a 502: a provider 404/410 on a get, update or delete is 404 UNIFIED_PROVIDER_NOT_FOUND, any other provider 4xx except 405/408/415/423/425 is 400 UNIFIED_PROVIDER_REJECTED, 401/403 (or a 2xx body naming a revoked or invalid token) is 401 UNIFIED_PROVIDER_AUTH_FAILED, 429 is 429 UNIFIED_PROVIDER_RATE_LIMITED and the rest is 424 UNIFIED_PROVIDER_FAILED. Every provider error carries providerStatus (the provider's own status) and a truncated providerError; a platform refusal or a call the platform never answered carries none.
-
-### Create a record from a canonical body via one provider
-
-```http
-POST /v1/unified/{category}/{entity}
-```
-
-Creates a record from a canonical body (any JSON object, mapped to the provider's fields) through one resolved provider. Requires unified.execute; 400 when the body is not a JSON object.
-
-Operation: `createUnifiedRecord`
-
-**Parameters**
-
-| Name | In | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| `Idempotency-Key` | header | string | No | Makes a retry safe: the same key on this route for the same org and customer answers from the first run for 24 hours (Idempotent-Replayed: true) instead of calling the provider again. A key still in flight is 409 IDEMPOTENCY_IN_PROGRESS; the same key sent with a different query string or body is 422 IDEMPOTENCY_KEY_REUSED. |
-| `X-Fastn-Correlation-Id` | header | string | No | Your own id for this request (a call, a job). Echoed back, and the call is recorded under it: GET /api/v1/unified/calls?correlation_id=... |
-| `x-installation-id` | header | string | No | Installation whose widget config values (unifiedValues) apply to this call. Omit for a call with no widget identity. |
-| `category` | path | string | Yes | Category slug, e.g. crm. |
-| `entity` | path | string | Yes | Entity slug within the category, e.g. contacts. |
-| `provider` | query | string | No | Connector slug to pin the call to. Omitted or empty = resolve from the caller's connected providers. 400 when not a connector slug. |
-| `connection_id` | query | string | No | Which of the provider's connections to run against, when the org holds several accounts on the same connector. Ids come from GET /connections; one outside the caller's scope is rejected, not silently ignored. |
-| `widget_id` | query | string | No | Widget whose unified config values (per connector) are applied to the call; ignored when the widget is not visible to the caller. |
-| `x-org-id` | header | string | No | The customer the request acts for: the id you gave the customer when you created it (its external ref), or its Fastn id. API-key calls only; the customer must belong to the key's account. When the key's identity-verification mode is not off, must be proven with x-identity-hmac. |
-
-**Responses**
-
-* `201`: Created canonical record
-* `400`: Canonical validation failed
-* `404`: Unknown entity, no connected provider, or no such connection
-* `409`: UNIFIED_CONNECTION_EXPIRED when the pinned connection_id is yours but its login expired, or the connection the call ran on needs a new sign-in (ask for a fresh sign-in). Otherwise: Multiple providers connected; specify ?provider= (or ?connection_id= to pick one of several connections on the same provider)
-* `424`: UNIFIED_PROVIDER_FAILED: the provider answered with an error the caller's input did not cause: an HTTP-200 error body (e.g. a GraphQL errors array), a 405/415, a 404 on a list, search or create, or any 4xx from a resolveInput lookup. Carries providerStatus and a truncated providerError.
-* `502`: The provider failed (5xx, a transient 408/423/425, timeout, unreachable) or the connector platform refused the call (UNIFIED_PROVIDER_ERROR). A provider that answered is never a 502: a provider 404/410 on a get, update or delete is 404 UNIFIED_PROVIDER_NOT_FOUND, any other provider 4xx except 405/408/415/423/425 is 400 UNIFIED_PROVIDER_REJECTED, 401/403 (or a 2xx body naming a revoked or invalid token) is 401 UNIFIED_PROVIDER_AUTH_FAILED, 429 is 429 UNIFIED_PROVIDER_RATE_LIMITED and the rest is 424 UNIFIED_PROVIDER_FAILED. Every provider error carries providerStatus (the provider's own status) and a truncated providerError; a platform refusal or a call the platform never answered carries none.
-
-### List mapped providers and the caller's connection state
+### List an entity's providers
 
 ```http
 GET /v1/unified/{category}/{entity}/providers
 ```
 
-Lists the connectors mapped for one unified entity and whether the caller has a usable connection to each. Requires unified.read; 404 for an unknown entity.
+Lists the connectors mapped to an entity and whether the caller can use each one.
 
 Operation: `listUnifiedEntityProviders`
 
-**Parameters**
+**Parameters:** `category`, `entity`, `x-org-id`.
 
-| Name | In | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| `category` | path | string | Yes | Category slug, e.g. crm. |
-| `entity` | path | string | Yes | Entity slug within the category, e.g. contacts. |
-| `x-org-id` | header | string | No | The customer the request acts for: the id you gave the customer when you created it (its external ref), or its Fastn id. API-key calls only; the customer must belong to the key's account. When the key's identity-verification mode is not off, must be proven with x-identity-hmac. |
+**Responses:**
 
-**Responses**
+* `200`: Each provider with `connected` (credentials are stored), `verifyStatus`, and `healthy` (the provider accepted them). No connection id is returned.
+* `404`: Unknown entity.
 
-* `200`: Providers with connected (credentials stored), verifyStatus and healthy (provider accepted them). No connection identifier is returned.
-* `404`: Unknown entity
-
-### Search records by filters via one provider
+### List records
 
 ```http
-POST /v1/unified/{category}/{entity}/search
+GET /v1/unified/{category}/{entity}
 ```
 
-Only for entities whose mapping offers search (discovery lists the accepted names in searchFilters). The body is the filters, e.g. {"phone": "+15550100"} or {"query": "jane@x.com", "time_min": "2026-10-16T00:00:00Z"}. Returns the first page of matches.
+Lists records in the canonical shape. Without `provider`, `connection_id` or `cursor`, it reads from every connected provider.
 
-Operation: `searchUnifiedRecords`
+Operation: `listUnifiedRecords`
 
-**Parameters**
+**Parameters:** `category`, `entity`, `provider`, `connection_id`, `widget_id`, `include_remote_data`, `x-org-id`, `x-installation-id`, and:
 
-| Name | In | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| `X-Fastn-Correlation-Id` | header | string | No | Your own id for this request (a call, a job). Echoed back, and the call is recorded under it: GET /api/v1/unified/calls?correlation_id=... |
-| `x-installation-id` | header | string | No | Installation whose widget config values (unifiedValues) apply to this call. Omit for a call with no widget identity. |
-| `category` | path | string | Yes | Category slug, e.g. crm. |
-| `entity` | path | string | Yes | Entity slug within the category, e.g. contacts. |
-| `provider` | query | string | No | Connector slug to pin the call to. Omitted or empty = resolve from the caller's connected providers. 400 when not a connector slug. |
-| `connection_id` | query | string | No | Which of the provider's connections to run against, when the org holds several accounts on the same connector. Ids come from GET /connections; one outside the caller's scope is rejected, not silently ignored. |
-| `page_size` | query | integer | No |  |
-| `x-org-id` | header | string | No | The customer the request acts for: the id you gave the customer when you created it (its external ref), or its Fastn id. API-key calls only; the customer must belong to the key's account. When the key's identity-verification mode is not off, must be proven with x-identity-hmac. |
+| Name | In | Description |
+| --- | --- | --- |
+| `cursor` | query | The cursor from the previous page. |
+| `page_size` | query | Records per page, from 1 to 200. |
 
-**Responses**
+**Responses:**
 
-* `200`: { records, hasMore, provider, warnings? }
-* `400`: Unknown filter or no filter (UNIFIED_VALIDATION_FAILED)
-* `404`: Unknown entity, no connected provider, no such connection, or search not offered (UNIFIED_UNSUPPORTED_OPERATION)
-* `409`: UNIFIED_CONNECTION_EXPIRED: the pinned connection_id is yours but its login expired, or the connection the call ran on needs a new sign-in; ask for a fresh sign-in rather than a different id. (Also UNIFIED_MULTIPLE_PROVIDERS when several providers are connected and none is pinned.)
-* `424`: UNIFIED_PROVIDER_FAILED: the provider answered with an error the caller's input did not cause: an HTTP-200 error body (e.g. a GraphQL errors array), a 405/415, a 404 on a list, search or create, or any 4xx from a resolveInput lookup. Carries providerStatus and a truncated providerError.
-* `502`: The provider failed (5xx, a transient 408/423/425, timeout, unreachable) or the connector platform refused the call (UNIFIED_PROVIDER_ERROR). A provider that answered is never a 502: a provider 404/410 on a get, update or delete is 404 UNIFIED_PROVIDER_NOT_FOUND, any other provider 4xx except 405/408/415/423/425 is 400 UNIFIED_PROVIDER_REJECTED, 401/403 (or a 2xx body naming a revoked or invalid token) is 401 UNIFIED_PROVIDER_AUTH_FAILED, 429 is 429 UNIFIED_PROVIDER_RATE_LIMITED and the rest is 424 UNIFIED_PROVIDER_FAILED. Every provider error carries providerStatus (the provider's own status) and a truncated providerError; a platform refusal or a call the platform never answered carries none.
+* `200`: From one provider, `{ records, nextCursor, hasMore, provider }`. From several, a map keyed by provider slug. `hasMore` is `null` when the provider can't page. It's never `false` for a page that may have been cut short.
+* `400`: The cursor is invalid, or doesn't match `provider`.
 
-### Get one canonical record by remote id
+### Get a record
 
 ```http
 GET /v1/unified/{category}/{entity}/{id}
 ```
 
-Fetches one canonical record by the provider's remote id through one resolved provider. Requires unified.read.
+Gets one record by the provider's id for it.
 
 Operation: `getUnifiedRecord`
 
-**Parameters**
+**Parameters:** `category`, `entity`, `id`, `provider`, `connection_id`, `widget_id`, `include_remote_data`, `x-org-id`, `x-installation-id`.
 
-| Name | In | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| `x-installation-id` | header | string | No | Installation whose widget config values (unifiedValues) apply to this call. Omit for a call with no widget identity. |
-| `category` | path | string | Yes | Category slug, e.g. crm. |
-| `entity` | path | string | Yes | Entity slug within the category, e.g. contacts. |
-| `id` | path | string | Yes | The provider's remote id. |
-| `provider` | query | string | No | Connector slug to pin the call to. Omitted or empty = resolve from the caller's connected providers. 400 when not a connector slug. |
-| `connection_id` | query | string | No | Which of the provider's connections to run against, when the org holds several accounts on the same connector. Ids come from GET /connections; one outside the caller's scope is rejected, not silently ignored. |
-| `include_remote_data` | query | boolean | No | true adds the provider's raw record beside the canonical one. |
-| `widget_id` | query | string | No | Widget whose unified config values (per connector) are applied to the call; ignored when the widget is not visible to the caller. |
-| `x-org-id` | header | string | No | The customer the request acts for: the id you gave the customer when you created it (its external ref), or its Fastn id. API-key calls only; the customer must belong to the key's account. When the key's identity-verification mode is not off, must be proven with x-identity-hmac. |
+**Responses:** `200` The record.
 
-**Responses**
+### Search records
 
-* `200`: Canonical record
-* `404`: UNIFIED_PROVIDER_NOT_FOUND when the provider has no record with this id (providerStatus carries its 404/410). Otherwise: unknown entity, no connected provider, or no such connection
-* `409`: UNIFIED_CONNECTION_EXPIRED when the pinned connection_id is yours but its login expired, or the connection the call ran on needs a new sign-in (ask for a fresh sign-in). Otherwise: Multiple providers connected; specify ?provider= (or ?connection_id= to pick one of several connections on the same provider)
-* `424`: UNIFIED_PROVIDER_FAILED: the provider answered with an error the caller's input did not cause: an HTTP-200 error body (e.g. a GraphQL errors array), a 405/415, a 404 on a list, search or create, or any 4xx from a resolveInput lookup. Carries providerStatus and a truncated providerError.
-* `502`: The provider failed (5xx, a transient 408/423/425, timeout, unreachable) or the connector platform refused the call (UNIFIED_PROVIDER_ERROR). A provider that answered is never a 502: a provider 404/410 on a get, update or delete is 404 UNIFIED_PROVIDER_NOT_FOUND, any other provider 4xx except 405/408/415/423/425 is 400 UNIFIED_PROVIDER_REJECTED, 401/403 (or a 2xx body naming a revoked or invalid token) is 401 UNIFIED_PROVIDER_AUTH_FAILED, 429 is 429 UNIFIED_PROVIDER_RATE_LIMITED and the rest is 424 UNIFIED_PROVIDER_FAILED. Every provider error carries providerStatus (the provider's own status) and a truncated providerError; a platform refusal or a call the platform never answered carries none.
+```http
+POST /v1/unified/{category}/{entity}/search
+```
 
-### Update a record (partial canonical body) via one provider
+Returns the first page of records that match the filters in the body. Only for entities whose mapping offers search. [List categories and entities](#list-categories-and-entities) lists the filters each one accepts, in `searchFilters`.
+
+```json
+{ "query": "jane@example.com", "time_min": "2026-10-16T00:00:00Z" }
+```
+
+Operation: `searchUnifiedRecords`
+
+**Parameters:** `category`, `entity`, `provider`, `connection_id`, `x-org-id`, `x-installation-id`, `X-Fastn-Correlation-Id`, and `page_size` (query).
+
+**Responses:**
+
+* `200`: `{ records, hasMore, provider, warnings? }`
+* `400`: An unknown filter, or none.
+
+### Create a record
+
+```http
+POST /v1/unified/{category}/{entity}
+```
+
+Creates a record from a canonical body, a JSON object that Fastn maps to the provider's fields.
+
+Operation: `createUnifiedRecord`
+
+**Parameters:** `category`, `entity`, `provider`, `connection_id`, `widget_id`, `x-org-id`, `x-installation-id`, `Idempotency-Key`, `X-Fastn-Correlation-Id`.
+
+**Responses:**
+
+* `201`: The created record.
+* `400`: The body isn't a JSON object, or doesn't match the entity.
+
+### Update a record
 
 ```http
 PATCH /v1/unified/{category}/{entity}/{id}
 ```
 
-Only for entities whose mapping offers update. Sends only the fields named; unsent fields keep their value.
+Changes only the fields in the body. Fields you don't send keep their values. Only for entities whose mapping offers update.
 
 Operation: `updateUnifiedRecord`
 
-**Parameters**
+**Parameters:** `category`, `entity`, `id`, `provider`, `connection_id`, `x-org-id`, `x-installation-id`, `Idempotency-Key`, `X-Fastn-Correlation-Id`.
 
-| Name | In | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| `Idempotency-Key` | header | string | No | Makes a retry safe: the same key on this route for the same org and customer answers from the first run for 24 hours (Idempotent-Replayed: true) instead of calling the provider again. A key still in flight is 409 IDEMPOTENCY_IN_PROGRESS; the same key sent with a different query string or body is 422 IDEMPOTENCY_KEY_REUSED. |
-| `X-Fastn-Correlation-Id` | header | string | No | Your own id for this request (a call, a job). Echoed back, and the call is recorded under it: GET /api/v1/unified/calls?correlation_id=... |
-| `x-installation-id` | header | string | No | Installation whose widget config values (unifiedValues) apply to this call. Omit for a call with no widget identity. |
-| `category` | path | string | Yes | Category slug, e.g. crm. |
-| `entity` | path | string | Yes | Entity slug within the category, e.g. contacts. |
-| `id` | path | string | Yes | The provider's remote id. |
-| `provider` | query | string | No | Connector slug to pin the call to. Omitted or empty = resolve from the caller's connected providers. 400 when not a connector slug. |
-| `connection_id` | query | string | No | Which of the provider's connections to run against, when the org holds several accounts on the same connector. Ids come from GET /connections; one outside the caller's scope is rejected, not silently ignored. |
-| `x-org-id` | header | string | No | The customer the request acts for: the id you gave the customer when you created it (its external ref), or its Fastn id. API-key calls only; the customer must belong to the key's account. When the key's identity-verification mode is not off, must be proven with x-identity-hmac. |
+**Responses:** `200` The updated record.
 
-**Responses**
-
-* `200`: Updated canonical record
-* `400`: Unknown, read-only or no field (UNIFIED_VALIDATION_FAILED)
-* `404`: UNIFIED_PROVIDER_NOT_FOUND when the provider has no record with this id (providerStatus carries its 404/410). Otherwise: unknown entity, no connected provider, no such connection, or update not offered
-* `409`: UNIFIED_CONNECTION_EXPIRED: the pinned connection_id is yours but its login expired, or the connection the call ran on needs a new sign-in; ask for a fresh sign-in rather than a different id. (Also UNIFIED_MULTIPLE_PROVIDERS when several providers are connected and none is pinned.)
-* `424`: UNIFIED_PROVIDER_FAILED: the provider answered with an error the caller's input did not cause: an HTTP-200 error body (e.g. a GraphQL errors array), a 405/415, a 404 on a list, search or create, or any 4xx from a resolveInput lookup. Carries providerStatus and a truncated providerError.
-* `502`: The provider failed (5xx, a transient 408/423/425, timeout, unreachable) or the connector platform refused the call (UNIFIED_PROVIDER_ERROR). A provider that answered is never a 502: a provider 404/410 on a get, update or delete is 404 UNIFIED_PROVIDER_NOT_FOUND, any other provider 4xx except 405/408/415/423/425 is 400 UNIFIED_PROVIDER_REJECTED, 401/403 (or a 2xx body naming a revoked or invalid token) is 401 UNIFIED_PROVIDER_AUTH_FAILED, 429 is 429 UNIFIED_PROVIDER_RATE_LIMITED and the rest is 424 UNIFIED_PROVIDER_FAILED. Every provider error carries providerStatus (the provider's own status) and a truncated providerError; a platform refusal or a call the platform never answered carries none.
-
-### Delete a record via one provider
+### Delete a record
 
 ```http
 DELETE /v1/unified/{category}/{entity}/{id}
@@ -239,608 +232,42 @@ Only for entities whose mapping offers delete.
 
 Operation: `deleteUnifiedRecord`
 
-**Parameters**
+**Parameters:** `category`, `entity`, `id`, `provider`, `connection_id`, `x-org-id`, `x-installation-id`, `Idempotency-Key`, `X-Fastn-Correlation-Id`.
 
-| Name | In | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| `Idempotency-Key` | header | string | No | Makes a retry safe: the same key on this route for the same org and customer answers from the first run for 24 hours (Idempotent-Replayed: true) instead of calling the provider again. A key still in flight is 409 IDEMPOTENCY_IN_PROGRESS; the same key sent with a different query string or body is 422 IDEMPOTENCY_KEY_REUSED. |
-| `X-Fastn-Correlation-Id` | header | string | No | Your own id for this request (a call, a job). Echoed back, and the call is recorded under it: GET /api/v1/unified/calls?correlation_id=... |
-| `x-installation-id` | header | string | No | Installation whose widget config values (unifiedValues) apply to this call. Omit for a call with no widget identity. |
-| `category` | path | string | Yes | Category slug, e.g. crm. |
-| `entity` | path | string | Yes | Entity slug within the category, e.g. contacts. |
-| `id` | path | string | Yes | The provider's remote id. |
-| `provider` | query | string | No | Connector slug to pin the call to. Omitted or empty = resolve from the caller's connected providers. 400 when not a connector slug. |
-| `connection_id` | query | string | No | Which of the provider's connections to run against, when the org holds several accounts on the same connector. Ids come from GET /connections; one outside the caller's scope is rejected, not silently ignored. |
-| `x-org-id` | header | string | No | The customer the request acts for: the id you gave the customer when you created it (its external ref), or its Fastn id. API-key calls only; the customer must belong to the key's account. When the key's identity-verification mode is not off, must be proven with x-identity-hmac. |
+**Responses:** `200` `{ id, provider, deleted: true }`
 
-**Responses**
-
-* `200`: { id, provider, deleted: true }
-* `404`: UNIFIED_PROVIDER_NOT_FOUND when the provider has no record with this id (providerStatus carries its 404/410). Otherwise: unknown entity, no connected provider, no such connection, or delete not offered
-* `409`: UNIFIED_CONNECTION_EXPIRED: the pinned connection_id is yours but its login expired, or the connection the call ran on needs a new sign-in; ask for a fresh sign-in rather than a different id. (Also UNIFIED_MULTIPLE_PROVIDERS when several providers are connected and none is pinned.)
-* `424`: UNIFIED_PROVIDER_FAILED: the provider answered with an error the caller's input did not cause: an HTTP-200 error body (e.g. a GraphQL errors array), a 405/415, a 404 on a list, search or create, or any 4xx from a resolveInput lookup. Carries providerStatus and a truncated providerError.
-* `502`: The provider failed (5xx, a transient 408/423/425, timeout, unreachable) or the connector platform refused the call (UNIFIED_PROVIDER_ERROR). A provider that answered is never a 502: a provider 404/410 on a get, update or delete is 404 UNIFIED_PROVIDER_NOT_FOUND, any other provider 4xx except 405/408/415/423/425 is 400 UNIFIED_PROVIDER_REJECTED, 401/403 (or a 2xx body naming a revoked or invalid token) is 401 UNIFIED_PROVIDER_AUTH_FAILED, 429 is 429 UNIFIED_PROVIDER_RATE_LIMITED and the rest is 424 UNIFIED_PROVIDER_FAILED. Every provider error carries providerStatus (the provider's own status) and a truncated providerError; a platform refusal or a call the platform never answered carries none.
-
-## Unified custom
-
-### The caller's catalog orgs' own entities (with mappings) and extensions of platform...
+### Look up calls by correlation id
 
 ```http
-GET /v1/unified-custom
+GET /v1/unified/calls?correlation_id=<your-id>
 ```
 
-The caller's catalog orgs' own entities (with mappings) and extensions of platform entities. editable marks rows the caller's org owns. Returns the entities owned by the caller's catalog orgs (own org and ancestors, with mappings) and the extensions of platform entities; editable marks rows the caller's org owns. Requires unified.read.
+Shows what Fastn did for the calls you sent with `X-Fastn-Correlation-Id`. Fastn records get, create, search, update and delete calls that run on one provider. Each attempt is one row, including one that failed before reaching the provider, such as `409 UNIFIED_CONNECTION_EXPIRED`. Replays of an idempotent call aren't recorded. Rows are kept for 30 days.
 
-Operation: `listUnifiedCustom`
+Each row has the provider, the connector execution id, the status you got, the error code if it failed, and the duration. A call made for a customer only shows that customer's rows.
 
-**Responses**
+Operation: `listUnifiedCalls`
 
-* `200`: { data: { entities, extensions } }
+**Parameters:** `correlation_id` (query, required).
 
-### Create an entity owned by the caller's org in a platform category (unified.customize)
+**Responses:**
 
-```http
-POST /v1/unified-custom/entities
-```
+* `200`: Up to 50 rows, newest first.
+* `400`: `correlation_id` is missing.
 
-Create an entity owned by the caller's org in a platform category (unified.customize). fromEntityId copies a visible entity's schema and enabled mappings, with the caller's extensions merged in. Creates an entity owned by the caller's org in a platform category; fromEntityId copies a visible entity's schema and enabled mappings. Requires unified.customize. 400 for an unknown categoryId or fromEntityId.
+## Catalog
 
-Operation: `createUnifiedCustomEntity`
+The platform's own categories and entities, and the connectors mapped to each.
 
-**Request body**
-
-| Field | Type | Required | Description |
-| --- | --- | --- | --- |
-| `categoryId` | `string` | Yes |  |
-| `slug` | `string` | Yes |  |
-| `name` | `string` | Yes |  |
-| `description` | `string` | No |  |
-| `schema` | `object` | No |  |
-| `fromEntityId` | `string` | No |  |
-
-**Responses**
-
-* `201`: Created, with any cloned mappings
-* `409`: Slug already resolvable by the caller (platform or ancestor entity), or the per-org limit reached
-
-### Update one of the caller org's entities (unified.customize)
-
-```http
-PUT /v1/unified-custom/entities/{id}
-```
-
-Updates an entity the caller's org owns. Requires unified.customize. 400 when no field is given; 404 when not found.
-
-Operation: `updateUnifiedCustomEntity`
-
-**Parameters**
-
-| Name | In | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| `id` | path | string | Yes |  |
-
-**Request body**
-
-| Field | Type | Required | Description |
-| --- | --- | --- | --- |
-| `name` | `string` | No |  |
-| `description` | `string` | No |  |
-| `schema` | `object` | No |  |
-
-**Responses**
-
-* `200`: Updated
-* `404`: Not an entity of the caller's org
-
-### Delete one of the caller org's entities and its mappings (unified.customize)
-
-```http
-DELETE /v1/unified-custom/entities/{id}
-```
-
-Deletes an entity the caller's org owns and its mappings. Requires unified.customize. 409 while a fork depends on it; 404 when not found.
-
-Operation: `deleteUnifiedCustomEntity`
-
-**Parameters**
-
-| Name | In | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| `id` | path | string | Yes |  |
-
-**Responses**
-
-* `200`: Deleted
-* `404`: Not an entity of the caller's org
-
-### Bind a connector mapping to one of the caller org's entities (unified.customize)
-
-```http
-POST /v1/unified-custom/entities/{id}/mappings
-```
-
-Bind a connector mapping to one of the caller org's entities (unified.customize); same body as the platform catalog mapping. Binds a connector mapping to an entity the caller's org owns. Requires unified.customize. 409 when the connector is already mapped; 404 when the entity is not found.
-
-Operation: `createUnifiedCustomMapping`
-
-**Parameters**
-
-| Name | In | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| `id` | path | string | Yes |  |
-
-**Request body**
-
-| Field | Type | Required | Description |
-| --- | --- | --- | --- |
-| `connectorSlug` | `string` | Yes |  |
-| `enabled` | `boolean` | No | Default: `true`. |
-| `events` | `object` | No |  |
-| `operations` | `object` | No |  |
-| `operations.list` | `object` | No |  |
-| `operations.list.actionSlug` | `string` | Yes |  |
-| `operations.list.staticInput` | `object` | No |  |
-| `operations.list.paramMap` | `object` | No |  |
-| `operations.list.paramMap.cursor` | `string` | No |  |
-| `operations.list.paramMap.pageSize` | `string` | No |  |
-| `operations.list.paramMap.page` | `string` | No |  |
-| `operations.list.paramMap.offset` | `string` | No |  |
-| `operations.list.paramMap.id` | `string` | No |  |
-| `operations.list.recordsPath` | `string` | Yes |  |
-| `operations.list.cursorPath` | `string` | No |  |
-| `operations.list.totalPath` | `string` | No |  |
-| `operations.list.remoteIdPath` | `string` | Yes |  |
-| `operations.list.resolveInput` | `object` | No |  |
-| `operations.list.requiredInput` | `object[]` | No |  |
-| `operations.list.requiredInput[].path` | `string` | Yes |  |
-| `operations.list.requiredInput[].when` | `string` | No |  |
-| `operations.list.idFormat` | `string` | No | One of: `lastSegment`. |
-| `operations.list.viewOnlyInput` | `string[]` | No |  |
-| `operations.get` | `object` | No |  |
-| `operations.get.actionSlug` | `string` | Yes |  |
-| `operations.get.staticInput` | `object` | No |  |
-| `operations.get.paramMap` | `object` | No |  |
-| `operations.get.paramMap.cursor` | `string` | No |  |
-| `operations.get.paramMap.pageSize` | `string` | No |  |
-| `operations.get.paramMap.page` | `string` | No |  |
-| `operations.get.paramMap.offset` | `string` | No |  |
-| `operations.get.paramMap.id` | `string` | No |  |
-| `operations.get.recordsPath` | `string` | Yes |  |
-| `operations.get.cursorPath` | `string` | No |  |
-| `operations.get.totalPath` | `string` | No |  |
-| `operations.get.remoteIdPath` | `string` | Yes |  |
-| `operations.get.resolveInput` | `object` | No |  |
-| `operations.get.requiredInput` | `object[]` | No |  |
-| `operations.get.requiredInput[].path` | `string` | Yes |  |
-| `operations.get.requiredInput[].when` | `string` | No |  |
-| `operations.get.idFormat` | `string` | No | One of: `lastSegment`. |
-| `operations.get.viewOnlyInput` | `string[]` | No |  |
-| `operations.create` | `object` | No |  |
-| `operations.create.actionSlug` | `string` | Yes |  |
-| `operations.create.staticInput` | `object` | No |  |
-| `operations.create.paramMap` | `object` | No |  |
-| `operations.create.paramMap.cursor` | `string` | No |  |
-| `operations.create.paramMap.pageSize` | `string` | No |  |
-| `operations.create.paramMap.page` | `string` | No |  |
-| `operations.create.paramMap.offset` | `string` | No |  |
-| `operations.create.paramMap.id` | `string` | No |  |
-| `operations.create.recordsPath` | `string` | Yes |  |
-| `operations.create.cursorPath` | `string` | No |  |
-| `operations.create.totalPath` | `string` | No |  |
-| `operations.create.remoteIdPath` | `string` | Yes |  |
-| `operations.create.resolveInput` | `object` | No |  |
-| `operations.create.requiredInput` | `object[]` | No |  |
-| `operations.create.requiredInput[].path` | `string` | Yes |  |
-| `operations.create.requiredInput[].when` | `string` | No |  |
-| `operations.create.idFormat` | `string` | No | One of: `lastSegment`. |
-| `operations.create.viewOnlyInput` | `string[]` | No |  |
-| `operations.update` | `object` | No |  |
-| `operations.update.actionSlug` | `string` | Yes |  |
-| `operations.update.staticInput` | `object` | No |  |
-| `operations.update.paramMap` | `object` | No |  |
-| `operations.update.paramMap.cursor` | `string` | No |  |
-| `operations.update.paramMap.pageSize` | `string` | No |  |
-| `operations.update.paramMap.page` | `string` | No |  |
-| `operations.update.paramMap.offset` | `string` | No |  |
-| `operations.update.paramMap.id` | `string` | No |  |
-| `operations.update.recordsPath` | `string` | Yes |  |
-| `operations.update.cursorPath` | `string` | No |  |
-| `operations.update.totalPath` | `string` | No |  |
-| `operations.update.remoteIdPath` | `string` | Yes |  |
-| `operations.update.resolveInput` | `object` | No |  |
-| `operations.update.requiredInput` | `object[]` | No |  |
-| `operations.update.requiredInput[].path` | `string` | Yes |  |
-| `operations.update.requiredInput[].when` | `string` | No |  |
-| `operations.update.idFormat` | `string` | No | One of: `lastSegment`. |
-| `operations.update.viewOnlyInput` | `string[]` | No |  |
-| `operations.delete` | `object` | No |  |
-| `operations.delete.actionSlug` | `string` | Yes |  |
-| `operations.delete.staticInput` | `object` | No |  |
-| `operations.delete.paramMap` | `object` | No |  |
-| `operations.delete.paramMap.cursor` | `string` | No |  |
-| `operations.delete.paramMap.pageSize` | `string` | No |  |
-| `operations.delete.paramMap.page` | `string` | No |  |
-| `operations.delete.paramMap.offset` | `string` | No |  |
-| `operations.delete.paramMap.id` | `string` | No |  |
-| `operations.delete.recordsPath` | `string` | No |  |
-| `operations.delete.cursorPath` | `string` | No |  |
-| `operations.delete.totalPath` | `string` | No |  |
-| `operations.delete.remoteIdPath` | `string` | No | Default: `"id"`. |
-| `operations.delete.resolveInput` | `object` | No |  |
-| `operations.delete.requiredInput` | `object[]` | No |  |
-| `operations.delete.requiredInput[].path` | `string` | Yes |  |
-| `operations.delete.requiredInput[].when` | `string` | No |  |
-| `operations.delete.idFormat` | `string` | No | One of: `lastSegment`. |
-| `operations.delete.viewOnlyInput` | `string[]` | No |  |
-| `operations.search` | `object` | No |  |
-| `operations.search.actionSlug` | `string` | Yes |  |
-| `operations.search.staticInput` | `object` | No |  |
-| `operations.search.paramMap` | `object` | No |  |
-| `operations.search.paramMap.cursor` | `string` | No |  |
-| `operations.search.paramMap.pageSize` | `string` | No |  |
-| `operations.search.paramMap.page` | `string` | No |  |
-| `operations.search.paramMap.offset` | `string` | No |  |
-| `operations.search.paramMap.id` | `string` | No |  |
-| `operations.search.recordsPath` | `string` | Yes |  |
-| `operations.search.cursorPath` | `string` | No |  |
-| `operations.search.totalPath` | `string` | No |  |
-| `operations.search.remoteIdPath` | `string` | Yes |  |
-| `operations.search.resolveInput` | `object` | No |  |
-| `operations.search.requiredInput` | `object[]` | No |  |
-| `operations.search.requiredInput[].path` | `string` | Yes |  |
-| `operations.search.requiredInput[].when` | `string` | No |  |
-| `operations.search.idFormat` | `string` | No | One of: `lastSegment`. |
-| `operations.search.viewOnlyInput` | `string[]` | No |  |
-| `fieldMappings` | `object[]` | No |  |
-| `fieldMappings[].connectorField` | `string` | Yes |  |
-| `fieldMappings[].connectorLabel` | `string` | Yes |  |
-| `fieldMappings[].canonicalField` | `string` | Yes |  |
-| `fieldMappings[].canonicalLabel` | `string` | Yes |  |
-| `fieldMappings[].type` | `string` | No | One of: `string`, `enum`, `number`, `boolean`, `date`. |
-| `fieldMappings[].direction` | `string` | No | One of: `both`, `toCanonical`, `fromCanonical`. |
-| `fieldMappings[].transform` | `string` | No | One of: `uppercase`, `lowercase`, `trim`, `toNumber`, `toBoolean`, `toDate`. |
-| `fieldMappings[].default` | `any` | No |  |
-| `fieldMappings[].valueMappings` | `object[]` | No |  |
-| `fieldMappings[].valueMappings[].sourceValue` | `string` | Yes |  |
-| `fieldMappings[].valueMappings[].targetValue` | `string` | Yes |  |
-| `fieldMappings[].unmappedDefault` | `any` | No |  |
-| `fieldMappings[].condition` | `object` | No |  |
-| `fieldMappings[].condition.type` | `string` | Yes | Always `fallback`. |
-| `fieldMappings[].condition.fallbackSource` | `string` | Yes |  |
-| `fieldMappings[].condition.type` | `string` | Yes | Always `conditional`. |
-| `fieldMappings[].condition.when` | `object` | Yes |  |
-| `fieldMappings[].condition.when.field` | `string` | Yes |  |
-| `fieldMappings[].condition.when.operator` | `string` | Yes |  |
-| `fieldMappings[].condition.when.value` | `string` | Yes |  |
-| `fieldMappings[].condition.thenSource` | `string` | Yes |  |
-| `fieldMappings[].condition.elseSource` | `string` | Yes |  |
-| `fieldMappings[].condition.type` | `string` | Yes | Always `combine`. |
-| `fieldMappings[].condition.sources` | `string[]` | Yes |  |
-| `fieldMappings[].condition.separator` | `string` | Yes |  |
-| `fieldMappings[].condition.type` | `string` | Yes | Always `template`. |
-| `fieldMappings[].condition.template` | `string` | Yes |  |
-| `fieldMappings[].condition.type` | `string` | Yes | Always `split`. |
-| `fieldMappings[].condition.separator` | `string` | Yes |  |
-| `fieldMappings[].condition.index` | `integer` | Yes |  |
-| `enrichActions` | `object[]` | No |  |
-| `enrichActions[].id` | `string` | Yes | One of: `enrich_source_fields`, `enrich_target_fields`, `enrich_source_records`. |
-| `enrichActions[].connector` | `string` | Yes |  |
-| `enrichActions[].connectorId` | `string` | No |  |
-| `enrichActions[].action` | `string` | Yes |  |
-| `enrichActions[].params` | `object` | No |  |
-| `enrichActions[].labelKey` | `string` | Yes |  |
-| `enrichActions[].valueKey` | `string` | Yes |  |
-| `conditions` | `object[]` | No |  |
-| `conditions[].field` | `string` | Yes |  |
-| `conditions[].operator` | `string` | Yes |  |
-| `conditions[].value` | `string` | Yes |  |
-| `conditions[].label` | `string` | No |  |
-
-**Responses**
-
-* `201`: Created
-* `409`: Mapping for connector already exists
-
-### Test-execute an entity the caller can see (own, ancestor's, or platform with the...
-
-```http
-POST /v1/unified-custom/entities/{id}/test
-```
-
-Test-execute an entity the caller can see (own, ancestor's, or platform with the caller's extensions) against the caller's own connections (unified.customize) Runs list, get or create for an entity the caller can see against the caller's own connections. Requires unified.customize. 404 when the entity is not visible or has no enabled mappings.
-
-Operation: `testUnifiedCustomEntity`
-
-**Parameters**
-
-| Name | In | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| `id` | path | string | Yes |  |
-
-**Request body**
-
-| Field | Type | Required | Description |
-| --- | --- | --- | --- |
-| `op` | `string` | Yes | One of: `list`, `get`, `create`. |
-| `provider` | `string` | No |  |
-| `connectionId` | `string` | No |  |
-| `params` | `object` | No |  |
-
-**Responses**
-
-* `200`: Engine result with remote data
-
-### Create or replace the caller org's extension of a platform entity: extra canonical...
-
-```http
-PUT /v1/unified-custom/extensions/{entityId}
-```
-
-Create or replace the caller org's extension of a platform entity: extra canonical fields plus, per mapped connector, field mappings and staticInput values to append (e.g. HubSpot properties). Visible to the org and its customers only (unified.customize). Creates or replaces the caller org's extension of a platform entity. Requires unified.customize. 404 when the platform entity does not exist; 400 when the extension conflicts with the entity.
-
-Operation: `upsertUnifiedExtension`
-
-**Parameters**
-
-| Name | In | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| `entityId` | path | string | Yes |  |
-
-**Request body**
-
-| Field | Type | Required | Description |
-| --- | --- | --- | --- |
-| `schema` | `object` | No |  |
-| `connectorOverrides` | `object` | No |  |
-
-**Responses**
-
-* `200`: Stored extension
-* `400`: Redefines a platform field, names an unmapped connector, or maps onto an unknown field
-* `404`: Not a platform entity
-
-### Remove the caller org's extension of a platform entity (unified.customize)
-
-```http
-DELETE /v1/unified-custom/extensions/{entityId}
-```
-
-Removes the caller org's extension of a platform entity. Requires unified.customize. 404 when there is none.
-
-Operation: `deleteUnifiedExtension`
-
-**Parameters**
-
-| Name | In | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| `entityId` | path | string | Yes |  |
-
-**Responses**
-
-* `200`: Deleted
-* `404`: No extension
-
-### Update a mapping on one of the caller org's entities (unified.customize)
-
-```http
-PUT /v1/unified-custom/mappings/{id}
-```
-
-Updates a mapping on an entity the caller's org owns. Requires unified.customize. 404 when not found.
-
-Operation: `updateUnifiedCustomMapping`
-
-**Parameters**
-
-| Name | In | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| `id` | path | string | Yes |  |
-
-**Request body**
-
-| Field | Type | Required | Description |
-| --- | --- | --- | --- |
-| `enabled` | `boolean` | No |  |
-| `events` | `object` | No |  |
-| `operations` | `object` | No |  |
-| `operations.list` | `object` | No |  |
-| `operations.list.actionSlug` | `string` | Yes |  |
-| `operations.list.staticInput` | `object` | No |  |
-| `operations.list.paramMap` | `object` | No |  |
-| `operations.list.paramMap.cursor` | `string` | No |  |
-| `operations.list.paramMap.pageSize` | `string` | No |  |
-| `operations.list.paramMap.page` | `string` | No |  |
-| `operations.list.paramMap.offset` | `string` | No |  |
-| `operations.list.paramMap.id` | `string` | No |  |
-| `operations.list.recordsPath` | `string` | Yes |  |
-| `operations.list.cursorPath` | `string` | No |  |
-| `operations.list.totalPath` | `string` | No |  |
-| `operations.list.remoteIdPath` | `string` | Yes |  |
-| `operations.list.resolveInput` | `object` | No |  |
-| `operations.list.requiredInput` | `object[]` | No |  |
-| `operations.list.requiredInput[].path` | `string` | Yes |  |
-| `operations.list.requiredInput[].when` | `string` | No |  |
-| `operations.list.idFormat` | `string` | No | One of: `lastSegment`. |
-| `operations.list.viewOnlyInput` | `string[]` | No |  |
-| `operations.get` | `object` | No |  |
-| `operations.get.actionSlug` | `string` | Yes |  |
-| `operations.get.staticInput` | `object` | No |  |
-| `operations.get.paramMap` | `object` | No |  |
-| `operations.get.paramMap.cursor` | `string` | No |  |
-| `operations.get.paramMap.pageSize` | `string` | No |  |
-| `operations.get.paramMap.page` | `string` | No |  |
-| `operations.get.paramMap.offset` | `string` | No |  |
-| `operations.get.paramMap.id` | `string` | No |  |
-| `operations.get.recordsPath` | `string` | Yes |  |
-| `operations.get.cursorPath` | `string` | No |  |
-| `operations.get.totalPath` | `string` | No |  |
-| `operations.get.remoteIdPath` | `string` | Yes |  |
-| `operations.get.resolveInput` | `object` | No |  |
-| `operations.get.requiredInput` | `object[]` | No |  |
-| `operations.get.requiredInput[].path` | `string` | Yes |  |
-| `operations.get.requiredInput[].when` | `string` | No |  |
-| `operations.get.idFormat` | `string` | No | One of: `lastSegment`. |
-| `operations.get.viewOnlyInput` | `string[]` | No |  |
-| `operations.create` | `object` | No |  |
-| `operations.create.actionSlug` | `string` | Yes |  |
-| `operations.create.staticInput` | `object` | No |  |
-| `operations.create.paramMap` | `object` | No |  |
-| `operations.create.paramMap.cursor` | `string` | No |  |
-| `operations.create.paramMap.pageSize` | `string` | No |  |
-| `operations.create.paramMap.page` | `string` | No |  |
-| `operations.create.paramMap.offset` | `string` | No |  |
-| `operations.create.paramMap.id` | `string` | No |  |
-| `operations.create.recordsPath` | `string` | Yes |  |
-| `operations.create.cursorPath` | `string` | No |  |
-| `operations.create.totalPath` | `string` | No |  |
-| `operations.create.remoteIdPath` | `string` | Yes |  |
-| `operations.create.resolveInput` | `object` | No |  |
-| `operations.create.requiredInput` | `object[]` | No |  |
-| `operations.create.requiredInput[].path` | `string` | Yes |  |
-| `operations.create.requiredInput[].when` | `string` | No |  |
-| `operations.create.idFormat` | `string` | No | One of: `lastSegment`. |
-| `operations.create.viewOnlyInput` | `string[]` | No |  |
-| `operations.update` | `object` | No |  |
-| `operations.update.actionSlug` | `string` | Yes |  |
-| `operations.update.staticInput` | `object` | No |  |
-| `operations.update.paramMap` | `object` | No |  |
-| `operations.update.paramMap.cursor` | `string` | No |  |
-| `operations.update.paramMap.pageSize` | `string` | No |  |
-| `operations.update.paramMap.page` | `string` | No |  |
-| `operations.update.paramMap.offset` | `string` | No |  |
-| `operations.update.paramMap.id` | `string` | No |  |
-| `operations.update.recordsPath` | `string` | Yes |  |
-| `operations.update.cursorPath` | `string` | No |  |
-| `operations.update.totalPath` | `string` | No |  |
-| `operations.update.remoteIdPath` | `string` | Yes |  |
-| `operations.update.resolveInput` | `object` | No |  |
-| `operations.update.requiredInput` | `object[]` | No |  |
-| `operations.update.requiredInput[].path` | `string` | Yes |  |
-| `operations.update.requiredInput[].when` | `string` | No |  |
-| `operations.update.idFormat` | `string` | No | One of: `lastSegment`. |
-| `operations.update.viewOnlyInput` | `string[]` | No |  |
-| `operations.delete` | `object` | No |  |
-| `operations.delete.actionSlug` | `string` | Yes |  |
-| `operations.delete.staticInput` | `object` | No |  |
-| `operations.delete.paramMap` | `object` | No |  |
-| `operations.delete.paramMap.cursor` | `string` | No |  |
-| `operations.delete.paramMap.pageSize` | `string` | No |  |
-| `operations.delete.paramMap.page` | `string` | No |  |
-| `operations.delete.paramMap.offset` | `string` | No |  |
-| `operations.delete.paramMap.id` | `string` | No |  |
-| `operations.delete.recordsPath` | `string` | No |  |
-| `operations.delete.cursorPath` | `string` | No |  |
-| `operations.delete.totalPath` | `string` | No |  |
-| `operations.delete.remoteIdPath` | `string` | No | Default: `"id"`. |
-| `operations.delete.resolveInput` | `object` | No |  |
-| `operations.delete.requiredInput` | `object[]` | No |  |
-| `operations.delete.requiredInput[].path` | `string` | Yes |  |
-| `operations.delete.requiredInput[].when` | `string` | No |  |
-| `operations.delete.idFormat` | `string` | No | One of: `lastSegment`. |
-| `operations.delete.viewOnlyInput` | `string[]` | No |  |
-| `operations.search` | `object` | No |  |
-| `operations.search.actionSlug` | `string` | Yes |  |
-| `operations.search.staticInput` | `object` | No |  |
-| `operations.search.paramMap` | `object` | No |  |
-| `operations.search.paramMap.cursor` | `string` | No |  |
-| `operations.search.paramMap.pageSize` | `string` | No |  |
-| `operations.search.paramMap.page` | `string` | No |  |
-| `operations.search.paramMap.offset` | `string` | No |  |
-| `operations.search.paramMap.id` | `string` | No |  |
-| `operations.search.recordsPath` | `string` | Yes |  |
-| `operations.search.cursorPath` | `string` | No |  |
-| `operations.search.totalPath` | `string` | No |  |
-| `operations.search.remoteIdPath` | `string` | Yes |  |
-| `operations.search.resolveInput` | `object` | No |  |
-| `operations.search.requiredInput` | `object[]` | No |  |
-| `operations.search.requiredInput[].path` | `string` | Yes |  |
-| `operations.search.requiredInput[].when` | `string` | No |  |
-| `operations.search.idFormat` | `string` | No | One of: `lastSegment`. |
-| `operations.search.viewOnlyInput` | `string[]` | No |  |
-| `fieldMappings` | `object[]` | No |  |
-| `fieldMappings[].connectorField` | `string` | Yes |  |
-| `fieldMappings[].connectorLabel` | `string` | Yes |  |
-| `fieldMappings[].canonicalField` | `string` | Yes |  |
-| `fieldMappings[].canonicalLabel` | `string` | Yes |  |
-| `fieldMappings[].type` | `string` | No | One of: `string`, `enum`, `number`, `boolean`, `date`. |
-| `fieldMappings[].direction` | `string` | No | One of: `both`, `toCanonical`, `fromCanonical`. |
-| `fieldMappings[].transform` | `string` | No | One of: `uppercase`, `lowercase`, `trim`, `toNumber`, `toBoolean`, `toDate`. |
-| `fieldMappings[].default` | `any` | No |  |
-| `fieldMappings[].valueMappings` | `object[]` | No |  |
-| `fieldMappings[].valueMappings[].sourceValue` | `string` | Yes |  |
-| `fieldMappings[].valueMappings[].targetValue` | `string` | Yes |  |
-| `fieldMappings[].unmappedDefault` | `any` | No |  |
-| `fieldMappings[].condition` | `object` | No |  |
-| `fieldMappings[].condition.type` | `string` | Yes | Always `fallback`. |
-| `fieldMappings[].condition.fallbackSource` | `string` | Yes |  |
-| `fieldMappings[].condition.type` | `string` | Yes | Always `conditional`. |
-| `fieldMappings[].condition.when` | `object` | Yes |  |
-| `fieldMappings[].condition.when.field` | `string` | Yes |  |
-| `fieldMappings[].condition.when.operator` | `string` | Yes |  |
-| `fieldMappings[].condition.when.value` | `string` | Yes |  |
-| `fieldMappings[].condition.thenSource` | `string` | Yes |  |
-| `fieldMappings[].condition.elseSource` | `string` | Yes |  |
-| `fieldMappings[].condition.type` | `string` | Yes | Always `combine`. |
-| `fieldMappings[].condition.sources` | `string[]` | Yes |  |
-| `fieldMappings[].condition.separator` | `string` | Yes |  |
-| `fieldMappings[].condition.type` | `string` | Yes | Always `template`. |
-| `fieldMappings[].condition.template` | `string` | Yes |  |
-| `fieldMappings[].condition.type` | `string` | Yes | Always `split`. |
-| `fieldMappings[].condition.separator` | `string` | Yes |  |
-| `fieldMappings[].condition.index` | `integer` | Yes |  |
-| `enrichActions` | `object[]` | No |  |
-| `enrichActions[].id` | `string` | Yes | One of: `enrich_source_fields`, `enrich_target_fields`, `enrich_source_records`. |
-| `enrichActions[].connector` | `string` | Yes |  |
-| `enrichActions[].connectorId` | `string` | No |  |
-| `enrichActions[].action` | `string` | Yes |  |
-| `enrichActions[].params` | `object` | No |  |
-| `enrichActions[].labelKey` | `string` | Yes |  |
-| `enrichActions[].valueKey` | `string` | Yes |  |
-| `conditions` | `object[]` | No |  |
-| `conditions[].field` | `string` | Yes |  |
-| `conditions[].operator` | `string` | Yes |  |
-| `conditions[].value` | `string` | Yes |  |
-| `conditions[].label` | `string` | No |  |
-
-**Responses**
-
-* `200`: Updated
-
-### Delete a mapping on one of the caller org's entities (unified.customize)
-
-```http
-DELETE /v1/unified-custom/mappings/{id}
-```
-
-Deletes a mapping on an entity the caller's org owns. Requires unified.customize. 404 when not found.
-
-Operation: `deleteUnifiedCustomMapping`
-
-**Parameters**
-
-| Name | In | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| `id` | path | string | Yes |  |
-
-**Responses**
-
-* `200`: Deleted
-
-## Unified catalog
-
-### List catalog categories (admin view)
+### List catalog categories
 
 ```http
 GET /v1/unified-catalog/categories
 ```
 
-Lists the platform catalog's categories with their entity counts. Requires unified.read.
-
 Operation: `listUnifiedCatalogCategories`
 
-**Responses**
-
-* `200`: Categories
+**Responses:** `200` Categories, each with its number of entities.
 
 ### List catalog entities
 
@@ -848,37 +275,276 @@ Operation: `listUnifiedCatalogCategories`
 GET /v1/unified-catalog/entities
 ```
 
-Lists the platform catalog's entities with their mapping counts. Requires unified.read.
-
 Operation: `listUnifiedCatalogEntities`
 
-**Parameters**
+**Parameters:** `category` (query, optional): a category id or slug.
 
-| Name | In | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| `category` | query | string | No | Category id or slug. |
+**Responses:** `200` Entities, each with its number of mappings.
 
-**Responses**
-
-* `200`: Entities
-
-### Get an entity with its connector mappings
+### Get a catalog entity
 
 ```http
 GET /v1/unified-catalog/entities/{id}
 ```
 
-Returns a platform catalog entity with all its connector mappings. Requires unified.read; 404 when not found.
-
 Operation: `getUnifiedCatalogEntity`
 
-**Parameters**
+**Responses:**
 
-| Name | In | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| `id` | path | string | Yes |  |
+* `200`: The entity with all its connector mappings.
+* `404`: Not found.
 
-**Responses**
+## Your own entities and fields
 
-* `200`: Entity with mappings
-* `404`: Not found
+You can add your own entity to a platform category, or add fields to a platform entity, such as a HubSpot property only your account uses. Both are visible only to your account and your customers. The dashboard lists custom fields on each entity, but you create them through this API.
+
+### List your entities and extensions
+
+```http
+GET /v1/unified-custom
+```
+
+Returns the entities owned by your account and its parent accounts, with their mappings, and your extensions of platform entities. `editable` marks the ones your account owns.
+
+Operation: `listUnifiedCustom`
+
+**Responses:** `200` `{ data: { entities, extensions } }`
+
+### Create an entity
+
+```http
+POST /v1/unified-custom/entities
+```
+
+Creates an entity owned by your account, in a platform category. To start from an existing entity, send its id in `fromEntityId`: its schema and enabled mappings are copied, with your extensions merged in.
+
+Operation: `createUnifiedCustomEntity`
+
+**Request body**
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `categoryId` | `string` | Yes | The platform category. |
+| `slug` | `string` | Yes | The entity's slug in URLs. |
+| `name` | `string` | Yes | |
+| `description` | `string` | No | |
+| `schema` | `object` | No | The canonical fields. |
+| `fromEntityId` | `string` | No | An entity to copy. |
+
+**Responses:**
+
+* `201`: Created, with any copied mappings.
+* `400`: Unknown `categoryId` or `fromEntityId`.
+* `409`: The slug is already in use by a platform or parent-account entity, or your account reached its limit.
+
+### Update an entity
+
+```http
+PUT /v1/unified-custom/entities/{id}
+```
+
+Operation: `updateUnifiedCustomEntity`
+
+**Request body:** at least one of `name`, `description` or `schema`.
+
+**Responses:**
+
+* `200`: Updated.
+* `400`: No field given.
+* `404`: Not one of your account's entities.
+
+### Delete an entity
+
+```http
+DELETE /v1/unified-custom/entities/{id}
+```
+
+Deletes the entity and its mappings.
+
+Operation: `deleteUnifiedCustomEntity`
+
+**Responses:**
+
+* `200`: Deleted.
+* `404`: Not one of your account's entities.
+* `409`: A fork depends on it.
+
+### Add a mapping
+
+```http
+POST /v1/unified-custom/entities/{id}/mappings
+```
+
+Maps a connector to one of your entities. The body is a [mapping](#mapping-body), with the connector's slug in `connectorSlug` (required).
+
+Operation: `createUnifiedCustomMapping`
+
+**Responses:**
+
+* `201`: Created.
+* `404`: Not one of your account's entities.
+* `409`: The connector is already mapped.
+
+### Update a mapping
+
+```http
+PUT /v1/unified-custom/mappings/{id}
+```
+
+The body is a [mapping](#mapping-body), without `connectorSlug`.
+
+Operation: `updateUnifiedCustomMapping`
+
+**Responses:**
+
+* `200`: Updated.
+* `404`: Not found.
+
+### Delete a mapping
+
+```http
+DELETE /v1/unified-custom/mappings/{id}
+```
+
+Operation: `deleteUnifiedCustomMapping`
+
+**Responses:**
+
+* `200`: Deleted.
+* `404`: Not found.
+
+### Test an entity
+
+```http
+POST /v1/unified-custom/entities/{id}/test
+```
+
+Runs a list, get or create on your own connections. Works for your entities, your parent accounts' entities, and platform entities with your extensions.
+
+Operation: `testUnifiedCustomEntity`
+
+**Request body**
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `op` | `string` | Yes | `list`, `get` or `create`. |
+| `provider` | `string` | No | Connector slug. |
+| `connectionId` | `string` | No | Which connection to use. |
+| `params` | `object` | No | Input for the operation. |
+
+**Responses:**
+
+* `200`: The result, with the provider's raw data.
+* `404`: The entity isn't visible to you, or has no enabled mappings.
+
+### Add fields to a platform entity
+
+```http
+PUT /v1/unified-custom/extensions/{entityId}
+```
+
+Creates or replaces your extension of a platform entity: extra canonical fields and, for each mapped connector, the field mappings and `staticInput` values to add.
+
+Operation: `upsertUnifiedExtension`
+
+**Request body**
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `schema` | `object` | No | The fields to add. |
+| `connectorOverrides` | `object` | No | Per connector slug, the field mappings and `staticInput` values to add. |
+
+**Responses:**
+
+* `200`: The stored extension.
+* `400`: It redefines a platform field, names a connector that isn't mapped, or maps to an unknown field.
+* `404`: Not a platform entity.
+
+### Remove your fields from a platform entity
+
+```http
+DELETE /v1/unified-custom/extensions/{entityId}
+```
+
+Operation: `deleteUnifiedExtension`
+
+**Responses:**
+
+* `200`: Deleted.
+* `404`: You have no extension of this entity.
+
+### Mapping body
+
+[Add a mapping](#add-a-mapping) and [Update a mapping](#update-a-mapping) take this body. It's the same shape as a platform catalog mapping.
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `connectorSlug` | `string` | Yes, on add only | The connector to map. |
+| `enabled` | `boolean` | No | Default `true`. |
+| `events` | `object` | No | The provider's webhook events that this mapping turns into unified events. |
+| `operations` | `object` | No | One [operation](#operation) for each of `list`, `get`, `create`, `update`, `delete` and `search` that the connector supports. |
+| `fieldMappings` | `object[]` | No | How each connector field maps to a canonical field. See [Field mapping](#field-mapping). |
+| `enrichActions` | `object[]` | No | Connector actions that load field or record options. See [Enrich action](#enrich-action). |
+| `conditions` | `object[]` | No | Each `{ field, operator, value, label? }`. All but `label` are required. |
+
+#### Operation
+
+Each key under `operations` takes the same object.
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `actionSlug` | `string` | Yes | The connector action to run. |
+| `staticInput` | `object` | No | Input sent on every call. |
+| `paramMap` | `object` | No | The action's input names for `cursor`, `pageSize`, `page`, `offset` and `id`. |
+| `recordsPath` | `string` | Yes, except on `delete` | Where the records are in the response. |
+| `remoteIdPath` | `string` | Yes, except on `delete` | Where each record's id is. On `delete`, defaults to `"id"`. |
+| `cursorPath` | `string` | No | Where the next page's cursor is. |
+| `totalPath` | `string` | No | Where the total count is. |
+| `resolveInput` | `object` | No | Inputs Fastn looks up with another action of the same connector when nothing else supplies them, such as Jira's `cloudId`. |
+| `requiredInput` | `object[]` | No | Inputs the provider can't run without, each `{ path, when? }`. A missing one is a `400` that names the canonical field. With `when`, the input is required only when that path has a value. |
+| `idFormat` | `string` | No | `lastSegment` takes the id from the last segment of a path or URL. |
+| `viewOnlyInput` | `string[]` | No | Inputs that mappings can read but that are never sent to the provider, such as Jira's site URL for a link. |
+
+#### Field mapping
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `connectorField` | `string` | Yes | The connector's field. |
+| `connectorLabel` | `string` | Yes | Its display name. |
+| `canonicalField` | `string` | Yes | The canonical field. |
+| `canonicalLabel` | `string` | Yes | Its display name. |
+| `type` | `string` | No | `string`, `enum`, `number`, `boolean` or `date`. |
+| `direction` | `string` | No | `both`, `toCanonical` or `fromCanonical`. |
+| `transform` | `string` | No | `uppercase`, `lowercase`, `trim`, `toNumber`, `toBoolean` or `toDate`. |
+| `default` | any | No | The value when the field is empty. |
+| `valueMappings` | `object[]` | No | Value pairs, each `{ sourceValue, targetValue }`. |
+| `unmappedDefault` | any | No | The value when no value mapping matches. |
+| `condition` | `object` | No | Where the value comes from, by `type`. See below. |
+
+`condition` takes one of these shapes. All fields are required.
+
+| `type` | Other fields | Value |
+| --- | --- | --- |
+| `fallback` | `fallbackSource` | This field, or `fallbackSource` when it's empty. |
+| `conditional` | `when: { field, operator, value }`, `thenSource`, `elseSource` | `thenSource` when `when` matches, otherwise `elseSource`. |
+| `combine` | `sources`, `separator` | The `sources` fields joined with `separator`. |
+| `template` | `template` | A string built from a template. |
+| `split` | `separator`, `index` | The part at `index` after splitting on `separator`. |
+
+#### Enrich action
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `id` | `string` | Yes | `enrich_source_fields`, `enrich_target_fields` or `enrich_source_records`. |
+| `connector` | `string` | Yes | Connector slug. |
+| `connectorId` | `string` | No | Connector id. |
+| `action` | `string` | Yes | The action that loads the options. |
+| `params` | `object` | No | Input for the action. |
+| `labelKey` | `string` | Yes | The key of each option's label. |
+| `valueKey` | `string` | Yes | The key of each option's value. |
+
+## See also
+
+* [Unified APIs](../../build/unified-apis/README.md) · [Inside a category](../../build/unified-apis/inside-a-category.md) · [Unified vs direct](../../build/unified-apis/unified-vs-direct.md)
+* [Unified records in workflow code](../sdk/unified-records.md)
+* [Errors and failure states](../errors.md)
