@@ -34,7 +34,6 @@ This quickstart is for anyone on your team who builds integrations. It helps to 
 ### Before you start
 
 * **A Fastn account.** Sign up at [app.fastn.dev](https://app.fastn.dev/?signup=1). The free Launch plan is enough.
-* **Set up Fastn finished, at least step 2.** Until you've picked your integrations in [Set up Fastn](onboarding/README.md), the agent starts with those setup questions instead of building.
 * **An AI tool that supports MCP,** such as Claude, Cursor or VS Code.
 * **A HubSpot account and a Slack workspace** you can sign in to.
 
