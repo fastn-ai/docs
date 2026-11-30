@@ -27,7 +27,7 @@ Use it when your product works with contacts in each customer's CRM, and your cu
 Before you read or write CRM records, ensure:
 
 * You have an API key that can act for more than one customer. See [Authentication](../tutorials/developer/authentication-and-api-keys.md).
-* A customer has connected a CRM, in the widget or with a [connection you created for them](../embed/embedding/integration-flow.md#create-a-connection-for-a-customer).
+* A customer has connected a CRM, in the widget or with a [connection you created for them](../embed/embedding/create-a-connection.md).
 * Node.js 20 or newer is installed, for the SDK.
 
 ## Read and write contacts
