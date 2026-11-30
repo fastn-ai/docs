@@ -62,20 +62,11 @@ A change that hasn't been tested shows a **Not tested yet** banner above it, and
 
 ## What you decide
 
-Nothing is applied on its own. For each update, you choose:
-
-* **Which changes to keep.** Click **Skip this** on a change you don't want, and **Include this** to bring it back. The rest of the fix goes ahead without it.
-* **Whether to publish.** Publishing creates a new version of what changed. You then choose where to deploy it.
-* **Whether to publish a change that failed its checks.** Click **Publish anyway**, and say what you know that the checks didn't. Fastn asks for at least 10 characters.
-* **Whether to leave it for now.** The update stays in the list, nothing is thrown away, and you can come back to it. Any workflow that's already failing keeps failing.
-
-If the agent hasn't drafted a fix yet, click **Write the fix** to start it, or handle the change by hand.
-
-To review an update step by step, see [Pending updates](../build/connector-updates.md).
+Nothing is applied on its own. For each update, your team chooses which changes to keep, whether to publish, and where to deploy the new version. You can also publish a change that failed its checks, if you give a reason, or leave the update for later. See [Pending updates](../build/connector-updates.md) for the steps.
 
 ## Related
 
-* [Pending updates](../build/connector-updates.md): review and publish a fix.
+* [Pending updates](../build/connector-updates.md): review, publish and deploy a fix.
 * [Health](health.md): where the maintainer agent's findings appear.
 * [Connectors](../build/connectors/README.md): connector versions, and holding customers on an older one.
 * [Test and release](../build/workflows/lifecycle.md): deploy a new version.
