@@ -45,11 +45,7 @@ Your AI tool builds the integration through the Fastn MCP server, a connection t
 1. In the Fastn dashboard, click **Connect your AI tool** in the top bar.
 2. Choose your AI tool and follow the steps shown for it.
 3. Sign in with your Fastn account when your AI tool asks. No API key is needed.
-4. In Claude, open a new chat, click **+** → **Connectors**, and switch **fastn** on. This is the connector you just added, for `https://mcp.fastn.dev/fastn-workspace`. For other AI tools, see their page under [Fastn MCP server](../build/mcp-gateway/README.md).
-
-   {% hint style="warning" %}
-   Claude only uses Fastn in a chat where **fastn** is switched on. Without it, Claude has none of Fastn's tools and can't build the integration.
-   {% endhint %}
+4. In Claude, open a new chat, click **+** → **Connectors**, and make sure **fastn** is switched on. Claude can't use Fastn's tools in a chat where it's off.
 
 <figure><img src="../.gitbook/assets/screens/connect-your-ai-tool.webp" alt="The Connect your AI tool dialog: Claude recommended with Add to Claude, tiles for other AI tools, the MCP server URL https://mcp.fastn.dev/fastn-workspace with Copy, and OAuth 2.0 sign-in with no API key"><figcaption>The <strong>Connect your AI tool</strong> dialog.</figcaption></figure>
 
