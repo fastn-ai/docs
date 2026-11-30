@@ -1,5 +1,5 @@
 ---
-description: When an app you connect to changes something your workflows depend on, it lands here with any proposed patch. Nothing is applied until you accept it.
+description: Review a fix the maintainer agent drafted for an app's API change, choose which changes to keep, and publish it.
 layout:
   width: default
   title:
@@ -16,38 +16,63 @@ layout:
 
 # Pending updates
 
-**Operate → Health → Pending updates** · `/health?tab=updates`
+## Overview
 
-Vendors deprecate endpoints, change parameter names, and alter response shapes. Normally you find out when a sync starts failing. Fastn watches for these changes, works out what the fix is, and files a proposal here. The page says:
+This guide explains how to review and publish a fix in **Pending updates**.
 
-> When an app you connect to changes something your workflows depend on, it lands here, with any patch the maintainer agent proposes. Nothing is applied until you accept it.
+When an app changes something your workflows use, the [maintainer agent](../operate/maintainer-agent.md) drafts a fix and files it here. Nothing is applied until someone on your team publishes it.
 
-<figure><img src="../.gitbook/assets/diagrams/maintainer-flow.svg" alt="How an API change gets fixed: an app changes its API, the maintainer agent proposes a patch, your team reviews it in Pending updates, and once accepted the fix applies to every customer."><figcaption><p>Nothing changes until someone accepts the fix.</p></figcaption></figure>
+## Before you start
 
-It is a single list. There are no *Connector fixes* or *My workflows* tabs. When nothing is outstanding it reads *Nothing waiting* · *Every change an app made to something you use has been dealt with.*, and a **Show N already handled** toggle brings the resolved ones back into view.
+Before you review an update, ensure:
 
-### What a proposal shows
+* You can open **Operate → Health → Pending updates** (`/health?tab=updates`).
+* You know what the check labels mean. See [How a change was checked](../operate/maintainer-agent.md#how-a-change-was-checked).
 
-When updates are waiting, a line at the top gives the count and says whether any are already failing (for example *One is already failing*), or *Waiting on you* if none has broken yet.
+## Review an update
 
-<figure><img src="../.gitbook/assets/screens/health-pending-updates.webp" alt="Health, Pending updates with nothing waiting: the note that an app's change lands here with any patch the maintainer agent proposes, and nothing is applied until you accept it"><figcaption>Proposals wait in <strong>Operate → Health → Pending updates</strong>.</figcaption></figure>
+1. **Open Pending updates.** Go to **Operate → Health → Pending updates**.
 
-Each update is one row. The row shows:
+   **You should see:** one row per update, and a line at the top with the count. It reads *One is already failing* (or *N are already failing*) if any workflow is already broken, or *Waiting on you* if none is yet.
 
-* the app's **logo**;
-* a **headline** saying what the change does to you, rather than the vendor's own wording;
-* a one-line **summary**;
-* a single **status pill**, such as `Already failing`, `Breaks today`, `No date given`, `Fixed`, or `Not going ahead`; and
-* a call to action.
+   <figure><img src="../.gitbook/assets/screens/health-pending-updates.webp" alt="Health, Pending updates with nothing waiting: the note that an app's change lands here with any patch the maintainer agent proposes, and nothing is applied until you accept it"><figcaption>With nothing to review, the page reads <em>Nothing waiting</em>.</figcaption></figure>
 
-Click a row to expand it in place. The expanded row holds the full detail: the vendor's own description of the change (kept as evidence behind a disclosure), which of your workflows are affected, and any patch the maintainer agent proposes. A patch also says how it was checked: `Unverified`, `Reasoned only`, `Seen on live traffic`, `Ran against stubs`, or `Probed for real`. If a patch has not been tested, a *Not tested yet* banner sits above it.
+2. **Pick the most urgent row.** Each row shows the app, what the change does to you, and a status:
 
-On an applied connector fix that your organization owns, **Notify affected organizations** creates a review for each organization whose workflows use the connector.
+   | Status | Meaning |
+   | --- | --- |
+   | `Already failing` | A workflow fails on every run. Start here. |
+   | `Breaks today` | The app's deadline is today. |
+   | `Breaks in N days` | The app announced a date. Within 30 days, the pill is highlighted. |
+   | `No date given` | The app didn't announce when the change takes effect. |
+   | `Nothing of yours` | None of your workflows uses what changed. |
+   | `Fixed` | The fix is published. |
+   | `Not going ahead` | The fix was turned down or replaced by a newer one. Nothing changed. |
 
-### Why nothing auto-applies
+3. **Expand the row.** Click it.
 
-A connector change can alter behavior your workflows depend on. A parameter rename is safe; a response shape that drops a field your mapping reads is not. Fastn does the diagnosis and the drafting, and leaves the decision with you.
+   **You should see:** which of your workflows are affected, what the app published about the change (behind a disclosure), and each change in the fix with its before and after, its checks, and why it's needed. See [What you see for each change](../operate/maintainer-agent.md#what-you-see-for-each-change).
 
-{% hint style="info" %}
-Version pins on a connector let you hold specific customers on the old version while you migrate the rest. A version set in code still wins over a pin. See [Connectors](connectors/README.md).
-{% endhint %}
+   If no fix is drafted yet, click **Write the fix**, or handle the change by hand.
+
+4. **Choose which changes to keep.** Click **Skip this** on a change you don't want. Click **Include this** to bring it back.
+
+5. **Publish.** Click **Publish as a new version**. If you skipped changes, the button shows how many you're keeping, for example *(2 of 3)*. If a change failed its checks, the button is **Publish anyway…**, and Fastn asks why you're publishing it (at least 10 characters).
+
+   Not happy with the fix? Click **Write it again** to have the agent draft a new one.
+
+   **You should see:** the row's status changes to `Fixed`. For a workflow fix, the message reads *Patched and published as a new version*. Nothing runs on it yet.
+
+6. **Deploy a workflow fix.** In the block below the message, choose where to deploy the new version. The previous version is kept, so you can roll back from the workflow.
+
+To leave an update for later, click **Not this one**, then **Leave it**. It stays in the list, and any workflow that's already failing keeps failing.
+
+## Tell the organizations that use your connector
+
+If your organization owns a connector that others use, open its fixed update and click **Notify affected organizations**. Fastn creates a review for each organization whose workflows use the connector, and tells you how many needed no change.
+
+## See also
+
+* [Maintainer agent](../operate/maintainer-agent.md): how fixes are found, drafted and checked.
+* [Connectors](connectors/README.md): hold specific customers on an older connector version while you migrate.
+* [Test and release](workflows/lifecycle.md): deploy and roll back versions.
