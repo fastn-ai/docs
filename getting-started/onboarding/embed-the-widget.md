@@ -1,5 +1,5 @@
 ---
-description: Setup step 3 and the going-live item that follows it. Put the widget inside your product, with the five-part developer setup.
+description: Setup step 3 and the going-live item after it. Make the widget match your product, then add it to a page of your product.
 layout:
   width: default
   title:
@@ -16,9 +16,102 @@ layout:
 
 # Set up and add the widget
 
-Put your integrations inside your product. The widget is the panel where your customers find, connect, and customize integrations, under your brand, without signing in to Fastn. It holds your connectors, the workflows behind them, and the widget assistant your customers use to adjust them.
+## Overview
 
-**Required to go live.** You embed the widget once. Integrations you add later, and changes to the widget, appear in it without a release of your product.
+This guide explains how to complete setup step 3, **Set up the widget**, and the going-live item **Add the widget to** your product.
+
+The widget is the panel in your product where your customers find, connect and customize integrations, under your brand, without signing in to Fastn. You add it once. Integrations you add later, and changes to the widget, appear in it without a release of your product.
+
+## Before you start
+
+Before you set up the widget, ensure:
+
+* You've finished [Pick your integrations](choose-integrations.md), so the widget has apps in it.
+* To add the widget, you or your developer can change your product's backend and frontend code.
+* To create the API key, you have the Owner or Admin role.
+
+## Set up the widget
+
+1. On the onboarding page, open **Set up the widget**.
+
+   **You should see:** **Your widget, inside** your product: a live preview of what your customers see.
+
+2. Make the widget match your product. Click **Customize it in** your AI tool to match your brand, change what the widget shows and says, or build your own layout from a screenshot or a design. Or click **Or change it in the widget builder**.
+3. Under **Who adds it to** your product, choose one:
+   * **I'll add it**: an API key, two backend calls and one iframe. About 15 minutes.
+   * **My developer**: Fastn invites them to your account with the Developer role, and they get the steps ready to copy.
+   * **My AI tool**: your AI tool adds the widget to your product's code. Uses no AI credits.
+
+   <figure><img src="../../.gitbook/assets/screens/onboarding-set-up-widget.png" alt="Customize it in Claude and Or change it in the widget builder, then Who adds it to Acme with three choices: I'll add it, selected, My developer, and My AI tool. Below, Next: Go live."><figcaption>Choose who adds the widget to your product.</figcaption></figure>
+
+4. Click **Next: Go live**.
+
+   **You should see:** the onboarding page. **Set up the widget** ticks, and earns 5 AI credits, once the widget loads in your product.
+
+## Add the widget to your product
+
+On the onboarding page, click **Manage widget** next to **Add the widget to** your product. The page has the four parts below, with your own values filled in, ready to copy. To hand it over, click **Send to your developer**, which copies a link to the page.
+
+<figure><img src="../../.gitbook/assets/screens/onboarding-add-widget-developer.png" alt="Add the widget to Acme: four parts, once. Create an API key, In fastn, with a Create a live API key button. Then Register each customer (Backend, once each), Get an embed token (Backend, each sign-in) and Add the iframe to your page (Frontend, once)."><figcaption>The developer's page: four parts, each done once.</figcaption></figure>
+
+### Developer setup
+
+Keep the API key and identity secret on your backend. Only the embed token reaches the browser.
+
+1. **Create an API key.** Click **Create a live API key**. It's a live, full-access key for your backend, with identity verification required. Copy the key and its identity secret: they're shown only once. Store them on your backend, for example as `FASTN_API_KEY` and `FASTN_IDENTITY_SECRET`.
+
+   To give your backend a narrower key, create one with the **Embed backend** preset in **Embed → API keys** instead. It can't call step 2. It registers each customer the first time it gets a token for them, with `createIfMissing`. See [Set up authentication](../../tutorials/developer/set-up-authentication.md) and [Generate embed tokens](../../tutorials/developer/generating-embed-tokens.md).
+
+2. **Register each customer** (backend, once per customer). Send your own id for the customer in `orgId`, and optionally a `tier`. There's no customer yet, so sign only the user: the identity hash is of an empty customer id and the user id, `hmac("\n" + userId)`.
+
+   ```bash
+   curl -X POST https://api.fastn.dev/api/v1/orgs \
+     -H "Authorization: Bearer $FASTN_API_KEY" \
+     -H "x-user-id: <USER_ID>" \
+     -H "x-identity-hmac: <IDENTITY_HMAC>" \
+     -H "Content-Type: application/json" \
+     -d '{"name": "Northwind", "orgId": "northwind", "tier": "pro"}'
+   ```
+
+   Later calls name the customer in `x-org-id`, with your `orgId` or Fastn's id for the customer. See [Register with an enforcing key](../../embed/embedding/integration-flow.md#register-with-an-enforcing-key).
+
+3. **Get an embed token** (backend, each time a customer signs in). Name the customer and the user, and sign both with your identity secret. The widget keeps the token fresh for up to 7 days.
+
+   ```javascript
+   const hmac = crypto.createHmac("sha256", process.env.FASTN_IDENTITY_SECRET)
+     .update(`${orgId}\n${userId}`).digest("hex");   // orgId + "\n" + userId
+
+   const res = await fetch("https://api.fastn.dev/api/v1/embed/token", {
+     method: "POST",
+     headers: {
+       Authorization: `Bearer ${process.env.FASTN_API_KEY}`,
+       "x-org-id": orgId,     // your orgId from step 2, or Fastn's customer id
+       "x-user-id": userId,
+       "x-identity-hmac": hmac,
+     },
+   });
+   const token = (await res.json()).data.token;
+   ```
+
+   See [Generate embed tokens](../../tutorials/developer/generating-embed-tokens.md) for every field and error.
+
+4. **Add the iframe** (frontend, once), on the page where customers manage settings:
+
+   ```html
+   <iframe
+     src="https://api.fastn.dev/api/v1/embed/iframe?token=<token>"
+     style="width:100%;height:600px;border:none"
+     allow="clipboard-write">
+   </iframe>
+   ```
+
+5. **Allow your domains.** In the widget builder, set **Allowed Origins** to your product's domains.
+
+   **You should see:** **Widget found in** your product on the developer page, once the widget loads on a page of your product. The preview in Fastn doesn't count.
+
+To start an integration when something happens in your product, your backend also calls a webhook trigger on each event. See [Start an integration from your product's events](../../how-to/events-from-your-product.md).
+
+## About the widget
 
 ### What it's made of
 
@@ -46,95 +139,10 @@ Put your integrations inside your product. The widget is the panel where your cu
 | --- | --- |
 | Settings page in a B2B product | The iframe on your settings page, with each embed token minted for the signed-in customer |
 | Plans and tiers | Register each customer with a tier and connection limit; show some integrations to specific customers only |
-| Integrations that start from your product | Your backend calls a webhook trigger on each event (part 5 below) |
+| Integrations that start from your product | Your backend calls a webhook trigger on each event (step 5 of the developer setup) |
 
-### Developer setup
+## See also
 
-Five parts, each done once; part 5 is optional. Keep the API key and identity secret on your backend: only the embed token reaches the browser.
-
-**1 · Create an API key.** In **Embed** → **API keys**, create a key with the **Embed backend** permissions (it mints embed tokens) that can reach **Every customer**, and turn on **Verify caller identity (HMAC)**. The other permission options are Admin, Developer, Operator, Viewer, End User, and Custom. You get an API key and an identity secret (shown once). Don't limit the key to specific customers: your backend uses this one key for every customer, including ones you register later, and the identity hash says which customer each call is for. A key limited to specific customers can't get embed tokens for customers it doesn't list.
-
-Registering customers (part 2) needs a second key with the **Admin** preset, because setting a customer's tier and limits needs full access. Leaving **Verify caller identity (HMAC)** off on this key is simplest, because a key that enforces it refuses every call without identity headers. Keep it in your backend's provisioning code only. See [API keys](../../manage/api-keys.md).
-
-**2 · Register each customer** (backend, once per customer, with the **Admin** key), with your own ID for them, their tier and connection limit. The **Embed backend** key gets `403` here.
-
-```bash
-curl -X POST https://api.fastn.dev/api/v1/orgs \
-  -H "Authorization: Bearer $FASTN_ADMIN_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{"name": "Northwind", "orgId": "northwind", "tier": "pro", "limits": {"connections": 3}}'
-```
-
-`orgId` is your own reference for the customer. If you leave it out, Fastn uses the customer's slug as its external reference. Later calls (`x-org-id`) accept either Fastn's customer id or that external reference. You don't send a `plan` for a customer: a paid plan in this call is refused with `403`.
-
-If your Admin key has **Verify caller identity (HMAC)** set to enforce, this call needs identity headers too. There is no customer yet, so send `x-user-id` and `x-identity-hmac`, leave out `x-org-id`, and sign an empty org id: `hmac("\n" + userId)`. See [Register with an enforcing key](../../embed/embedding/integration-flow.md#register-with-an-enforcing-key).
-
-Already hold a customer's credentials, such as a token for your own product? Create the connection for them with `POST /api/v1/connections`. See [Create a connection for a customer](../../embed/embedding/integration-flow.md#create-a-connection-for-a-customer).
-
-**3 · Get an embed token** (backend, every page load). Name the customer and user in the `x-org-id` and `x-user-id` headers, and sign them with your identity secret in `x-identity-hmac`. The key from part 1 refuses the call without them, and no body is needed. [Generate embed tokens](../../tutorials/developer/generating-embed-tokens.md) is the full reference: every field and error, and the request for a key without identity verification.
-
-```javascript
-const hmac = crypto.createHmac("sha256", process.env.FASTN_IDENTITY_SECRET)
-  .update(`${orgId}\n${userId}`).digest("hex");   // orgId + "\n" + userId
-
-const res = await fetch("https://api.fastn.dev/api/v1/embed/token", {
-  method: "POST",
-  headers: {
-    Authorization: `Bearer ${process.env.FASTN_API_KEY}`,
-    "x-org-id": orgId,     // the orgId from part 2, or fastn's customer id
-    "x-user-id": userId,
-    "x-identity-hmac": hmac,
-  },
-});
-const json = await res.json();
-const token = json.data.token;
-```
-
-**4 · Add the widget** (frontend, once) on the page where customers manage settings:
-
-```html
-<iframe
-  src="https://api.fastn.dev/api/v1/embed/iframe?token=<token>"
-  style="width:100%;height:600px;border:none"
-  allow="clipboard-write">
-</iframe>
-```
-
-**5 · Send your product's events (optional).** For an integration that starts when something happens in your product, call its webhook trigger on each event. Copy the URL from the trigger's row menu (**Copy URL**) and send the same identity headers as part 3, with the event as the JSON body. The API key goes in `x-api-key`, as below, or as `Authorization: Bearer`:
-
-```bash
-curl --location 'https://webhooks.fastn.dev/prod/triggers/<WORKSPACE_ID>/webhooks/<WEBHOOK_ID>' \
---header 'Content-Type: application/json' \
---header 'x-api-key: <YOUR_API_KEY>' \
---header 'x-org-id: <ORG_ID>' \
---header 'x-user-id: <USER_ID>' \
---header 'x-identity-hmac: <IDENTITY_HASH>' \
---data '{
-}'
-```
-
-See [Call a webhook trigger](../../operate/triggers/using-a-webhook-trigger.md). Before going live, set **Allowed Origins** in the widget builder to your product's domains.
-
-### In the onboarding
-
-Setup step 3, **Set up the widget**, opens **Your widget, inside** your product: a live preview of what your customers see.
-
-1. Make the widget match your product. Click **Customize it in** your AI tool to match your brand, change what the widget shows and says, or build your own layout from a screenshot or a design. Or click **Or change it in the widget builder**.
-2. Under **Who adds it to** your product, choose one:
-   * **I'll add it**: an API key, two backend calls and one iframe. About 15 minutes.
-   * **My developer**: Fastn invites them to your account with the Developer role, and they get the steps ready to copy.
-   * **My AI tool**: your AI tool adds the widget to your product's code. Uses no AI credits.
-
-<figure><img src="../../.gitbook/assets/screens/onboarding-set-up-widget.png" alt="Customize it in Claude and Or change it in the widget builder, then Who adds it to Acme with three choices: I'll add it, selected, My developer, and My AI tool. Below, Next: Go live."><figcaption>Choose who adds the widget to your product.</figcaption></figure>
-
-The step is done once the widget loads in your product or a customer connects through it, and earns 5 AI credits.
-
-The going-live item **Add the widget to** your product is your developer's page. It has **Preview the widget**, **Open the widget builder**, **Send to your developer** (copies a link to the page) and **Embedding guide**, then parts 1 to 4 above with their code. **Create a live API key** makes a live, full-access key with identity verification required, not the **Embed backend** preset described in part 1. Its secret shows once.
-
-<figure><img src="../../.gitbook/assets/screens/onboarding-add-widget-developer.png" alt="Add the widget to Acme: four parts, once. Create an API key, In fastn, with a Create a live API key button. Then Register each customer (Backend, once each), Get an embed token (Backend, each sign-in) and Add the iframe to your page (Frontend, once)."><figcaption>Your developer's page: four parts, each done once.</figcaption></figure>
-
-The item ticks when the widget loads on a page of your product, not in the preview, and shows "Widget found". It earns no AI credits.
-
-### Related docs
-
-[How embedding works](../../tutorials/developer/how-embedding-works.md) · [API keys](../../manage/api-keys.md) · [Customers and isolation](../../tutorials/developer/understanding-tenancy.md) · [Widget builder](../../embed/widget-builder/README.md) · [Webhook triggers](../../build/triggers/webhooks.md)
+* [Your first customer connects](customers-connect-and-customize.md): the next going-live item.
+* [Embedding quickstart](../../tutorials/developer/embedding-quickstart.md): the same setup with a Test key, step by step.
+* [How embedding works](../../tutorials/developer/how-embedding-works.md) · [API keys](../../manage/api-keys.md) · [Widget builder](../../embed/widget-builder/README.md)
