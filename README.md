@@ -1,4 +1,5 @@
 ---
+title: "Fastn docs — embedded integration platform for AI agents"
 description: >-
   Fastn is an embedded integration platform for B2B SaaS. Build each
   integration once, and offer it to your customers inside your product.
