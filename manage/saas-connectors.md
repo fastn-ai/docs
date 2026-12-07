@@ -1,5 +1,5 @@
 ---
-description: Connecting your own product, through its API or webhooks, and the scopes your customers connect under.
+description: The ways to connect your own product to Fastn, by sending its events, through its API or with callbacks, and the scopes your customers connect under.
 layout:
   width: default
   title:
@@ -25,6 +25,29 @@ layout:
 Every other connector in Fastn represents someone else's app: Shopify, HubSpot, Jira. This page is for the opposite case: **your own product**, through its API or webhooks, registered so that each of your customers has a connection to your product, scoped the way your product is organized.
 
 An integration usually has two ends. One end is the app your customer uses, picked from **Integrations**. The other end is your product, connected here. Workflows read and write both through the same kind of connection. You can explore and build before this is done, but no integration goes live until your product is connected.
+
+### Ways to connect your product
+
+Most products use more than one of these.
+
+| Way | Direction | What you set up |
+| --- | --- | --- |
+| **Send your product's events to Fastn** | Your product → Fastn | One webhook URL per customer. Each event runs your workflow for that customer's installations. The most common way. See [Send your product's events to Fastn](#send-your-products-events-to-fastn). |
+| **Let Fastn call your product's API** | Fastn → your product | Your product's connector and its connection scopes, on the **API connector** tab. See [Register your product's connector](#register-your-products-connector). |
+| **Get callbacks from Fastn** | Fastn → your product | A URL on your server that Fastn posts to when something happens for a customer, on the **Webhooks** tab. See [Webhooks](saas-webhooks.md). |
+
+### Send your product's events to Fastn
+
+When something happens in your product for a customer, such as a new order or a signed quote, your product sends it to a webhook URL for that customer, and Fastn runs your workflow with that customer's connections.
+
+You build the webhook once, as a template, and give each customer an instance of it:
+
+1. In **Build → Integrations → Triggers**, create a webhook trigger that runs your workflow.
+2. Under **Advanced options**, set **Scope** to **Per installation** to run once for each of the customer's installations, or to **Per connector** to run only for the installations that use, for example, HubSpot.
+3. For each customer, call `POST /v1/triggers/<TEMPLATE_ID>/instances` with the customer's `x-org-id`. The response has the customer's own `triggerUrl`.
+4. Have your product send that customer's events to their `triggerUrl`.
+
+The full steps, the scopes and the limits are on [Webhook instances and scope](../build/triggers/webhook-instances.md).
 
 The sidebar row shows for Owners and Admins. The page itself opens for Owners, Admins, Developers and Operators, but only Owners and Admins can save a connector or its scopes. The **Webhooks** tab shows for Owners, Admins and Developers; Operators see the connector tab only.
 

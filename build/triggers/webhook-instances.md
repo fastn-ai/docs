@@ -31,21 +31,21 @@ By the end of this page, one webhook you built runs for each of your customers, 
 | --- | --- | --- |
 | **Default** | The workflow runs once, with no installation. | The workflow does not need a customer's connections or config. |
 | **Per installation** | The workflow runs once for every active installation the customer has, whatever widget it belongs to. Each run gets that installation's connections and config. | A customer can have several installations and each one must be handled. |
-| **Per connector** | Like **Per installation**, but only for the customer's installations that have one of the picked connectors connected, or a connector in one of the picked categories. | The event only matters to installations that use, for example, Cin7 Core or any CRM. |
+| **Per connector** | Like **Per installation**, but only for the customer's installations that have one of the picked connectors connected, or a connector in one of the picked categories. | The event only matters to installations that use, for example, HubSpot or any CRM. |
 
 If the customer has no matching installation, the event still runs once, without one. Nothing is skipped.
 
 #### Per connector, by example
 
-You pick the connector Cin7 Core. Your customer Acme has three installations:
+You pick the connector HubSpot. Your customer Acme has three installations:
 
-* Installation A uses Cin7 Core and Slack.
-* Installation B uses HubSpot.
-* Installation C uses Cin7 Core.
+* Installation A uses HubSpot and Slack.
+* Installation B uses Salesforce.
+* Installation C uses HubSpot.
 
-An event sent to Acme's instance runs the workflow twice: once for A and once for C, each with that installation's own connections and config. B is skipped because it does not use Cin7 Core.
+An event sent to Acme's instance runs the workflow twice: once for A and once for C, each with that installation's own connections and config. B is skipped because it does not use HubSpot.
 
-If you pick the category **CRM & Sales** instead, the event runs once, for B, because HubSpot is a CRM.
+If you pick the category **CRM & Sales** instead, the event runs three times, for A, B and C, because Salesforce is a CRM too.
 
 You can pick connectors, categories, or both. An installation matches when it uses any one of them. If none of Acme's installations match, the event runs once, without an installation.
 
@@ -193,6 +193,7 @@ Each of `headers`, `payload` and `routes` that you send replaces that whole set.
 
 ### What's next
 
+* [Connect your product](../../manage/saas-connectors.md#ways-to-connect-your-product): the other ways to connect your product to Fastn.
 * [Webhook triggers](webhooks.md): every field of the template.
 * [Call a webhook trigger](../../operate/triggers/using-a-webhook-trigger.md): the headers a call accepts.
 * [Executions](../../operate/executions.md): check the runs for each installation.
