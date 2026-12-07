@@ -82,6 +82,7 @@
   * [Triggers](build/triggers/README.md)
     * [Set up triggers](tutorials/saas-admin/setting-up-triggers.md)
     * [Webhook triggers](build/triggers/webhooks.md)
+    * [Webhook instances and scope](build/triggers/webhook-instances.md)
     * [Schedule triggers](build/triggers/schedulers.md)
     * [App event triggers](build/triggers/app-events.md)
 * [Test and release](build/workflows/lifecycle.md)
