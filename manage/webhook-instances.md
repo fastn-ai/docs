@@ -53,7 +53,7 @@ You can pick connectors, categories, or both. An installation matches when it us
 
 * You need a role that can create triggers (owner, admin or developer).
 * You need the workflow the webhook should run.
-* You need an API key of your organization. See [API keys](../../manage/api-keys.md).
+* You need an API key of your organization. See [API keys](api-keys.md).
 
 ### Set it up
 
@@ -63,11 +63,11 @@ You can pick connectors, categories, or both. An installation matches when it us
 
 Go to **Build → Integrations → Triggers**, select **Add trigger** and choose **Webhook**.
 
-<figure><img src="../../.gitbook/assets/webhook-instances-add-trigger.jpg" alt="The Triggers page with the Add a trigger dialog open, offering Webhook, Schedule and App event"><figcaption>The Add a trigger dialog</figcaption></figure>
+<figure><img src="../.gitbook/assets/webhook-instances-add-trigger.jpg" alt="The Triggers page with the Add a trigger dialog open, offering Webhook, Schedule and App event"><figcaption>The Add a trigger dialog</figcaption></figure>
 
-Give it a name and pick the workflow it should run, one route per workflow. See [Webhook triggers](webhooks.md) for every field.
+Give it a name and pick the workflow it should run, one route per workflow. See [Webhook triggers](../build/triggers/webhooks.md) for every field.
 
-<figure><img src="../../.gitbook/assets/webhook-instances-name-route.jpg" alt="The New webhook trigger dialog with Name, Description and a route with Workflow and Environment fields"><figcaption>The New webhook trigger dialog</figcaption></figure>
+<figure><img src="../.gitbook/assets/webhook-instances-name-route.jpg" alt="The New webhook trigger dialog with Name, Description and a route with Workflow and Environment fields"><figcaption>The New webhook trigger dialog</figcaption></figure>
 
 **You should see:** the **New webhook trigger** dialog with your name and a workflow on the route.
 {% endstep %}
@@ -77,15 +77,15 @@ Give it a name and pick the workflow it should run, one route per workflow. See 
 
 Scroll down and open **Advanced options**. **Scope** is under **Authentication** and **Execution mode**. It starts on **Default**.
 
-<figure><img src="../../.gitbook/assets/webhook-instances-scope-default.jpg" alt="Advanced options open in the New webhook trigger dialog, with Webhook ID, Authentication, Execution mode, Scope set to Default, and Deduplication key"><figcaption>Scope under Advanced options, set to Default</figcaption></figure>
+<figure><img src="../.gitbook/assets/webhook-instances-scope-default.jpg" alt="Advanced options open in the New webhook trigger dialog, with Webhook ID, Authentication, Execution mode, Scope set to Default, and Deduplication key"><figcaption>Scope under Advanced options, set to Default</figcaption></figure>
 
 Choose **Per installation** to run once for every installation the customer has.
 
-<figure><img src="../../.gitbook/assets/webhook-instances-scope-per-installation.jpg" alt="The Scope field set to Per installation, with its explanation under it"><figcaption>Scope set to Per installation</figcaption></figure>
+<figure><img src="../.gitbook/assets/webhook-instances-scope-per-installation.jpg" alt="The Scope field set to Per installation, with its explanation under it"><figcaption>Scope set to Per installation</figcaption></figure>
 
 Or choose **Per connector**, then pick from **Only these categories and connectors**. It is the same list as on the **Webhooks** tab of **Build → Connect your product**: the categories you have connectors in, each with a count, and individual connectors. Pick one or more. You cannot save until something is picked.
 
-<figure><img src="../../.gitbook/assets/webhook-instances-scope-per-connector.jpg" alt="The Scope field set to Per connector, with the Only these categories and connectors picker under it"><figcaption>Scope set to Per connector, with the categories and connectors picker</figcaption></figure>
+<figure><img src="../.gitbook/assets/webhook-instances-scope-per-connector.jpg" alt="The Scope field set to Per connector, with the Only these categories and connectors picker under it"><figcaption>Scope set to Per connector, with the categories and connectors picker</figcaption></figure>
 
 Select **Create trigger**.
 
@@ -107,7 +107,7 @@ Here the template ID is `order-events`. Use it in place of `<TEMPLATE_ID>` in th
 {% step %}
 #### Create an instance for a customer
 
-Call the API with an API key of your organization. Name the customer with the `x-org-id` header (the customer's organization ID, or your own reference for it) and, if you have it, the end user with `x-user-id`. If the key has identity verification on, also send `x-identity-hmac`. See [Verify caller identity](../../manage/identity-verification.md).
+Call the API with an API key of your organization. Name the customer with the `x-org-id` header (the customer's organization ID, or your own reference for it) and, if you have it, the end user with `x-user-id`. If the key has identity verification on, also send `x-identity-hmac`. See [Verify caller identity](identity-verification.md).
 
 ```bash
 curl -X POST "https://api.fastn.dev/v1/triggers/<TEMPLATE_ID>/instances" \
@@ -193,7 +193,7 @@ Each of `headers`, `payload` and `routes` that you send replaces that whole set.
 
 ### What's next
 
-* [Connect your product](../../manage/saas-connectors.md#ways-to-connect-your-product): the other ways to connect your product to Fastn.
-* [Webhook triggers](webhooks.md): every field of the template.
-* [Call a webhook trigger](../../operate/triggers/using-a-webhook-trigger.md): the headers a call accepts.
-* [Executions](../../operate/executions.md): check the runs for each installation.
+* [Connect your product](saas-connectors.md#ways-to-connect-your-product): the other ways to connect your product to Fastn.
+* [Webhook triggers](../build/triggers/webhooks.md): every field of the template.
+* [Call a webhook trigger](../operate/triggers/using-a-webhook-trigger.md): the headers a call accepts.
+* [Executions](../operate/executions.md): check the runs for each installation.

@@ -5,6 +5,7 @@ structure:
   summary: SUMMARY.md
 
 redirects:
+  build/integrations/triggers/webhook-instances: manage/webhook-instances.md
   ucl-unified-context-layer: build/fastn-connect.md
   ucl-unified-context-layer/about-ucl: build/fastn-connect.md
   getting-started: getting-started/concepts.md

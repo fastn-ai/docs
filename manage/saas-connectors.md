@@ -47,7 +47,7 @@ You build the webhook once, as a template, and give each customer an instance of
 3. For each customer, call `POST /v1/triggers/<TEMPLATE_ID>/instances` with the customer's `x-org-id`. The response has the customer's own `triggerUrl`.
 4. Have your product send that customer's events to their `triggerUrl`.
 
-The full steps, the scopes and the limits are on [Webhook instances and scope](../build/triggers/webhook-instances.md).
+The full steps, the scopes and the limits are on [Webhook instances and scope](webhook-instances.md).
 
 The sidebar row shows for Owners and Admins. The page itself opens for Owners, Admins, Developers and Operators, but only Owners and Admins can save a connector or its scopes. The **Webhooks** tab shows for Owners, Admins and Developers; Operators see the connector tab only.
 
