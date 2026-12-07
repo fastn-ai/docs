@@ -78,7 +78,7 @@ With **None (public)** authentication, anyone who has the URL can run your workf
 | **Webhook ID**        | Optional. Becomes part of the public webhook URL. Leave it empty and one is generated.                                                   |
 | **Authentication**    | **API Key (x-api-key)**, the default: callers must send a Fastn API key (`fsk_…`). See [Call a webhook trigger](../../operate/triggers/using-a-webhook-trigger.md) for the headers it accepts. **None (public)**: anyone with the URL can fire it. |
 | **Execution mode**    | **Parallel**, the default: events that arrive together run at the same time. **Sequential**: one at a time, in arrival order.            |
-| **Scope**             | **Default**, the default: each event runs the workflow once, with no installation. **Per installation** and **Per connector** run each customer instance of the webhook once per matching installation. See [Webhook instances and scope](webhook-instances.md). |
+| **Scope**             | **Default**, the default: each event runs the workflow once, with no installation. **Per installation** and **Per connector** run each customer instance of the webhook once per matching installation. See [Webhook instances and scope](../../manage/webhook-instances.md). |
 | **Deduplication key** | Optional. A field in the incoming payload that uniquely identifies each event, so a delivery the sender retries does not run the workflow twice. |
 
 Sequential mode plus a deduplication key is the combination that makes a webhook-driven sync idempotent. Set both up before the first duplicate record, not after.
@@ -98,5 +98,5 @@ Select **Create trigger** (there is no Save button), and the trigger joins the *
 ### What's next
 
 * [Call a webhook trigger](../../operate/triggers/using-a-webhook-trigger.md): send a request to the trigger from your backend.
-* [Webhook instances and scope](webhook-instances.md): give each customer its own URL for this webhook, and run it once per installation.
+* [Webhook instances and scope](../../manage/webhook-instances.md): give each customer its own URL for this webhook, and run it once per installation.
 * [Events](../../operate/events.md): check that the events arrived.

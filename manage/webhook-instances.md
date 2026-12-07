@@ -31,21 +31,21 @@ By the end of this page, one webhook you built runs for each of your customers, 
 | --- | --- | --- |
 | **Default** | The workflow runs once, with no installation. | The workflow does not need a customer's connections or config. |
 | **Per installation** | The workflow runs once for every active installation the customer has, whatever widget it belongs to. Each run gets that installation's connections and config. | A customer can have several installations and each one must be handled. |
-| **Per connector** | Like **Per installation**, but only for the customer's installations that have one of the picked connectors connected, or a connector in one of the picked categories. | The event only matters to installations that use, for example, Cin7 Core or any CRM. |
+| **Per connector** | Like **Per installation**, but only for the customer's installations that have one of the picked connectors connected, or a connector in one of the picked categories. | The event only matters to installations that use, for example, HubSpot or any CRM. |
 
 If the customer has no matching installation, the event still runs once, without one. Nothing is skipped.
 
 #### Per connector, by example
 
-You pick the connector Cin7 Core. Your customer Acme has three installations:
+You pick the connector HubSpot. Your customer Acme has three installations:
 
-* Installation A uses Cin7 Core and Slack.
-* Installation B uses HubSpot.
-* Installation C uses Cin7 Core.
+* Installation A uses HubSpot and Slack.
+* Installation B uses Salesforce.
+* Installation C uses HubSpot.
 
-An event sent to Acme's instance runs the workflow twice: once for A and once for C, each with that installation's own connections and config. B is skipped because it does not use Cin7 Core.
+An event sent to Acme's instance runs the workflow twice: once for A and once for C, each with that installation's own connections and config. B is skipped because it does not use HubSpot.
 
-If you pick the category **CRM & Sales** instead, the event runs once, for B, because HubSpot is a CRM.
+If you pick the category **CRM & Sales** instead, the event runs three times, for A, B and C, because Salesforce is a CRM too.
 
 You can pick connectors, categories, or both. An installation matches when it uses any one of them. If none of Acme's installations match, the event runs once, without an installation.
 
@@ -53,7 +53,7 @@ You can pick connectors, categories, or both. An installation matches when it us
 
 * You need a role that can create triggers (owner, admin or developer).
 * You need the workflow the webhook should run.
-* You need an API key of your organization. See [API keys](../../manage/api-keys.md).
+* You need an API key of your organization. See [API keys](api-keys.md).
 
 ### Set it up
 
@@ -63,11 +63,11 @@ You can pick connectors, categories, or both. An installation matches when it us
 
 Go to **Build → Integrations → Triggers**, select **Add trigger** and choose **Webhook**.
 
-<figure><img src="../../.gitbook/assets/webhook-instances-add-trigger.jpg" alt="The Triggers page with the Add a trigger dialog open, offering Webhook, Schedule and App event"><figcaption>The Add a trigger dialog</figcaption></figure>
+<figure><img src="../.gitbook/assets/webhook-instances-add-trigger.jpg" alt="The Triggers page with the Add a trigger dialog open, offering Webhook, Schedule and App event"><figcaption>The Add a trigger dialog</figcaption></figure>
 
-Give it a name and pick the workflow it should run, one route per workflow. See [Webhook triggers](webhooks.md) for every field.
+Give it a name and pick the workflow it should run, one route per workflow. See [Webhook triggers](../build/triggers/webhooks.md) for every field.
 
-<figure><img src="../../.gitbook/assets/webhook-instances-name-route.jpg" alt="The New webhook trigger dialog with Name, Description and a route with Workflow and Environment fields"><figcaption>The New webhook trigger dialog</figcaption></figure>
+<figure><img src="../.gitbook/assets/webhook-instances-name-route.jpg" alt="The New webhook trigger dialog with Name, Description and a route with Workflow and Environment fields"><figcaption>The New webhook trigger dialog</figcaption></figure>
 
 **You should see:** the **New webhook trigger** dialog with your name and a workflow on the route.
 {% endstep %}
@@ -77,15 +77,15 @@ Give it a name and pick the workflow it should run, one route per workflow. See 
 
 Scroll down and open **Advanced options**. **Scope** is under **Authentication** and **Execution mode**. It starts on **Default**.
 
-<figure><img src="../../.gitbook/assets/webhook-instances-scope-default.jpg" alt="Advanced options open in the New webhook trigger dialog, with Webhook ID, Authentication, Execution mode, Scope set to Default, and Deduplication key"><figcaption>Scope under Advanced options, set to Default</figcaption></figure>
+<figure><img src="../.gitbook/assets/webhook-instances-scope-default.jpg" alt="Advanced options open in the New webhook trigger dialog, with Webhook ID, Authentication, Execution mode, Scope set to Default, and Deduplication key"><figcaption>Scope under Advanced options, set to Default</figcaption></figure>
 
 Choose **Per installation** to run once for every installation the customer has.
 
-<figure><img src="../../.gitbook/assets/webhook-instances-scope-per-installation.jpg" alt="The Scope field set to Per installation, with its explanation under it"><figcaption>Scope set to Per installation</figcaption></figure>
+<figure><img src="../.gitbook/assets/webhook-instances-scope-per-installation.jpg" alt="The Scope field set to Per installation, with its explanation under it"><figcaption>Scope set to Per installation</figcaption></figure>
 
 Or choose **Per connector**, then pick from **Only these categories and connectors**. It is the same list as on the **Webhooks** tab of **Build → Connect your product**: the categories you have connectors in, each with a count, and individual connectors. Pick one or more. You cannot save until something is picked.
 
-<figure><img src="../../.gitbook/assets/webhook-instances-scope-per-connector.jpg" alt="The Scope field set to Per connector, with the Only these categories and connectors picker under it"><figcaption>Scope set to Per connector, with the categories and connectors picker</figcaption></figure>
+<figure><img src="../.gitbook/assets/webhook-instances-scope-per-connector.jpg" alt="The Scope field set to Per connector, with the Only these categories and connectors picker under it"><figcaption>Scope set to Per connector, with the categories and connectors picker</figcaption></figure>
 
 Select **Create trigger**.
 
@@ -107,7 +107,7 @@ Here the template ID is `order-events`. Use it in place of `<TEMPLATE_ID>` in th
 {% step %}
 #### Create an instance for a customer
 
-Call the API with an API key of your organization. Name the customer with the `x-org-id` header (the customer's organization ID, or your own reference for it) and, if you have it, the end user with `x-user-id`. If the key has identity verification on, also send `x-identity-hmac`. See [Verify caller identity](../../manage/identity-verification.md).
+Call the API with an API key of your organization. Name the customer with the `x-org-id` header (the customer's organization ID, or your own reference for it) and, if you have it, the end user with `x-user-id`. If the key has identity verification on, also send `x-identity-hmac`. See [Verify caller identity](identity-verification.md).
 
 ```bash
 curl -X POST "https://api.fastn.dev/v1/triggers/<TEMPLATE_ID>/instances" \
@@ -193,6 +193,7 @@ Each of `headers`, `payload` and `routes` that you send replaces that whole set.
 
 ### What's next
 
-* [Webhook triggers](webhooks.md): every field of the template.
-* [Call a webhook trigger](../../operate/triggers/using-a-webhook-trigger.md): the headers a call accepts.
-* [Executions](../../operate/executions.md): check the runs for each installation.
+* [Connect your product](saas-connectors.md#ways-to-connect-your-product): the other ways to connect your product to Fastn.
+* [Webhook triggers](../build/triggers/webhooks.md): every field of the template.
+* [Call a webhook trigger](../operate/triggers/using-a-webhook-trigger.md): the headers a call accepts.
+* [Executions](../operate/executions.md): check the runs for each installation.
