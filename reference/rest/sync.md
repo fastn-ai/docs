@@ -1,5 +1,5 @@
 ---
-description: "Jobs that sync records with a connected app, and their runs."
+description: "REST endpoints for sync jobs, which sync records with a connected app, and for their runs."
 ---
 
 # Sync jobs

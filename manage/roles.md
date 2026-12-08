@@ -1,5 +1,5 @@
 ---
-description: What each role can do, and how to narrow one.
+description: "What each of the six built-in Fastn roles can do, the permission matrix, and how to narrow a role with a custom role."
 layout:
   width: default
   title:

@@ -1,5 +1,5 @@
 ---
-description: Encrypted values your workflows read at runtime.
+description: "Encrypted values your workflows read at runtime, and how to scope a secret to a customer or environment for overrides."
 layout:
   width: default
   title:

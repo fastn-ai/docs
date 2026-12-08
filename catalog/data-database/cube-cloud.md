@@ -1,5 +1,5 @@
 ---
-description: "Cube Cloud is a semantic layer for metrics and data models. Run and dry-run analytical queries, read the data model and generated SQL, and manage pre-aggregations."
+description: "Cube Cloud is a semantic layer for metrics and data models. Run analytical queries, read the data model and generated SQL, manage pre-aggregations."
 hidden: true
 ---
 

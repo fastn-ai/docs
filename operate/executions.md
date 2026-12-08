@@ -1,5 +1,5 @@
 ---
-description: Every workflow run, newest first.
+description: "Every workflow run across the workspace, newest first, with filters, run details and what each run status means."
 layout:
   width: default
   title:

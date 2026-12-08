@@ -1,5 +1,5 @@
 ---
-description: "How far the agent goes without checking in: Auto versus Manual."
+description: "How far the Fastn agent goes without checking in: the Auto and Manual approval modes, the approval gate, and how to respond to it."
 layout:
   width: default
   title:

@@ -1,5 +1,5 @@
 ---
-description: "Connected accounts and how they are created."
+description: "REST endpoints for connected accounts and how they are created: connections, connect links, OAuth and SaaS connectors."
 ---
 
 # Connections

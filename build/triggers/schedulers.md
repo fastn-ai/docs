@@ -1,5 +1,5 @@
 ---
-description: A trigger that fires on a clock you set.
+description: "A schedule trigger runs your workflows on a clock you set, such as a nightly reconciliation or an hourly pull of new records."
 layout:
   width: default
   title:

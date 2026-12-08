@@ -1,5 +1,5 @@
 ---
-description: The going-live item Your first customer connects. Customers connect their own accounts in the widget and adjust each integration; you try it once as a test customer.
+description: "Customers connect their own accounts in the widget and adjust each integration. Try it once yourself as a test customer before you go live."
 layout:
   width: default
   title:

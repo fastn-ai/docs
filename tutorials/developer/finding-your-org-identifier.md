@@ -1,5 +1,5 @@
 ---
-description: "Which id names a customer in x-org-id or orgId, and where to find it."
+description: "Which id names a customer in x-org-id or orgId, where to find it in the dashboard, and how to use it in your backend."
 layout:
   width: default
   title:

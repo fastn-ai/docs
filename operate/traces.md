@@ -1,5 +1,5 @@
 ---
-description: Every workflow run that called a connected app.
+description: "Every workflow run that called a connected app, how to open the Traces page, and how traces help you debug timeouts."
 layout:
   width: default
   title:

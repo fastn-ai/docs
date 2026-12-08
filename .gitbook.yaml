@@ -491,3 +491,12 @@ redirects:
   v1: reference/rest/README.md
   v1/configs: reference/rest/installations.md
   widgets: embed/widget-builder/README.md
+
+  # SEO audit 8 Dec 2026: old URLs Search Console still reports as 404.
+  build/integrations/connectors/connect-a-system: build/connectors/connect-an-app.md
+  tutorials-and-resources/library/tutorials/understanding-flow-types/how-to-set-up-an-activation-flow: tutorials/end-user/connecting-apps-via-widget.md
+  tutorials-and-resources/library/tutorials/understanding-flow-types/how-to-set-up-a-configuration-flow-in-fastn: tutorials/end-user/customizing-your-integrations.md
+  fastn-ucl/getting-started/about-unified-context-layer/multitenancy: tutorials/developer/understanding-tenancy.md
+  embedded-integrations-1/workspace-management/deployment: tutorials/developer/deployment.md
+  embedded-integrations-1/getting-started-with-fastns-embedded-experience/building-and-configuring-widgets-in-fastn: tutorials/saas-admin/building-your-widget.md
+  readme/onboarding/customers-connect-and-customize: getting-started/onboarding/customers-connect-and-customize.md

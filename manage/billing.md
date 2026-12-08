@@ -1,5 +1,5 @@
 ---
-description: Your plan, what you have used, and where the ceilings are.
+description: "Your Fastn plan, credits and usage, the limits that apply to it, and where to manage payment and invoices."
 layout:
   width: default
   title:

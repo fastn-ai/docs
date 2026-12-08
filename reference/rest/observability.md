@@ -1,5 +1,5 @@
 ---
-description: "Alert rules, traces and the audit log."
+description: "REST endpoints for alert rules, traces and the audit log in your Fastn organization."
 ---
 
 # Alerts and observability

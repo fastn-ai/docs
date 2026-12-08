@@ -1,5 +1,5 @@
 ---
-description: "The simplest embed: an HTML iframe tag."
+description: "The simplest way to embed the Fastn widget: one HTML iframe tag with an embed token, for a CMS block or anywhere you only control markup."
 layout:
   width: default
   title:

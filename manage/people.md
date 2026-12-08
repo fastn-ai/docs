@@ -1,5 +1,5 @@
 ---
-description: Who can see and change things in this organization.
+description: "Who can see and change things in your Fastn organization: invite people, change a role, remove someone, and read their status."
 layout:
   width: default
   title:

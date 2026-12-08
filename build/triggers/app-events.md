@@ -1,5 +1,5 @@
 ---
-description: A trigger that fires when something changes in a connected app.
+description: "An app event trigger runs your workflows when something changes in a connected app, such as a HubSpot deal moving or a pull request merging."
 layout:
   width: default
   title:

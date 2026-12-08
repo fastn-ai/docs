@@ -1,5 +1,5 @@
 ---
-description: What changed on the last run of each sync, record by record.
+description: "What changed on the last run of each sync, record by record: how a sync report is produced and what it is for."
 layout:
   width: default
   title:

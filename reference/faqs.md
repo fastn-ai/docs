@@ -1,5 +1,5 @@
 ---
-description: Short answers to the questions that come up most.
+description: "Short answers to the questions that come up most about Fastn: getting started, connectors, workflows, security, limits and errors."
 ---
 
 # FAQs

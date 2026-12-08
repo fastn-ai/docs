@@ -1,5 +1,5 @@
 ---
-description: "Unified records, the catalog, and your own unified entities."
+description: "REST endpoints for unified records, the unified catalog, and your own unified entities and fields, with common parameters."
 ---
 
 # Unified API

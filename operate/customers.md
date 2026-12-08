@@ -1,5 +1,5 @@
 ---
-description: Every customer using your embedded integrations.
+description: "Every customer using your embedded integrations: the Customers table, each customer's status, and how to create a customer."
 layout:
   width: default
   title:

@@ -1,5 +1,5 @@
 ---
-description: Which Postgres your workflows read and write through.
+description: "Which Postgres database your workflows read and write through fastn.db, and the reasons to bring your own database."
 layout:
   width: default
   title:
