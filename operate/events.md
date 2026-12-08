@@ -1,5 +1,5 @@
 ---
-description: Everything moving in and out of your customers' apps, newest first.
+description: "Every inbound arrival, from a webhook, a schedule or a manual run, newest first. The first place to look when something did not happen."
 layout:
   width: default
   title:

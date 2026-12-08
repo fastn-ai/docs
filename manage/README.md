@@ -1,5 +1,5 @@
 ---
-description: Organization settings, access, credentials and billing.
+description: "Organization settings in Fastn: people, roles, environments, secrets, configs, database, billing and the audit log, by role."
 layout:
   width: default
   title:

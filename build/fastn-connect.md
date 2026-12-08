@@ -1,8 +1,5 @@
 ---
-description: >-
-  Fastn Connect, the Unified Context Layer (UCL), is a unified layer that
-  simplifies integration for AI agents by handling routing, context, and
-  multitenancy; securely and at scale.
+description: "Fastn Connect, formerly the Unified Context Layer (UCL), handles routing, context and multitenancy so your AI agents reach apps securely."
 layout:
   width: default
   title:

@@ -1,5 +1,5 @@
 ---
-description: "Connectors, actions, auth methods, webhook configs and mock stubs."
+description: "REST endpoints for connectors, actions, auth methods and providers, webhook configs, version pins and mock stubs."
 ---
 
 # Connectors

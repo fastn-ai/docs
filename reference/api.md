@@ -1,5 +1,5 @@
 ---
-description: Calling workflows and unified endpoints over HTTP.
+description: "Call Fastn workflows and unified endpoints over HTTP: base URL, authentication, scoping a call to a customer, errors and rate limits."
 ---
 
 # HTTP API

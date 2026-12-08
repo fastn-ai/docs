@@ -1,5 +1,5 @@
 ---
-description: Your organization and how people join it.
+description: "Your Fastn organization's details, your product, joining by email domain, and how to delete an organization."
 layout:
   width: default
   title:

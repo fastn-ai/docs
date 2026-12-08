@@ -1,5 +1,5 @@
 ---
-description: "Typed calendar and CRM methods on a customer: book and find meetings, free slots, contacts, notes, tasks, and deals, with the app picked from what the customer connected."
+description: "Typed calendar and CRM methods on a customer: meetings, free slots, contacts, notes, tasks and deals, using the app that customer connected."
 ---
 
 # Calendar and CRM

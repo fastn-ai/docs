@@ -1,5 +1,5 @@
 ---
-description: "APIpie.ai is a gateway to AI models from many providers. Generate chat replies, images, speech and embeddings, search the web, and manage RAG and vector collections."
+description: "APIpie.ai is a gateway to AI models from many providers. Generate chat, images, speech and embeddings, search the web and manage RAG collections."
 hidden: true
 ---
 

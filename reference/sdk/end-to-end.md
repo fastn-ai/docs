@@ -1,5 +1,5 @@
 ---
-description: "Build an integration with the SDK from start to finish: set up once, onboard a customer, make the calls your product needs, receive events, and handle retries and errors."
+description: "Build an integration with the Fastn SDK from start to finish: onboard a customer, make the calls your product needs, receive events, handle errors."
 ---
 
 # Build an integration, end to end

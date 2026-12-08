@@ -1599,3 +1599,11 @@
 /v1
 /v1/configs
 /widgets
+/build/integrations/connectors/connect-a-system
+/tutorials-and-resources/library/tutorials/understanding-flow-types/how-to-set-up-an-activation-flow
+/tutorials-and-resources/library/tutorials/understanding-flow-types/how-to-set-up-a-configuration-flow-in-fastn
+/fastn-ucl/getting-started/about-unified-context-layer/multitenancy
+/embedded-integrations-1/workspace-management/deployment
+/embedded-integrations-1/getting-started-with-fastns-embedded-experience/building-and-configuring-widgets-in-fastn
+/readme/onboarding/customers-connect-and-customize
+/fastn/readme/onboarding/customers-connect-and-customize

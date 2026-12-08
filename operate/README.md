@@ -1,5 +1,5 @@
 ---
-description: Watching what actually happens once integrations are live.
+description: "Watch what happens once integrations are live: the Events, Executions and Sync reports tabs, and how to debug in the right order."
 layout:
   width: default
   title:

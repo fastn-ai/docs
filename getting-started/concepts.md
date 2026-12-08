@@ -1,5 +1,5 @@
 ---
-description: The handful of ideas that everything else in Fastn is built from.
+description: "The terms used across the Fastn dashboard and these docs: connectors, connections, workflows, triggers, customers, and how a build fits together."
 layout:
   width: default
   title:

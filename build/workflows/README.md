@@ -1,5 +1,5 @@
 ---
-description: What a workflow is, how it runs, and how to read the Workflows list.
+description: "What a workflow is, how you build one, how it runs across execution tiers, versions and environments, and how to read the Workflows list."
 layout:
   width: default
   title:

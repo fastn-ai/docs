@@ -1,5 +1,5 @@
 ---
-description: The handful of workflow shapes that come up again and again.
+description: "Workflow patterns that come up again and again: idempotent event sync, change detection, two-stage sync, fan-out, backfills and more."
 layout:
   width: default
   title:

@@ -1,5 +1,5 @@
 ---
-description: "Design connectors Fastn manages, with their auth, actions and events."
+description: "Design and creative-tool connectors Fastn manages, with their auth, actions and events."
 ---
 
 # Design

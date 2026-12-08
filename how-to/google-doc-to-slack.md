@@ -1,8 +1,5 @@
 ---
-description: >-
-  In this guide, you'll create a Google Doc with some content and automatically
-  share it to a Slack channel. We'll use Fastn to connect the two apps and make
-  the workflow run in just a few steps.
+description: "Create a Google Doc and share it to a Slack channel automatically, using Fastn to connect the two apps in a few steps."
 layout:
   width: default
   title:

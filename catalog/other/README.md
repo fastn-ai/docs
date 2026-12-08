@@ -1,5 +1,5 @@
 ---
-description: "Other connectors Fastn manages, with their auth, actions and events."
+description: "Other connectors Fastn manages that fit no single category, with their auth, actions and events."
 ---
 
 # Other

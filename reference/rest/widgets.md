@@ -1,5 +1,5 @@
 ---
-description: "Widgets, embed tokens, share links and setup links."
+description: "REST endpoints for widgets and embedding: widgets, embed tokens, share links and setup links."
 ---
 
 # Widgets and embedding

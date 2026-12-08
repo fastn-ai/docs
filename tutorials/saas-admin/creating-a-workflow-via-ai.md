@@ -1,5 +1,5 @@
 ---
-description: Build a workflow by describing it in plain words to the Fastn agent.
+description: "Describe a workflow in plain words and the Fastn agent sets up the connectors, auth, field mapping and tests, then writes the code."
 layout:
   width: default
   title:

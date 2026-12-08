@@ -1,5 +1,5 @@
 ---
-description: "Customers, people, roles, teams and API keys."
+description: "REST endpoints for customers (orgs), API keys, users, roles, grants and teams in your Fastn organization."
 ---
 
 # Organization and access

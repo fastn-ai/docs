@@ -1,5 +1,5 @@
 ---
-description: "Endpoints of yours that Fastn delivers events to."
+description: "REST endpoints for event subscriptions: the endpoints of yours that Fastn delivers events to."
 ---
 
 # Event subscriptions

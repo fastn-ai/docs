@@ -1,5 +1,5 @@
 ---
-description: A trigger that fires when another app calls a URL you give it.
+description: "A webhook trigger gives you a URL. When another app posts to it, your workflows run with that payload the moment the event happens."
 layout:
   width: default
   title:

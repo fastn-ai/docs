@@ -1,5 +1,5 @@
 ---
-description: "Environments, their config values, and secrets."
+description: "REST endpoints for environments, the config values set in each environment, and secrets."
 ---
 
 # Environments and secrets

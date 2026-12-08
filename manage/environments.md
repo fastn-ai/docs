@@ -1,5 +1,5 @@
 ---
-description: Deployment stages, and the GitHub review gate in front of them.
+description: "Test, Live and your own named stages such as staging, plus the GitHub review gate that stands in front of deploying to them."
 layout:
   width: default
   title:

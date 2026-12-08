@@ -1,5 +1,5 @@
 ---
-description: Every action taken in this organization.
+description: "A filterable record of every action taken in your Fastn organization, who can read it, and what to look for in it."
 layout:
   width: default
   title:

@@ -1,8 +1,5 @@
 ---
-description: >-
-  In this guide, you'll learn how to connect Fastn (UCL) to Cursor and use its
-  AI assistant to retrieve a summary from Notion for a specific meeting; all
-  without writing any integration code.
+description: "Connect Fastn to Cursor and use its AI assistant to pull a meeting summary from Notion, without writing any integration code."
 layout:
   width: default
   title:

@@ -1,5 +1,5 @@
 ---
-description: "Create, publish, run and inspect workflows."
+description: "REST endpoints to create, publish, run and inspect workflows, plus their executions, categories and labels."
 ---
 
 # Workflows

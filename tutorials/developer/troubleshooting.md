@@ -1,4 +1,5 @@
 ---
+description: "Common errors when embedding Fastn, from a blank iframe to 401 and 404 token requests, with their likely causes and fixes."
 layout:
   width: default
   title:

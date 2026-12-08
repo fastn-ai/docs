@@ -1,5 +1,5 @@
 ---
-description: Values your workflow code reads per environment.
+description: "Non-secret values your workflow code reads per environment: how to create a config and when to use a secret instead."
 layout:
   width: default
   title:
