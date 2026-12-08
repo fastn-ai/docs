@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [neo4j.com](https://neo4j.com) |
 | **Authentication** | Username and password |
 | **Slug** | `neo4jAuraDB` |
+| **On fastn.ai** | [Embed Neo4j Aura in your product](https://fastn.ai/integrations/neo4j-aura) |
 
 ## Setup
 

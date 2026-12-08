@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [cin7.com](https://cin7.com) |
 | **Authentication** | Username and password |
 | **Slug** | `cin7omni` |
+| **On fastn.ai** | [Embed Cin7 in your product](https://fastn.ai/integrations/cin7) |
 
 ## Setup
 

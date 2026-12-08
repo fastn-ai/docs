@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [grafana.com](https://grafana.com) |
 | **Authentication** | Stack URL and service account token |
 | **Slug** | `grafanaCloud` |
+| **On fastn.ai** | [Embed Grafana in your product](https://fastn.ai/integrations/grafana) |
 
 ## Setup
 

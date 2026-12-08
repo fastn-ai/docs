@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [leadconnectorhq.com](https://leadconnectorhq.com) |
 | **Authentication** | OAuth 2.0, Private integration token |
 | **Slug** | `leadConnector` |
+| **On fastn.ai** | [Embed LeadConnector in your product](https://fastn.ai/integrations/leadconnector) |
 
 ## Setup guide
 This guide shows how to connect GoHighLevel to Fastn, either with your own GoHighLevel marketplace app (OAuth) or with a Private Integration Token from a sub-account.

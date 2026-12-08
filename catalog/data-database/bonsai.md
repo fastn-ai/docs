@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [bonsai.io](https://bonsai.io) |
 | **Authentication** | Cluster URL, access key and secret |
 | **Slug** | `bonsai` |
+| **On fastn.ai** | [Embed Bonsai Elasticsearch in your product](https://fastn.ai/integrations/bonsai-elasticsearch) |
 
 ## Setup
 

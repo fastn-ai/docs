@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [walmart.com](https://walmart.com) |
 | **Authentication** | Client ID and secret, OAuth 2.0 |
 | **Slug** | `walmartMarketplace` |
+| **On fastn.ai** | [Embed Walmart Seller in your product](https://fastn.ai/integrations/walmart-seller) |
 
 ## Setup guide
 This guide covers how to register your own Walmart Marketplace app for OAuth 2.0 and add it to Fastn, and where a seller finds the values for the Custom connection method.

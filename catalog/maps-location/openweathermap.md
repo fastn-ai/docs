@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [openweathermap.org](https://openweathermap.org) |
 | **Authentication** | API key |
 | **Slug** | `openweathermap` |
+| **On fastn.ai** | [Embed Weather API in your product](https://fastn.ai/integrations/weather-api) |
 
 ## Setup
 

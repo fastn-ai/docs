@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [paddle.com](https://paddle.com) |
 | **Authentication** | Access token |
 | **Slug** | `paddleBilling` |
+| **On fastn.ai** | [Embed Paddle in your product](https://fastn.ai/integrations/paddle) |
 
 ## Setup
 

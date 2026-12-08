@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [hunter.io](https://hunter.io) |
 | **Authentication** | API key |
 | **Slug** | `hunterIo` |
+| **On fastn.ai** | [Embed Hunter in your product](https://fastn.ai/integrations/hunter) |
 
 ## Setup
 

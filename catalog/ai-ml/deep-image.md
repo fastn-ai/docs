@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [deep-image.ai](https://deep-image.ai) |
 | **Authentication** | API key |
 | **Slug** | `deepImage` |
+| **On fastn.ai** | [Embed Deep-Image.ai in your product](https://fastn.ai/integrations/deepimage) |
 
 ## Setup
 
