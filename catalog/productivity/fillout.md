@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [fillout.com](https://fillout.com) |
 | **Authentication** | API key |
 | **Slug** | `fillout` |
+| **On fastn.ai** | [Embed Fillout Forms in your product](https://fastn.ai/integrations/fillout-forms) |
 
 ## Setup
 

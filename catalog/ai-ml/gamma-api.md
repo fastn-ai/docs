@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [gamma.app](https://gamma.app) |
 | **Authentication** | API key |
 | **Slug** | `gammaApi` |
+| **On fastn.ai** | [Embed Gamma in your product](https://fastn.ai/integrations/gamma) |
 
 ## Setup
 

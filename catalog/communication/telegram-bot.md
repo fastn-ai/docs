@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [telegram.org](https://telegram.org) |
 | **Authentication** | Bot token |
 | **Slug** | `telegramBot` |
+| **On fastn.ai** | [Embed Telegram in your product](https://fastn.ai/integrations/telegram) |
 
 ## Setup
 

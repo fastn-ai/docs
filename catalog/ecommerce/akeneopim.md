@@ -13,6 +13,7 @@ hidden: true
 | **Website** | [akeneo.com](https://akeneo.com) |
 | **Authentication** | OAuth 2.0 |
 | **Slug** | `akeneopim` |
+| **On fastn.ai** | [Embed Akeneo in your product](https://fastn.ai/integrations/akeneo) |
 
 ## Setup
 
