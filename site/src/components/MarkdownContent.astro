@@ -1,0 +1,14 @@
+---
+import Default from '@astrojs/starlight/components/MarkdownContent.astro';
+
+// The converter writes GitBook figures as ![alt](src "caption"). Show the title
+// as a visible caption: <figure><img><figcaption>. The title value is already
+// HTML-escaped by the Markdown renderer, so it is safe to reuse as text.
+const html = await Astro.slots.render('default');
+const withFigures = html
+	.replace(/<img\b([^>]*?)\stitle="([^"]*)"([^>]*)>/g, (_, before, title, after) =>
+		`<figure><img${before}${after}><figcaption>${title}</figcaption></figure>`)
+	.replace(/<p>\s*(<figure>[\s\S]*?<\/figure>)\s*<\/p>/g, '$1');
+---
+
+<Default {...Astro.props}><Fragment set:html={withFigures} /></Default>

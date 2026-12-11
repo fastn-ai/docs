@@ -1,0 +1,1037 @@
+[
+ {
+  "label": "Get started",
+  "items": [
+   {
+    "label": "Welcome to Fastn",
+    "link": "/"
+   },
+   {
+    "label": "Features",
+    "link": "/get-started/features"
+   },
+   {
+    "label": "Quickstart: your first integration",
+    "link": "/get-started/quickstart"
+   },
+   {
+    "label": "Find out if Fastn fits your use case",
+    "link": "/get-started/plan-your-integration"
+   },
+   {
+    "label": "Authentication",
+    "collapsed": true,
+    "items": [
+     {
+      "label": "Overview",
+      "link": "/get-started/authentication-and-api-keys"
+     },
+     {
+      "label": "How authentication works",
+      "link": "/get-started/authentication-and-api-keys/how-authentication-works"
+     },
+     {
+      "label": "Set up authentication",
+      "link": "/get-started/authentication-and-api-keys/set-up-authentication"
+     }
+    ]
+   },
+   {
+    "label": "Core concepts",
+    "collapsed": true,
+    "items": [
+     {
+      "label": "Overview",
+      "link": "/get-started/concepts"
+     },
+     {
+      "label": "Platform tour",
+      "link": "/get-started/concepts/platform-tour"
+     }
+    ]
+   },
+   {
+    "label": "Architecture",
+    "link": "/get-started/architecture"
+   },
+   {
+    "label": "Set up Fastn",
+    "collapsed": true,
+    "items": [
+     {
+      "label": "Overview",
+      "link": "/get-started/onboarding"
+     },
+     {
+      "label": "Pick your integrations",
+      "link": "/get-started/onboarding/choose-integrations"
+     },
+     {
+      "label": "Set up and add the widget",
+      "link": "/get-started/onboarding/embed-the-widget"
+     },
+     {
+      "label": "Your first customer connects",
+      "link": "/get-started/onboarding/customers-connect-and-customize"
+     },
+     {
+      "label": "Connect your product",
+      "collapsed": true,
+      "items": [
+       {
+        "label": "Overview",
+        "link": "/get-started/onboarding/connect-your-product"
+       },
+       {
+        "label": "Get your product ready to connect",
+        "link": "/get-started/onboarding/connect-your-product/get-your-product-ready-to-connect"
+       },
+       {
+        "label": "CRM use cases",
+        "link": "/get-started/onboarding/connect-your-product/crm"
+       },
+       {
+        "label": "Service use cases",
+        "link": "/get-started/onboarding/connect-your-product/service"
+       },
+       {
+        "label": "Commerce use cases",
+        "link": "/get-started/onboarding/connect-your-product/commerce"
+       },
+       {
+        "label": "ERP use cases",
+        "link": "/get-started/onboarding/connect-your-product/erp"
+       }
+      ]
+     },
+     {
+      "label": "Set up your organization",
+      "link": "/get-started/onboarding/setting-up-your-organization"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "label": "How-to guides",
+  "items": [
+   {
+    "label": "How-to guides",
+    "collapsed": true,
+    "items": [
+     {
+      "label": "Overview",
+      "link": "/how-to-guides/how-to"
+     },
+     {
+      "label": "Read and write a customer's CRM records",
+      "link": "/how-to-guides/how-to/crm-records"
+     },
+     {
+      "label": "Run an integration for one customer",
+      "link": "/how-to-guides/how-to/run-for-a-customer"
+     },
+     {
+      "label": "Start an integration from your product's events",
+      "link": "/how-to-guides/how-to/events-from-your-product"
+     },
+     {
+      "label": "Connect Fastn to Cursor and access data from Notion",
+      "link": "/how-to-guides/how-to/notion-from-cursor"
+     },
+     {
+      "label": "Create a Google Doc and share it to Slack",
+      "link": "/how-to-guides/how-to/google-doc-to-slack"
+     },
+     {
+      "label": "Connect Fastn for task assignment in Jira",
+      "link": "/how-to-guides/how-to/assign-jira-issues"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "label": "Build",
+  "items": [
+   {
+    "label": "Build overview",
+    "link": "/build/build"
+   },
+   {
+    "label": "Build with fastn agent",
+    "collapsed": true,
+    "items": [
+     {
+      "label": "Overview",
+      "link": "/build/agent"
+     },
+     {
+      "label": "Create a workflow with the Fastn agent",
+      "link": "/build/agent/creating-a-workflow-via-ai"
+     },
+     {
+      "label": "Approval mode",
+      "link": "/build/agent/approval-mode"
+     },
+     {
+      "label": "Worked example",
+      "link": "/build/agent/worked-example"
+     }
+    ]
+   },
+   {
+    "label": "Build from your AI tool",
+    "collapsed": true,
+    "items": [
+     {
+      "label": "Overview",
+      "link": "/build/building-from-your-ai-agent"
+     },
+     {
+      "label": "Fastn MCP server",
+      "collapsed": true,
+      "items": [
+       {
+        "label": "Overview",
+        "link": "/build/building-from-your-ai-agent/mcp-gateway"
+       },
+       {
+        "label": "Claude",
+        "link": "/build/building-from-your-ai-agent/mcp-gateway/claude"
+       },
+       {
+        "label": "Claude Code",
+        "link": "/build/building-from-your-ai-agent/mcp-gateway/claude-code"
+       },
+       {
+        "label": "ChatGPT",
+        "link": "/build/building-from-your-ai-agent/mcp-gateway/chatgpt"
+       },
+       {
+        "label": "Cursor",
+        "link": "/build/building-from-your-ai-agent/mcp-gateway/cursor"
+       },
+       {
+        "label": "VS Code",
+        "link": "/build/building-from-your-ai-agent/mcp-gateway/vscode"
+       },
+       {
+        "label": "GitHub Copilot",
+        "link": "/build/building-from-your-ai-agent/mcp-gateway/github-copilot"
+       },
+       {
+        "label": "Codex",
+        "link": "/build/building-from-your-ai-agent/mcp-gateway/codex"
+       },
+       {
+        "label": "Antigravity",
+        "link": "/build/building-from-your-ai-agent/mcp-gateway/antigravity"
+       },
+       {
+        "label": "Devin",
+        "link": "/build/building-from-your-ai-agent/mcp-gateway/devin"
+       },
+       {
+        "label": "Cline",
+        "link": "/build/building-from-your-ai-agent/mcp-gateway/cline"
+       },
+       {
+        "label": "Lovable",
+        "link": "/build/building-from-your-ai-agent/mcp-gateway/lovable"
+       },
+       {
+        "label": "Bolt",
+        "link": "/build/building-from-your-ai-agent/mcp-gateway/bolt"
+       }
+      ]
+     },
+     {
+      "label": "About Unified Context Layer (Fastn Connect)",
+      "link": "/build/building-from-your-ai-agent/fastn-connect"
+     },
+     {
+      "label": "Fastn for AI agents",
+      "link": "/build/building-from-your-ai-agent/ai-agents"
+     }
+    ]
+   },
+   {
+    "label": "Ways to connect your product",
+    "collapsed": true,
+    "items": [
+     {
+      "label": "Overview",
+      "link": "/build/saas-connectors"
+     },
+     {
+      "label": "Webhook instances and scope",
+      "link": "/build/saas-connectors/webhook-instances"
+     },
+     {
+      "label": "Webhooks",
+      "link": "/build/saas-connectors/saas-webhooks"
+     }
+    ]
+   },
+   {
+    "label": "Integrations",
+    "collapsed": true,
+    "items": [
+     {
+      "label": "Overview",
+      "link": "/build/integrations"
+     },
+     {
+      "label": "Connectors",
+      "collapsed": true,
+      "items": [
+       {
+        "label": "Overview",
+        "link": "/build/integrations/connectors"
+       },
+       {
+        "label": "Configure a connector",
+        "link": "/build/integrations/connectors/configuring-a-connector"
+       },
+       {
+        "label": "The catalog",
+        "link": "/build/integrations/connectors/the-catalogue"
+       },
+       {
+        "label": "Create a connector",
+        "link": "/build/integrations/connectors/creating-a-connector"
+       },
+       {
+        "label": "Inside a connector",
+        "link": "/build/integrations/connectors/inside-a-connector"
+       },
+       {
+        "label": "Auth methods and providers",
+        "link": "/build/integrations/connectors/auth-methods"
+       },
+       {
+        "label": "Actions",
+        "link": "/build/integrations/connectors/action-detail"
+       },
+       {
+        "label": "Webhook config",
+        "link": "/build/integrations/connectors/webhook-config"
+       },
+       {
+        "label": "Edit, publish, and delete",
+        "link": "/build/integrations/connectors/editing-and-deleting"
+       },
+       {
+        "label": "Import and export",
+        "link": "/build/integrations/connectors/importing-and-exporting"
+       },
+       {
+        "label": "Connect an app",
+        "link": "/build/integrations/connectors/connect-an-app"
+       }
+      ]
+     },
+     {
+      "label": "Unified APIs",
+      "collapsed": true,
+      "items": [
+       {
+        "label": "Overview",
+        "link": "/build/integrations/unified-apis"
+       },
+       {
+        "label": "Set up and use",
+        "link": "/build/integrations/unified-apis/setup-and-usage"
+       },
+       {
+        "label": "Inside a category",
+        "link": "/build/integrations/unified-apis/inside-a-category"
+       },
+       {
+        "label": "Unified vs direct",
+        "link": "/build/integrations/unified-apis/unified-vs-direct"
+       }
+      ]
+     },
+     {
+      "label": "Workflows",
+      "collapsed": true,
+      "items": [
+       {
+        "label": "Overview",
+        "link": "/build/integrations/workflows"
+       },
+       {
+        "label": "The editor",
+        "link": "/build/integrations/workflows/the-editor"
+       },
+       {
+        "label": "Editor tabs",
+        "link": "/build/integrations/workflows/the-tabs"
+       },
+       {
+        "label": "Write a workflow in code",
+        "link": "/build/integrations/workflows/configuring-a-workflow-in-code"
+       }
+      ]
+     },
+     {
+      "label": "Triggers",
+      "collapsed": true,
+      "items": [
+       {
+        "label": "Overview",
+        "link": "/build/integrations/triggers"
+       },
+       {
+        "label": "Set up triggers",
+        "link": "/build/integrations/triggers/setting-up-triggers"
+       },
+       {
+        "label": "Webhook triggers",
+        "link": "/build/integrations/triggers/webhooks"
+       },
+       {
+        "label": "Schedule triggers",
+        "link": "/build/integrations/triggers/schedulers"
+       },
+       {
+        "label": "App event triggers",
+        "link": "/build/integrations/triggers/app-events"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Test and release",
+    "collapsed": true,
+    "items": [
+     {
+      "label": "Overview",
+      "link": "/build/lifecycle"
+     },
+     {
+      "label": "Test a workflow",
+      "link": "/build/lifecycle/testing"
+     },
+     {
+      "label": "Environments and GitHub",
+      "link": "/build/lifecycle/environments"
+     },
+     {
+      "label": "Deployment checklist",
+      "link": "/build/lifecycle/deployment"
+     }
+    ]
+   },
+   {
+    "label": "Common patterns",
+    "link": "/build/patterns"
+   }
+  ]
+ },
+ {
+  "label": "Embed",
+  "items": [
+   {
+    "label": "Embed overview",
+    "link": "/embed/embed"
+   },
+   {
+    "label": "Widget",
+    "collapsed": true,
+    "items": [
+     {
+      "label": "Overview",
+      "link": "/embed/widget-builder"
+     },
+     {
+      "label": "Build your widget",
+      "link": "/embed/widget-builder/building-your-widget"
+     },
+     {
+      "label": "Edit integration",
+      "link": "/embed/widget-builder/edit-integration"
+     },
+     {
+      "label": "Layout",
+      "link": "/embed/widget-builder/layout"
+     },
+     {
+      "label": "Style",
+      "link": "/embed/widget-builder/style"
+     },
+     {
+      "label": "Widget features",
+      "link": "/embed/widget-builder/features"
+     }
+    ]
+   },
+   {
+    "label": "Embed in your product",
+    "collapsed": true,
+    "items": [
+     {
+      "label": "Overview",
+      "link": "/embed/embedding"
+     },
+     {
+      "label": "How embedding works",
+      "link": "/embed/embedding/how-embedding-works"
+     },
+     {
+      "label": "Embedding quickstart",
+      "link": "/embed/embedding/embedding-quickstart"
+     },
+     {
+      "label": "Iframe",
+      "link": "/embed/embedding/iframe"
+     },
+     {
+      "label": "Embed with the SDK",
+      "link": "/embed/embedding/sdk"
+     },
+     {
+      "label": "Embed token API",
+      "link": "/embed/embedding/token-api"
+     },
+     {
+      "label": "Generate embed tokens",
+      "link": "/embed/embedding/generating-embed-tokens"
+     },
+     {
+      "label": "Integration flow",
+      "link": "/embed/embedding/integration-flow"
+     },
+     {
+      "label": "Customers and isolation",
+      "link": "/embed/embedding/understanding-tenancy"
+     },
+     {
+      "label": "Customer MCP URL",
+      "link": "/embed/embedding/customer-mcp-url"
+     }
+    ]
+   },
+   {
+    "label": "Go-live checklist",
+    "link": "/embed/production-checklist"
+   },
+   {
+    "label": "API keys",
+    "collapsed": true,
+    "items": [
+     {
+      "label": "Overview",
+      "link": "/embed/api-keys"
+     },
+     {
+      "label": "Verify caller identity",
+      "link": "/embed/api-keys/identity-verification"
+     },
+     {
+      "label": "Find a customer's id",
+      "link": "/embed/api-keys/finding-your-org-identifier"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "label": "Operate",
+  "items": [
+   {
+    "label": "Operate overview",
+    "link": "/operate/overview"
+   },
+   {
+    "label": "Health",
+    "collapsed": true,
+    "items": [
+     {
+      "label": "Overview",
+      "link": "/operate/health"
+     },
+     {
+      "label": "Pending updates",
+      "link": "/operate/health/connector-updates"
+     },
+     {
+      "label": "Alerts",
+      "link": "/operate/health/alerts"
+     }
+    ]
+   },
+   {
+    "label": "Customers",
+    "collapsed": true,
+    "items": [
+     {
+      "label": "Overview",
+      "link": "/operate/customers"
+     },
+     {
+      "label": "Manage customers",
+      "link": "/operate/customers/managing-customers"
+     }
+    ]
+   },
+   {
+    "label": "Connections",
+    "collapsed": true,
+    "items": [
+     {
+      "label": "Overview",
+      "link": "/operate/connections"
+     },
+     {
+      "label": "Create a connection",
+      "link": "/operate/connections/creating-a-connection"
+     },
+     {
+      "label": "Inside a connection",
+      "link": "/operate/connections/inside-a-connection"
+     },
+     {
+      "label": "Statuses",
+      "link": "/operate/connections/statuses"
+     },
+     {
+      "label": "Auth types",
+      "link": "/operate/connections/auth-types"
+     }
+    ]
+   },
+   {
+    "label": "Logs",
+    "collapsed": true,
+    "items": [
+     {
+      "label": "Overview",
+      "link": "/operate/operate"
+     },
+     {
+      "label": "Events",
+      "link": "/operate/operate/events"
+     },
+     {
+      "label": "Executions",
+      "link": "/operate/operate/executions"
+     },
+     {
+      "label": "Traces",
+      "link": "/operate/operate/traces"
+     },
+     {
+      "label": "Sync reports",
+      "link": "/operate/operate/sync-reports"
+     },
+     {
+      "label": "Call and check triggers",
+      "collapsed": true,
+      "items": [
+       {
+        "label": "Overview",
+        "link": "/operate/operate/triggers"
+       },
+       {
+        "label": "Call a webhook trigger",
+        "link": "/operate/operate/triggers/using-a-webhook-trigger"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Troubleshooting",
+    "collapsed": true,
+    "items": [
+     {
+      "label": "Overview",
+      "link": "/operate/troubleshooting"
+     },
+     {
+      "label": "Developer troubleshooting",
+      "link": "/operate/troubleshooting/troubleshooting"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "label": "For your customers",
+  "items": [
+   {
+    "label": "Using integrations in the widget",
+    "collapsed": true,
+    "items": [
+     {
+      "label": "Overview",
+      "link": "/for-your-customers/end-user"
+     },
+     {
+      "label": "Connect apps",
+      "link": "/for-your-customers/end-user/connecting-apps-via-widget"
+     },
+     {
+      "label": "Customize an integration",
+      "link": "/for-your-customers/end-user/customizing-your-integrations"
+     },
+     {
+      "label": "Extend a pre-built integration",
+      "link": "/for-your-customers/end-user/extending-a-prebuilt-integration"
+     },
+     {
+      "label": "Get alerted",
+      "link": "/for-your-customers/end-user/getting-alerted"
+     },
+     {
+      "label": "View sync status and history",
+      "link": "/for-your-customers/end-user/viewing-sync-status-and-history"
+     },
+     {
+      "label": "Connect Claude and other AI clients",
+      "link": "/for-your-customers/end-user/connecting-claude"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "label": "Settings",
+  "items": [
+   {
+    "label": "Settings",
+    "collapsed": true,
+    "items": [
+     {
+      "label": "Overview",
+      "link": "/settings/manage"
+     },
+     {
+      "label": "People",
+      "link": "/settings/manage/people"
+     },
+     {
+      "label": "Roles",
+      "collapsed": true,
+      "items": [
+       {
+        "label": "Overview",
+        "link": "/settings/manage/roles"
+       },
+       {
+        "label": "Set up roles and permissions",
+        "link": "/settings/manage/roles/roles-and-permissions-setup"
+       }
+      ]
+     },
+     {
+      "label": "General",
+      "link": "/settings/manage/general"
+     },
+     {
+      "label": "Billing and limits",
+      "link": "/settings/manage/billing"
+     },
+     {
+      "label": "Audit log",
+      "link": "/settings/manage/audit-log"
+     },
+     {
+      "label": "Secrets",
+      "link": "/settings/manage/secrets"
+     },
+     {
+      "label": "Configs",
+      "link": "/settings/manage/configs"
+     },
+     {
+      "label": "Database",
+      "link": "/settings/manage/database"
+     },
+     {
+      "label": "Workflow tags",
+      "link": "/settings/manage/workflow-tags"
+     },
+     {
+      "label": "Trash",
+      "link": "/settings/manage/trash"
+     },
+     {
+      "label": "Your profile",
+      "link": "/settings/manage/profile"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "label": "Connectors",
+  "items": [
+   {
+    "label": "Connector catalog",
+    "collapsed": true,
+    "items": [
+     {
+      "label": "Overview",
+      "link": "/connectors/catalog"
+     },
+     {
+      "label": "Create a connector, step by step",
+      "link": "/connectors/catalog/create-a-connector"
+     },
+     {
+      "label": "AI and ML",
+      "link": "/connectors/catalog/ai-ml"
+     },
+     {
+      "label": "Developer tools",
+      "link": "/connectors/catalog/developer-tools"
+     },
+     {
+      "label": "Search and web",
+      "link": "/connectors/catalog/search-web"
+     },
+     {
+      "label": "Data and databases",
+      "link": "/connectors/catalog/data-database"
+     },
+     {
+      "label": "Cloud and DevOps",
+      "link": "/connectors/catalog/cloud-devops"
+     },
+     {
+      "label": "CRM and sales",
+      "link": "/connectors/catalog/crm-sales"
+     },
+     {
+      "label": "Marketing",
+      "link": "/connectors/catalog/marketing"
+     },
+     {
+      "label": "Finance and payments",
+      "link": "/connectors/catalog/finance-payments"
+     },
+     {
+      "label": "E-commerce",
+      "link": "/connectors/catalog/ecommerce"
+     },
+     {
+      "label": "Communication",
+      "link": "/connectors/catalog/communication"
+     },
+     {
+      "label": "Social media",
+      "link": "/connectors/catalog/social-media"
+     },
+     {
+      "label": "Productivity",
+      "link": "/connectors/catalog/productivity"
+     },
+     {
+      "label": "Project management",
+      "link": "/connectors/catalog/project-management"
+     },
+     {
+      "label": "Docs and knowledge",
+      "link": "/connectors/catalog/docs-knowledge"
+     },
+     {
+      "label": "Analytics and monitoring",
+      "link": "/connectors/catalog/analytics-monitoring"
+     },
+     {
+      "label": "Security",
+      "link": "/connectors/catalog/security"
+     },
+     {
+      "label": "IT and service management",
+      "link": "/connectors/catalog/it-service"
+     },
+     {
+      "label": "Design",
+      "link": "/connectors/catalog/design"
+     },
+     {
+      "label": "Maps and location",
+      "link": "/connectors/catalog/maps-location"
+     },
+     {
+      "label": "Entertainment and media",
+      "link": "/connectors/catalog/entertainment-media"
+     },
+     {
+      "label": "Sample and novelty APIs",
+      "link": "/connectors/catalog/sample"
+     },
+     {
+      "label": "Other",
+      "link": "/connectors/catalog/other"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "label": "Reference",
+  "items": [
+   {
+    "label": "HTTP API",
+    "collapsed": true,
+    "items": [
+     {
+      "label": "Overview",
+      "link": "/reference/api"
+     },
+     {
+      "label": "REST API reference",
+      "collapsed": true,
+      "items": [
+       {
+        "label": "Overview",
+        "link": "/reference/api/rest"
+       },
+       {
+        "label": "OpenAPI spec and Postman collection",
+        "link": "/reference/api/rest/tools"
+       },
+       {
+        "label": "Workflows API",
+        "link": "/reference/api/rest/workflows"
+       },
+       {
+        "label": "Installations and configs",
+        "link": "/reference/api/rest/installations"
+       },
+       {
+        "label": "Widgets and embedding",
+        "link": "/reference/api/rest/widgets"
+       },
+       {
+        "label": "Triggers and events",
+        "link": "/reference/api/rest/triggers"
+       },
+       {
+        "label": "Event subscriptions",
+        "link": "/reference/api/rest/event-subscriptions"
+       },
+       {
+        "label": "Connectors API",
+        "link": "/reference/api/rest/connectors"
+       },
+       {
+        "label": "Connections API",
+        "link": "/reference/api/rest/connections"
+       },
+       {
+        "label": "Sync jobs",
+        "link": "/reference/api/rest/sync"
+       },
+       {
+        "label": "Unified API",
+        "link": "/reference/api/rest/unified"
+       },
+       {
+        "label": "Alerts and observability",
+        "link": "/reference/api/rest/observability"
+       },
+       {
+        "label": "Environments and secrets",
+        "link": "/reference/api/rest/environments"
+       },
+       {
+        "label": "Organization and access",
+        "link": "/reference/api/rest/organization"
+       }
+      ]
+     },
+     {
+      "label": "Widget callbacks",
+      "link": "/reference/api/widget-callbacks"
+     }
+    ]
+   },
+   {
+    "label": "SDK reference",
+    "collapsed": true,
+    "items": [
+     {
+      "label": "Overview",
+      "link": "/reference/sdk"
+     },
+     {
+      "label": "Build an integration, end to end",
+      "link": "/reference/sdk/end-to-end"
+     },
+     {
+      "label": "Customers in the SDK",
+      "link": "/reference/sdk/customers"
+     },
+     {
+      "label": "Connecting apps",
+      "link": "/reference/sdk/connecting-apps"
+     },
+     {
+      "label": "Unified records",
+      "link": "/reference/sdk/unified-records"
+     },
+     {
+      "label": "Calendar and CRM",
+      "link": "/reference/sdk/calendar-and-crm"
+     },
+     {
+      "label": "Direct app actions",
+      "link": "/reference/sdk/app-actions"
+     },
+     {
+      "label": "Events in the SDK",
+      "link": "/reference/sdk/events"
+     },
+     {
+      "label": "Errors, retries, and options",
+      "link": "/reference/sdk/errors-and-options"
+     },
+     {
+      "label": "Workspace tools",
+      "link": "/reference/sdk/workspace-tools"
+     },
+     {
+      "label": "Any other operation",
+      "link": "/reference/sdk/any-operation"
+     }
+    ]
+   },
+   {
+    "label": "Code samples",
+    "link": "/reference/code-samples"
+   },
+   {
+    "label": "Workflow runtime API",
+    "link": "/reference/workflow-runtime"
+   },
+   {
+    "label": "Errors and failure states",
+    "link": "/reference/errors"
+   },
+   {
+    "label": "Security and compliance",
+    "link": "/reference/security"
+   },
+   {
+    "label": "FAQs",
+    "link": "/reference/faqs"
+   },
+   {
+    "label": "Glossary",
+    "link": "/reference/glossary"
+   },
+   {
+    "label": "Changelog",
+    "link": "/reference/changelog"
+   }
+  ]
+ }
+]

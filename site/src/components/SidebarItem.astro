@@ -1,0 +1,101 @@
+---
+// One sidebar row. A group is a <details>: its label links to the group's own page and
+// the chevron opens or closes it. Renders itself for the group's children.
+import { children, hasCurrent, overview, type Entry } from '../lib/nav';
+
+interface Props {
+	entry: Entry;
+}
+const { entry } = Astro.props;
+const page = entry.type === 'group' ? overview(entry) : undefined;
+const open = entry.type === 'group' && hasCurrent(entry);
+const chevron = `<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+---
+
+<li>
+	{
+		entry.type === 'link' ? (
+			<a class="gb-row" href={entry.href} aria-current={entry.isCurrent ? 'page' : undefined}>
+				{entry.label}
+			</a>
+		) : (
+			<details class="gb-group" open={open}>
+				<summary class="gb-row" aria-current={page?.isCurrent ? 'page' : undefined}>
+					{page ? (
+						<a class="gb-row-link" href={page.href}>
+							{entry.label}
+						</a>
+					) : (
+						<span class="gb-row-link">{entry.label}</span>
+					)}
+					<span class="gb-chevron" set:html={chevron} />
+				</summary>
+				<ul class="gb-list gb-sub">
+					{children(entry).map((e) => (
+						<Astro.self entry={e} />
+					))}
+				</ul>
+			</details>
+		)
+	}
+</li>
+
+<style>
+	.gb-row {
+		position: relative;
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 6px 6px 6px 12px;
+		border-radius: 0 6px 6px 0;
+		font-size: 0.875rem;
+		line-height: 1.25rem;
+		color: var(--gb-muted);
+		text-decoration: none;
+		text-wrap: balance;
+		cursor: pointer;
+		list-style: none;
+	}
+	summary.gb-row::-webkit-details-marker {
+		display: none;
+	}
+	.gb-row:hover {
+		color: var(--sl-color-white);
+		background: var(--gb-hover);
+	}
+	.gb-row[aria-current='page'] {
+		color: var(--sl-color-white);
+		font-weight: 600;
+	}
+	/* The bar sits on the list's left rule. */
+	.gb-row[aria-current='page']::before {
+		content: '';
+		position: absolute;
+		inset-block: 0;
+		inset-inline-start: -1px;
+		width: 1px;
+		background: var(--sl-color-white);
+	}
+	.gb-row-link {
+		flex: 1;
+		color: inherit;
+		text-decoration: none;
+	}
+	.gb-chevron {
+		display: flex;
+		padding: 2px;
+		margin-inline-end: 4px;
+		color: var(--gb-muted);
+		transition: transform 0.15s ease;
+	}
+	.gb-group[open] > summary .gb-chevron {
+		transform: rotate(90deg);
+	}
+	.gb-sub .gb-row {
+		padding-inline-start: 18px;
+	}
+	ul.gb-list.gb-sub {
+		margin: 2px 0 0 19px;
+		border-inline-start: 1px solid var(--gb-border);
+	}
+</style>

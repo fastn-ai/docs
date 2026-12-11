@@ -1,0 +1,133 @@
+---
+// Connects a docs page to the TinaCMS side-by-side editor (/admin/index.html#/~/...).
+// Tina's own hook for this needs React; Starlight pages are not React, so this
+// script speaks the same messages: "open" puts the page's form in Tina's sidebar,
+// and each "updateData" redraws the title and body here as the editor types.
+// Saving writes the Markdown file. Outside the editor's iframe it does nothing.
+// Only rendered by the dev server (see Footer.astro).
+const id = Astro.locals.starlightRoute.id;
+const relativePath = `${id === '' ? 'index' : id}.md`;
+---
+
+<tina-bridge data-path={relativePath}></tina-bridge>
+
+<script>
+	import { hashFromQuery } from '@tinacms/bridge/metadata';
+
+	const QUERY = `query docs($relativePath: String!) {
+  docs(relativePath: $relativePath) {
+    ... on Document { _sys { filename basename hasReferences breadcrumbs path relativePath extension } id }
+    ...DocsParts
+  }
+}
+fragment DocsParts on Docs { __typename title description hidden tableOfContents gitbook body }`;
+
+	// Local editing talks to the TinaCMS dev server.
+	const GRAPHQL = 'http://localhost:4001/graphql';
+
+	type Node = { type: string; text?: string; value?: string; url?: string; alt?: string; caption?: string; children?: Node[]; [mark: string]: unknown };
+
+	const esc = (s = '') => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+
+	// Tina rich-text JSON -> HTML, close enough to the real page for a live preview.
+	function render(n: Node): string {
+		const kids = () => (n.children ?? []).map(render).join('');
+		switch (n.type) {
+			case 'root':
+				return kids();
+			case 'text': {
+				let t = esc(n.text);
+				if (n.code) t = `<code>${t}</code>`;
+				if (n.bold) t = `<strong>${t}</strong>`;
+				if (n.italic) t = `<em>${t}</em>`;
+				if (n.strikethrough) t = `<s>${t}</s>`;
+				return t;
+			}
+			case 'p':
+				return `<p>${kids()}</p>`;
+			case 'h1':
+			case 'h2':
+			case 'h3':
+			case 'h4':
+			case 'h5':
+			case 'h6':
+				return `<${n.type}>${kids()}</${n.type}>`;
+			case 'a':
+				return `<a href="${esc(n.url)}">${kids()}</a>`;
+			case 'img':
+				return n.caption
+					? `<figure><img src="${esc(n.url)}" alt="${esc(n.alt)}"><figcaption>${esc(n.caption)}</figcaption></figure>`
+					: `<img src="${esc(n.url)}" alt="${esc(n.alt)}">`;
+			case 'ul':
+			case 'ol':
+				return `<${n.type}>${kids()}</${n.type}>`;
+			case 'li':
+				return `<li>${kids()}</li>`;
+			case 'blockquote':
+				return `<blockquote>${kids()}</blockquote>`;
+			case 'code_block':
+				return `<pre><code>${esc(n.value)}</code></pre>`;
+			case 'hr':
+				return '<hr>';
+			case 'break':
+				return '<br>';
+			case 'html':
+			case 'html_inline':
+				return n.value ?? '';
+			case 'table':
+				return `<table>${kids()}</table>`;
+			case 'tr':
+				return `<tr>${kids()}</tr>`;
+			case 'td':
+				return `<td>${kids()}</td>`;
+			case 'th':
+				return `<th>${kids()}</th>`;
+			default:
+				return kids(); // lic, tbody and anything else: just the contents
+		}
+	}
+
+	class TinaBridge extends HTMLElement {
+		async connectedCallback() {
+			const inEditor = window.parent !== window && window.parent.location.pathname.startsWith('/admin');
+			if (!inEditor) return;
+			const variables = { relativePath: this.dataset.path };
+			const res = await fetch(GRAPHQL, {
+				method: 'POST',
+				headers: { 'content-type': 'application/json' },
+				body: JSON.stringify({ query: QUERY, variables }),
+			});
+			const { data } = await res.json();
+			if (!data?.docs) return;
+			const id = hashFromQuery(JSON.stringify({ query: QUERY, variables }));
+			const fromEditor = (e: MessageEvent) => e.source === window.parent && e.origin === window.location.origin;
+
+			// The editor listens only once edit mode is on, which can be after this page
+			// loads, so keep offering the form until it answers with its first updateData.
+			// After that, sending "open" again would rebuild the form mid-typing.
+			let registered = false;
+			const open = () => {
+				if (!registered) window.parent.postMessage({ type: 'open', query: QUERY, variables, data, id }, window.location.origin);
+			};
+			const timer = setInterval(open, 1000);
+
+			const h1 = document.querySelector('h1');
+			const content = document.querySelector('.sl-markdown-content');
+			window.addEventListener('message', (e) => {
+				if (!fromEditor(e)) return;
+				if (e.data?.type === 'updateData' && e.data.id === id) {
+					registered = true;
+					clearInterval(timer);
+					const doc = e.data.data?.docs;
+					if (!doc) return;
+					if (h1 && typeof doc.title === 'string') h1.textContent = doc.title;
+					if (content && doc.body?.type === 'root') content.innerHTML = render(doc.body);
+				} else {
+					open();
+				}
+			});
+			open();
+		}
+	}
+	customElements.define('tina-bridge', TinaBridge);
+</script>

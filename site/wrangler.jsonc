@@ -1,0 +1,23 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "fastn-docs",
+	// The company Cloudflare account (the one holding the fastn.dev zone). Fill in before deploying.
+	"account_id": "COMPANY_ACCOUNT_ID",
+	"main": "worker/index.ts",
+	"compatibility_date": "2026-11-01",
+	"assets": {
+		"directory": "./dist",
+		"binding": "ASSETS",
+		"html_handling": "auto-trailing-slash",
+		"not_found_handling": "none",
+		"run_worker_first": ["/api/ask"]
+	},
+	"ai": { "binding": "AI" },
+	// Daily Ask AI neuron total (see worker/index.ts). wrangler dev keeps a local copy
+	// under .wrangler/state. Before deploying, create the namespace in the company account
+	// (npx wrangler kv namespace create ASK_BUDGET) and put its id here.
+	"kv_namespaces": [{ "binding": "ASK_BUDGET", "id": "ASK_BUDGET_KV_ID" }],
+	// Test address. fastn.dev is on Cloudflare, so the deploy creates the DNS record and certificate.
+	"routes": [{ "pattern": "docs-test.fastn.dev", "custom_domain": true }],
+	"observability": { "enabled": true }
+}

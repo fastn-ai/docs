@@ -1,0 +1,46 @@
+---
+// GitBook-style top bar: the fastn.ai logo, then one wide "Ask or search" box that
+// lines up with the page column. Search and Ask AI open from the same box.
+import { Image } from 'astro:assets';
+import Search from 'virtual:starlight/components/Search';
+import logo from '../assets/fastn-logo.png';
+---
+
+<div class="gb-header">
+	<a class="gb-logo" href="/" aria-label="Fastn docs home">
+		<Image src={logo} alt="fastn.ai" height={32} width={Math.round((32 * logo.width) / logo.height)} loading="eager" />
+	</a>
+	<div class="gb-search print:hidden"><Search /></div>
+</div>
+
+<style>
+	.gb-header {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+		height: 100%;
+	}
+	.gb-logo {
+		display: flex;
+		flex-shrink: 0;
+	}
+	.gb-logo img {
+		height: 32px;
+		width: auto;
+	}
+	.gb-search {
+		flex: 1;
+		display: flex;
+		justify-content: flex-end;
+	}
+	@media (min-width: 50rem) {
+		.gb-header {
+			display: grid;
+			/* The search box starts where the page column starts. */
+			grid-template-columns: calc(var(--sl-sidebar-width) - var(--sl-nav-pad-x) + var(--sl-content-pad-x) - 1rem) minmax(0, 32rem) 1fr;
+		}
+		.gb-search {
+			justify-content: stretch;
+		}
+	}
+</style>

@@ -1,0 +1,10 @@
+fragment DocsParts on Docs {
+  __typename
+  title
+  description
+  hidden
+  tableOfContents
+  hideDescription
+  gitbook
+  body
+}

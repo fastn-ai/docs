@@ -1,0 +1,52 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+import TinaBridge from './TinaBridge.astro';
+
+// Opens this page in the TinaCMS editor, with the page previewed beside the form.
+const route = Astro.locals.starlightRoute.id;
+const editHref = `/admin/index.html#/~/${route === '' || route === 'index' ? '' : route}`;
+---
+
+{import.meta.env.DEV && <a class="tina-edit" href={editHref}>Edit this page</a>}
+<Default><slot /></Default>
+{import.meta.env.DEV && <TinaBridge />}
+
+<style>
+	.tina-edit {
+		display: inline-block;
+		margin-bottom: 1rem;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-3);
+	}
+	.tina-edit:hover { color: var(--sl-color-white); }
+</style>
+
+<script>
+	// GitBook tabs: the converter emits <div class="gb-tabs"> holding one
+	// <div class="gb-tab" data-title="..."> per tab. Build the tab bar here.
+	function initTabs() {
+		document.querySelectorAll<HTMLElement>('.gb-tabs:not([data-ready])').forEach((group) => {
+			group.dataset.ready = '1';
+			const tabs = [...group.querySelectorAll<HTMLElement>(':scope > .gb-tab')];
+			const bar = document.createElement('div');
+			bar.className = 'gb-tab-bar';
+			bar.setAttribute('role', 'tablist');
+			const show = (i: number) => {
+				tabs.forEach((t, j) => (t.hidden = i !== j));
+				[...bar.children].forEach((b, j) => b.setAttribute('aria-selected', String(i === j)));
+			};
+			tabs.forEach((t, i) => {
+				const b = document.createElement('button');
+				b.type = 'button';
+				b.setAttribute('role', 'tab');
+				b.textContent = t.dataset.title ?? `Tab ${i + 1}`;
+				b.addEventListener('click', () => show(i));
+				bar.append(b);
+			});
+			group.prepend(bar);
+			show(0);
+		});
+	}
+	initTabs();
+	document.addEventListener('astro:page-load', initTabs);
+</script>

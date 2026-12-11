@@ -1,0 +1,70 @@
+---
+// GitBook-style navigation: uppercase section labels, a page with children shows as
+// one row (link plus chevron), the current page bold with a bar on the left rule.
+import MobileMenuFooter from 'virtual:starlight/components/MobileMenuFooter';
+import SidebarItem from './SidebarItem.astro';
+import { withCurrent, type Entry } from '../lib/nav';
+
+const { sidebar, id } = Astro.locals.starlightRoute;
+const sections = withCurrent(sidebar as Entry[], id);
+---
+
+<div class="gb-nav">
+	{
+		sections.map((section) =>
+			section.type === 'link' ? (
+				<ul class="gb-list">
+					<SidebarItem entry={section} />
+				</ul>
+			) : (
+				<section class="gb-section">
+					<h2 class="gb-section-label">{section.label}</h2>
+					<ul class="gb-list">
+						{section.entries.map((e) => (
+							<SidebarItem entry={e} />
+						))}
+					</ul>
+				</section>
+			),
+		)
+	}
+</div>
+<div class="md:sl-hidden"><MobileMenuFooter /></div>
+
+<script>
+	// Bring the current page into view in a long sidebar, as GitBook does.
+	const current = document.querySelector<HTMLElement>('.gb-nav [aria-current="page"]');
+	const pane = document.querySelector<HTMLElement>('.sidebar-pane');
+	if (current && pane) {
+		const r = current.getBoundingClientRect();
+		if (r.bottom > window.innerHeight - 40) pane.scrollTop += r.top - window.innerHeight / 2;
+	}
+</script>
+
+<style>
+	.gb-nav {
+		display: flex;
+		flex-direction: column;
+		gap: 1.25rem;
+		padding-bottom: 2rem;
+		border-inline-start: 1px solid var(--gb-border);
+	}
+	.gb-section-label {
+		margin: 0;
+		padding: 0.5rem 0.75rem 0.5rem;
+		font-size: 0.75rem;
+		line-height: 1rem;
+		font-weight: 600;
+		letter-spacing: 0.3px;
+		text-transform: uppercase;
+		color: var(--sl-color-white);
+	}
+	.gb-nav :global(.gb-list) {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+	}
+</style>
