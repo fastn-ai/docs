@@ -4,10 +4,13 @@
 // Generation: Workers AI, streamed back as server-sent events. The first event
 // lists the sources, then the model's tokens follow as Workers AI emits them.
 
+import { DurableObject } from 'cloudflare:workers';
+
 interface Env {
 	ASSETS: Fetcher;
 	AI: Ai;
-	ASK_BUDGET: KVNamespace;
+	ASK_BUDGET: DurableObjectNamespace<AskBudget>;
+	ASK_NEURON_BUDGET?: string;
 }
 
 interface Chunk {
@@ -104,8 +107,9 @@ function search(ix: Index, question: string): Chunk[] {
 
 // Ask AI must stay inside Workers AI's free allowance: 10,000 neurons a day per account,
 // reset at 00:00 UTC. Every question reserves its worst case before the model runs, and
-// is settled with the real usage afterwards, so the day's total can never pass the budget.
-// The total is kept in KV so a restart does not reset it.
+// is settled with the real usage afterwards. The day's total and the per-visitor counts
+// live in one Durable Object (AskBudget), which handles one request at a time, so the
+// total is exact across every Cloudflare location and can never pass the budget.
 const NEURON_BUDGET = 5_000; // half the free allowance
 const MAX_OUTPUT_TOKENS = 600;
 // Workers AI prices for this model, in neurons per token (Cloudflare's published rates,
@@ -115,33 +119,51 @@ const NEURONS_PER_OUTPUT_TOKEN = 204_805 / 1e6;
 const neurons = (input: number, output: number) => input * NEURONS_PER_INPUT_TOKEN + output * NEURONS_PER_OUTPUT_TOKEN;
 // Llama tokens are about four characters of English; three keeps the estimate on the high side.
 const worstCase = (promptChars: number) => neurons(Math.ceil(promptChars / 3) + 50, MAX_OUTPUT_TOKENS);
+const PER_VISITOR = { minute: 5, day: 40 };
 
-let budgetDay = '';
-let spent = 0;
-let budgetLoaded: Promise<void> | null = null;
+const RESTING = 'Ask AI is resting for today. Search still works, and Ask AI is back after 00:00 UTC.';
+const VISITOR_DAY = 'You have reached the limit of questions for today. Please try again tomorrow.';
+const VISITOR_MINUTE = 'Too many questions in a minute. Please wait a moment and ask again.';
 
 const utcDay = () => new Date().toISOString().slice(0, 10);
 
-async function loadSpent(env: Env): Promise<void> {
-	const day = utcDay();
-	if (day !== budgetDay) {
-		budgetDay = day;
-		spent = 0;
-		budgetLoaded = env.ASK_BUDGET.get(`neurons:${day}`).then((v) => {
-			if (budgetDay === day) spent = Math.max(spent, Number(v) || 0);
-		});
+// ASK_NEURON_BUDGET can only lower the budget (used to test the "resting" reply).
+const budgetOf = (env: Env) => Math.min(NEURON_BUDGET, Number(env.ASK_NEURON_BUDGET) || NEURON_BUDGET);
+
+export class AskBudget extends DurableObject<Env> {
+	/** Reserve `amount` neurons for `who`. Returns the refusal message, or null when granted. */
+	async reserve(who: string, amount: number): Promise<{ day: string; refused: string | null }> {
+		const day = utcDay();
+		const store = this.ctx.storage;
+		if ((await store.get<string>('day')) !== day) {
+			await store.deleteAll(); // a new UTC day: drop yesterday's counts
+			await store.put('day', day);
+		}
+		const spent = (await store.get<number>('neurons')) ?? 0;
+		if (spent + amount > budgetOf(this.env)) return { day, refused: RESTING };
+		const key = `visitor:${who}`;
+		const now = Date.now();
+		const times = (await store.get<number[]>(key)) ?? [];
+		if (times.length >= PER_VISITOR.day) return { day, refused: VISITOR_DAY };
+		if (times.filter((t) => now - t < 60_000).length >= PER_VISITOR.minute) return { day, refused: VISITOR_MINUTE };
+		times.push(now);
+		await store.put({ neurons: spent + amount, [key]: times });
+		return { day, refused: null };
 	}
-	await budgetLoaded;
+
+	/** Give back the part of a reservation that was not used. */
+	async settle(day: string, unused: number): Promise<void> {
+		if (unused <= 0 || (await this.ctx.storage.get<string>('day')) !== day) return;
+		const spent = (await this.ctx.storage.get<number>('neurons')) ?? 0;
+		await this.ctx.storage.put('neurons', Math.max(0, spent - unused));
+	}
+
+	async spentToday(): Promise<number> {
+		return (await this.ctx.storage.get<string>('day')) === utcDay() ? ((await this.ctx.storage.get<number>('neurons')) ?? 0) : 0;
+	}
 }
 
-const saveSpent = (env: Env) =>
-	env.ASK_BUDGET.put(`neurons:${budgetDay}`, String(Math.ceil(spent)), { expirationTtl: 3 * 86_400 });
-
-// Per visitor, in this isolate's memory: enough for one machine (wrangler dev); a
-// deployed site should use the Rate Limiting binding as well.
-const PER_VISITOR = { minute: 5, day: 40 };
-const asked = new Map<string, number[]>();
-let askedDay = '';
+const budget = (env: Env) => env.ASK_BUDGET.get(env.ASK_BUDGET.idFromName('site'));
 
 // Behind a local tunnel the Worker sees 127.0.0.1, and the visitor is in X-Forwarded-For.
 function visitor(req: Request): string {
@@ -149,23 +171,6 @@ function visitor(req: Request): string {
 	if (cf && cf !== '127.0.0.1' && cf !== '::1') return cf;
 	return req.headers.get('x-forwarded-for')?.split(',')[0].trim() || cf || 'unknown';
 }
-
-function visitorLimit(req: Request): string | null {
-	const now = Date.now();
-	if (utcDay() !== askedDay) {
-		askedDay = utcDay();
-		asked.clear();
-	}
-	const who = visitor(req);
-	const times = asked.get(who) ?? [];
-	if (times.length >= PER_VISITOR.day) return 'You have reached the limit of questions for today. Please try again tomorrow.';
-	if (times.filter((t) => now - t < 60_000).length >= PER_VISITOR.minute) return 'Too many questions in a minute. Please wait a moment and ask again.';
-	times.push(now);
-	asked.set(who, times);
-	return null;
-}
-
-const RESTING = 'Ask AI is resting for today. Search still works, and Ask AI is back after 00:00 UTC.';
 
 const SYSTEM = `You are the assistant on the Fastn documentation site (docs.fastn.ai).
 Answer the user's question using only the documentation excerpts provided.
@@ -186,11 +191,6 @@ async function ask(req: Request, env: Env): Promise<Response> {
 	if (!question || question.length > MAX_QUESTION) {
 		return Response.json({ error: `Ask a question of 1 to ${MAX_QUESTION} characters.` }, { status: 400 });
 	}
-	await loadSpent(env);
-	if (spent + worstCase(3_000) > NEURON_BUDGET) return Response.json({ error: RESTING }, { status: 429 });
-	const limit = visitorLimit(req);
-	if (limit) return Response.json({ error: limit }, { status: 429 });
-
 	const origin = new URL(req.url).origin;
 	const ix = await loadIndex(env, origin);
 	const hits = search(ix, question);
@@ -202,11 +202,10 @@ async function ask(req: Request, env: Env): Promise<Response> {
 	const sources = hits.map((c) => ({ url: c.u, title: c.h ? `${c.t}: ${c.h}` : c.t }));
 	const user = `Documentation excerpts:\n\n${context || '(none found)'}\n\nQuestion: ${question}`;
 
-	// Reserve the worst case now (synchronously, so concurrent questions see it), settle later.
+	// Reserve the worst case before the model runs; settle with the real usage afterwards.
 	const reserved = worstCase(SYSTEM.length + user.length);
-	if (spent + reserved > NEURON_BUDGET) return Response.json({ error: RESTING }, { status: 429 });
-	spent += reserved;
-	await saveSpent(env);
+	const { day, refused } = await budget(env).reserve(visitor(req), reserved);
+	if (refused) return Response.json({ error: refused }, { status: 429 });
 
 	const enc = new TextEncoder();
 	const { readable, writable } = new TransformStream<Uint8Array, Uint8Array>();
@@ -242,8 +241,8 @@ async function ask(req: Request, env: Env): Promise<Response> {
 			await writer.write(enc.encode(`event: error\ndata: ${JSON.stringify(msg)}\n\n`));
 		} finally {
 			// Settle: swap the reservation for the real usage when Workers AI reported it.
-			if (used !== null && used < reserved) spent -= reserved - used;
-			await saveSpent(env).catch(() => {});
+			// With no usage report (an error), the whole reservation stays counted.
+			if (used !== null) await budget(env).settle(day, reserved - used).catch(() => {});
 			await writer.close();
 		}
 	})();

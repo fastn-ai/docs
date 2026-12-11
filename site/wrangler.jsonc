@@ -13,10 +13,9 @@
 		"run_worker_first": ["/api/ask"]
 	},
 	"ai": { "binding": "AI" },
-	// Daily Ask AI neuron total (see worker/index.ts). wrangler dev keeps a local copy
-	// under .wrangler/state. Before deploying, create the namespace in the company account
-	// (npx wrangler kv namespace create ASK_BUDGET) and put its id here.
-	"kv_namespaces": [{ "binding": "ASK_BUDGET", "id": "ASK_BUDGET_KV_ID" }],
+	// Daily Ask AI neuron total and per-visitor counts, in one Durable Object (see worker/index.ts).
+	"durable_objects": { "bindings": [{ "name": "ASK_BUDGET", "class_name": "AskBudget" }] },
+	"migrations": [{ "tag": "v1", "new_sqlite_classes": ["AskBudget"] }],
 	// Test address. fastn.dev is on Cloudflare, so the deploy creates the DNS record and certificate.
 	"routes": [{ "pattern": "docs-test.fastn.dev", "custom_domain": true }],
 	"observability": { "enabled": true }
