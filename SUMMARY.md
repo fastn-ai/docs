@@ -119,6 +119,7 @@
 
 * [Operate overview](operate/overview.md)
 * [Health](operate/health.md)
+  * [Maintainer agent](operate/maintainer-agent.md)
   * [Pending updates](build/connector-updates.md)
   * [Alerts](operate/alerts.md)
 * [Customers](operate/customers.md)
