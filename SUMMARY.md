@@ -72,6 +72,7 @@
     * [Edit, publish, and delete](build/connectors/editing-and-deleting.md)
     * [Import and export](build/connectors/importing-and-exporting.md)
     * [Connect an app](build/connectors/connect-an-app.md)
+    * [Set up Intercom](build/connectors/intercom.md)
   * [Unified APIs](build/unified-apis/README.md)
     * [Set up and use](build/unified-apis/setup-and-usage.md)
     * [Inside a category](build/unified-apis/inside-a-category.md)
