@@ -39,25 +39,23 @@ Before you connect your agent, ensure:
 
 ## Connect your agent
 
-1. Create an API key. Go to **Embed → API keys** ([Open in Fastn](https://app.fastn.dev/api-keys)), click **Create key**, and set:
+1. Create an API key.
 
-   * **Mode:** **Live**, or **Test** while you develop. Test keys act on real data. See [API keys](../manage/api-keys.md).
-   * **Permissions:** **Admin**.
-   * **Customers it can reach:** **Every customer**.
+   Go to **Embed → API keys** ([Open in Fastn](https://app.fastn.dev/api-keys)) and click **Create key**. Set **Permissions** to **Admin** and **Customers it can reach** to **Every customer**.
 
-   **You should see:** your new key. It's shown only once, so store it on your backend, for example as `FASTN_API_KEY`.
+   **You should see:** your new key. Copy it now, because it's shown only once.
 
    {% hint style="warning" %}
-   This key has full access to your Fastn account. Keep it out of your frontend, your agent's prompts, and anything else the model can read.
+   This key has full access to your Fastn account. Keep it on your backend, and never give it to the model.
    {% endhint %}
 
-2. Check the connection by asking the server for its tools. Replace `<your-customer-id>` with your id for the customer:
+2. Test the connection.
 
    ```bash
    # x-user-id: optional
    # x-identity-hmac: optional, recommended
    curl -X POST https://mcp.fastn.dev/fastn-workspace/widget \
-     -H "Authorization: Bearer $FASTN_API_KEY" \
+     -H "Authorization: Bearer <your-api-key>" \
      -H "x-org-id: <your-customer-id>" \
      -H "x-user-id: <user-id>" \
      -H "x-identity-hmac: <identityHash(orgId, userId)>" \
@@ -67,17 +65,15 @@ Before you connect your agent, ensure:
      -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
    ```
 
-   Delete the lines for any optional header you don't use. To learn when to send each one, see [Optional headers](#optional-headers).
+   Delete any [optional header](#optional-headers) you don't use.
 
-   With a Test key, also send `x-fastn-test-mode: true`.
+   **You should see:** a list of 19 tools.
 
-   **You should see:** a list of 19 tools, including `listWidgets` and `openWidget`.
+3. Add the server to your agent.
 
-3. In your agent's MCP client, add a Streamable HTTP server with the same URL, the `Authorization` and `x-org-id` headers, and any optional headers you use. Then ask your agent *Which integrations can I set up?*
+   In your agent's MCP client, add the same URL and headers. Use a separate connection for each customer, and set `x-org-id` from your signed-in session, not from the chat.
 
-   Set `x-org-id` from your signed-in session, never from the model or the chat, and open a separate connection for each customer.
-
-   **You should see:** the agent call `listWidgets` and answer with the integrations in your widget.
+   **You should see:** the same 19 tools in your agent.
 
 ## Optional headers
 
@@ -85,6 +81,7 @@ Before you connect your agent, ensure:
 | --- | --- |
 | `x-user-id` | To say which person at the customer the agent is acting for. Use the same id you use for them in the widget, and open a separate connection for each person. |
 | `x-identity-hmac` | Recommended in production. It proves that your backend chose this customer and user. It's required if the key's identity verification is set to **Enforce**. |
+| `x-fastn-test-mode: true` | Required if you use a Test key. Test keys act on real data. See [API keys](../manage/api-keys.md). |
 
 To turn on signing and compute the hash with `identityHash`, see [Verify caller identity](../manage/identity-verification.md).
 
