@@ -32,7 +32,7 @@ Never ship the dashboard's sample snippet: it contains a live token in the URL, 
 {% step %}
 ### Scope every token to exactly one customer
 
-A token must identify one customer. If an API key covers several customers and you don't say which one, the widget cannot know whose connections to show. Name the customer on every mint. Register it first, from your backend with an **Admin** key or under **Operate → Customers**, then name it in `x-org-id`. See [Embed token API](token-api.md) and [Customers and isolation](../../tutorials/developer/understanding-tenancy.md).
+A token must identify one customer. If an API key covers several customers and you don't say which one, the widget cannot know whose connections to show. Name the customer on every mint. Name it in `x-org-id`, and [register it](integration-flow.md) on its first token request with `createIfMissing`, or ahead of time. See [Embed token API](token-api.md) and [Customers and isolation](../../tutorials/developer/understanding-tenancy.md).
 {% endstep %}
 
 {% step %}

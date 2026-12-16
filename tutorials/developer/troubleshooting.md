@@ -34,7 +34,7 @@ Embed tokens expire after 8 hours. If a token is hardcoded into your frontend or
 
 `x-org-id` returns `404 IDENTITY_ORG_NOT_FOUND`, or `orgId` returns `404 Tenant not found`, when the id matches none of your customers.
 
-**Fix:** Send Fastn's customer id or the customer's External ID. With a key limited to a single customer, only Fastn's id works, in `orgId`. See [Find a customer's id](finding-your-org-identifier.md).
+**Fix:** If the customer is new, [register it](../../embed/embedding/integration-flow.md), for example by adding `createIfMissing` to the token request. Otherwise, send Fastn's customer id or the customer's External ID. With a key limited to a single customer, only Fastn's id works, in `orgId`. See [Find a customer's id](finding-your-org-identifier.md).
 
 ### 401 on the token request
 

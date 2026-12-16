@@ -69,8 +69,8 @@ Every field is optional, but the customer must be named in the header or the bod
 | `userId` | Your id for the person using the widget. Each person's connections and settings are kept apart by this id, or by a signed `x-user-id`. Without it, each token gets a random `embed_usr…` id, so nothing carries over between sessions. See [Customers and isolation](../../tutorials/developer/understanding-tenancy.md). |
 | `userEmail` | The person's email address. Display only. |
 | `userName` | The person's name, up to 200 characters. Display only. |
-| `createIfMissing` | `true` registers the customer named by `orgId` if it doesn't exist yet, then mints the token. The value becomes the new customer's External ID, and Fastn assigns its own id too. The key needs the `customers.create` permission. Leave out `x-org-id`: a header naming a customer that doesn't exist is refused first. With a key set to Enforce, send `x-user-id` and sign an empty customer id (`"\n" + userId`), as in [Register with an enforcing key](integration-flow.md#register-with-an-enforcing-key). |
-| `customerName` | With `createIfMissing`, the new customer's display name. Defaults to `orgId`. |
+| `createIfMissing` | `true` registers the customer if it doesn't exist yet, then mints the token. Name the new customer in `x-org-id`, or in `orgId` on a key that doesn't enforce identity verification. That value becomes the customer's External ID, and Fastn assigns its own id too. The key needs the `customers.create` permission, which the **Embed backend** preset has, and must reach every customer. With a key set to **Monitor only**, a customer named in `x-org-id` is created only when `x-identity-hmac` is correct. See [Register customers](integration-flow.md). |
+| `customerName` | With `createIfMissing`, the new customer's display name, up to 200 characters. Defaults to the id you named the customer by. Ignored for a customer that already exists. |
 | `metadata` | A JSON object of your own, at most 4 KB. It's handed back to you in the widget's [lifecycle callbacks](../../reference/widget-callbacks.md) for this session. |
 | `roleOverride` | For a customer on a tier: the role whose permissions this token carries, in place of the tier's role. It can narrow what the session may do, never widen it beyond `end_user`. |
 | `allowOrgLevel` | `true`, with no customer named, mints a token for your own organization, to preview the widget yourself. Never hand one to a customer. |
@@ -111,9 +111,9 @@ Every field is optional, but the customer must be named in the header or the bod
 | `403 EMBED_PARTNER_ONLY_FIELD` | `metadata` was sent with a key limited to a single customer. |
 | `403 TENANT_NOT_ACTIVE` | The customer, or your account, is suspended. |
 | `403 quota_exceeded` | With `createIfMissing`: your account is at its customer limit. The body's `dimension` is `tenants_per_saas`, and `message` says how to clear it. Retrying doesn't help. |
-| `404 IDENTITY_ORG_NOT_FOUND` | `x-org-id` isn't one of your customers. |
+| `404 IDENTITY_ORG_NOT_FOUND` | `x-org-id` isn't one of your customers, and the request didn't [register it](integration-flow.md#register-a-customer-when-they-first-open-the-widget). |
 | `404 Tenant not found` | `orgId` matches none of your customers. |
-| `409 TENANT_SLUG_TAKEN` | With `createIfMissing`: the slug made from `customerName`, or `orgId`, is taken. Retry with a different `customerName`. |
+| `409 TENANT_SLUG_TAKEN` | With `createIfMissing`: the slug made from `customerName`, or from the customer's id, is taken. Retry with a different `customerName`. |
 
 ## Refresh a token
 

@@ -1,5 +1,5 @@
 ---
-description: Register each of your customers in Fastn from your backend, before you mint their first embed token.
+description: Register each of your customers in Fastn from your backend, when they first open the widget or ahead of time.
 layout:
   width: default
   title:
@@ -18,25 +18,64 @@ layout:
 
 ## Overview
 
-This guide explains how to register one of your customers in Fastn from your backend.
+This guide explains how to register your customers in Fastn from your backend.
 
-Fastn keeps each customer's connections and data apart. Before a customer can open the widget, your backend registers them once, under your own id for them. After that, you name the customer with that id when you [mint an embed token](../../tutorials/developer/generating-embed-tokens.md).
+Fastn keeps each customer's connections and data apart, so each customer has to exist in Fastn before the widget can open for them. You register a customer once, under your own id for them, and use that id on every later call.
+
+There are two ways to do it:
+
+| | When they first open the widget (recommended) | Ahead of time |
+| --- | --- | --- |
+| **How** | Add `createIfMissing` to the embed token request you already make | Call `POST /v1/orgs` |
+| **Use it when** | You want no separate sign-up step | You set the customer's tier or limits from your backend, or need the customer in Fastn before they open the widget, such as to [create a connection for them](create-a-connection.md) |
+| **API key** | **Embed backend** preset | **Admin** preset |
+| **Sets a tier or limits** | No. Set them later under **Operate → Customers** | Yes |
+
+You can use both: `createIfMissing` does nothing for a customer who is already registered under the same id.
 
 To register customers by hand instead, use **Operate → Customers**. See [Manage customers](../../tutorials/saas-admin/managing-customers.md).
-
-{% hint style="info" %}
-**Using an Embed backend key?** It can't call the registration endpoint. Register each customer the first time you mint a token for them instead, with `createIfMissing` on the [token request](token-api.md#body).
-{% endhint %}
 
 ## Before you start
 
 Before you register a customer, ensure:
 
-* You have an API key with full access: the **Admin** preset. An **Embed backend** key gets `403` on this call. See [Set up authentication](../../tutorials/developer/set-up-authentication.md).
-* If the key is set to **Enforce** under **Verify caller identity (HMAC)**, you have its identity secret. See [Verify caller identity](../../manage/identity-verification.md).
-* You've chosen your own id for the customer, such as the id in your user database.
+* You have an API key with the preset in the table above. See [Set up authentication](../../tutorials/developer/set-up-authentication.md).
+* If the key is set to **Monitor only** or **Enforce** under **Verify caller identity (HMAC)**, you have its identity secret. See [Verify caller identity](../../manage/identity-verification.md).
+* You've chosen your own id for the customer, such as the id in your database. Use one that never changes: a different id registers a second customer.
 
-## Register a customer
+## Register a customer when they first open the widget
+
+1. **Add two fields to your token request.** In the function that [mints an embed token](../../tutorials/developer/generating-embed-tokens.md), send `createIfMissing` and the customer's name in the body. Keep naming the customer in `x-org-id`, as you do for any other token:
+
+   ```bash
+   ORG_ID="northwind"    # your id for the customer
+   USER_ID="user_42"     # your id for the person
+   HMAC=$(printf '%s\n%s' "$ORG_ID" "$USER_ID" | openssl dgst -sha256 -hmac "$FASTN_IDENTITY_SECRET" -hex | sed 's/^.* //')
+
+   curl -X POST https://api.fastn.dev/v1/embed/token \
+     -H "Authorization: Bearer $FASTN_API_KEY" \
+     -H "Content-Type: application/json" \
+     -H "x-org-id: $ORG_ID" \
+     -H "x-user-id: $USER_ID" \
+     -H "x-identity-hmac: $HMAC" \
+     -d '{ "createIfMissing": true, "customerName": "Northwind" }'
+   ```
+
+   With a key that doesn't verify caller identity, leave out `x-user-id` and `x-identity-hmac`, and add `"userId"` to the body instead.
+
+   **You should see:** a `200` response with the token in `data.token`, and the customer in **Operate → Customers**, with your id as its External ID.
+
+2. **Send the same request every time.** The first request registers the customer and mints the token. Later ones only mint the token, so your backend doesn't need to track who is registered.
+
+If the request returns `404 IDENTITY_ORG_NOT_FOUND`, the customer wasn't created. Check that:
+
+* `createIfMissing` is `true`.
+* The key can reach **Every customer**. A key limited to some customers can't add one.
+* With a key set to **Monitor only**, `x-identity-hmac` is correct. A wrong or missing hash still works for a customer who exists, but never creates one.
+
+For the other errors, see [Embed token API](token-api.md#errors).
+
+## Register a customer ahead of time
 
 1. **Send the customer to Fastn.** Call `POST /v1/orgs` from your backend, with your own id for the customer in `orgId`:
 
@@ -71,7 +110,7 @@ Before you register a customer, ensure:
 A key set to **Enforce** refuses a call with no identity headers (`401 IDENTITY_HEADERS_REQUIRED`), but the customer doesn't exist yet, so there's no customer to sign. Sign the user only:
 
 1. Send `x-user-id` with a stable id for your provisioning service, since no user exists yet.
-2. Leave out `x-org-id`. It must name a customer that already exists, so sending the new customer's id returns `404 IDENTITY_ORG_NOT_FOUND`.
+2. Leave out `x-org-id`. On this endpoint it must name a customer that already exists, so sending the new customer's id returns `404 IDENTITY_ORG_NOT_FOUND`.
 3. Send `x-identity-hmac`, computed over an empty customer id and the user id: `hmac("\n" + userId)`.
 
 ```bash
@@ -86,7 +125,7 @@ curl -X POST https://api.fastn.dev/v1/orgs \
   -d '{ "name": "Northwind", "orgId": "northwind" }'
 ```
 
-### Errors
+### Errors from `POST /v1/orgs`
 
 | Response | Cause |
 | --- | --- |
