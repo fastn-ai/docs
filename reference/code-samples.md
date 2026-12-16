@@ -50,7 +50,7 @@ Complete projects you can clone and run, in [fastn-ai/docs/examples](https://git
 | Read and write a customer's CRM records | TypeScript, curl | [Read and write a customer's CRM records](../how-to/crm-records.md) |
 | Run a workflow for one customer and read the result | curl | [Run an integration for one customer](../how-to/run-for-a-customer.md) |
 | Send your product's events to a webhook trigger | Node.js | [Start an integration from your product's events](../how-to/events-from-your-product.md) |
-| Connect your AI agent to the widget MCP server | curl, JavaScript | [Connect your AI agent to the widget MCP server](../how-to/connect-your-agent.md) |
+| Connect your AI agent to the widget MCP server | curl | [Connect your AI agent to the widget MCP server](../how-to/connect-your-agent.md) |
 | Build an integration end to end with the SDK | TypeScript | [SDK: end to end](sdk/end-to-end.md) |
 | Manage customers | TypeScript | [SDK: customers](sdk/customers.md) |
 | Connect apps for a customer | TypeScript | [SDK: connecting apps](sdk/connecting-apps.md) |
