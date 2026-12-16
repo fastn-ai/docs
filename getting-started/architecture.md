@@ -67,12 +67,13 @@ See [Run an integration for a customer](../how-to/run-for-a-customer.md).
 
 ## Which MCP do I need?
 
-Fastn has two MCP addresses for two different jobs:
+Fastn has three MCP addresses, for three different jobs:
 
 | You want to | Use | Address |
 | --- | --- | --- |
 | Build and manage integrations from Claude, Cursor, or another AI tool | **Fastn MCP server** | `https://mcp.fastn.dev/fastn-workspace` |
 | Let your AI agent, or a customer's AI client, use a customer's connected apps | **Fastn Connect** (the MCP gateway) | `https://mcp.fastn.dev/<your-org>`, or a one-time [customer MCP URL](../embed/embedding/customer-mcp-url.md) |
+| Let your AI agent set up and manage a customer's integrations, as they would in the widget | **Widget MCP server** | `https://mcp.fastn.dev/fastn-workspace/widget`. See [Connect your AI agent](../how-to/connect-your-agent.md) |
 
 ## Isolation
 

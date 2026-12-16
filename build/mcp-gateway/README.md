@@ -24,7 +24,7 @@ Everything you build in Fastn (connectors, actions, workflows) can be used from 
 
 Not sure Fastn fits your use case? [Find out if Fastn fits your use case](../../getting-started/plan-your-integration.md) shows how to ask your AI agent through this server.
 
-Fastn has two MCP addresses, for two different jobs:
+Fastn has three MCP addresses. The diagram shows the first two in the table below:
 
 <figure><img src="../../.gitbook/assets/diagrams/mcp-server-and-gateway.svg" alt="Two MCP addresses. Your team, and your customers if you allow it, connect an AI tool to the Fastn MCP server to build and manage integrations. Your AI agent connects to the Fastn MCP gateway, Fastn Connect, to use each customer's apps as tools with their own sign-in."><figcaption><p>The MCP server builds integrations. The MCP gateway lets AI agents use them.</p></figcaption></figure>
 
@@ -32,6 +32,7 @@ Fastn has two MCP addresses, for two different jobs:
 | --- | --- | --- |
 | `https://mcp.fastn.dev/fastn-workspace` | **Fastn MCP server** (this page): build and manage integrations from a chat | Your team, from Claude, Cursor, or another AI tool. Your customers get their own one-time URL from the widget, if you allow it: see [Customer MCP URL](../../embed/embedding/customer-mcp-url.md) |
 | `https://mcp.fastn.dev/<your-org>` | **Fastn Connect** (the MCP gateway): AI agents use each customer's connected apps as tools | Your AI agents |
+| `https://mcp.fastn.dev/fastn-workspace/widget` | **Widget MCP server**: AI agents set up and manage a customer's integrations, as the customer would in the widget | Your AI agents. See [Connect your AI agent to the widget MCP server](../../how-to/connect-your-agent.md) |
 
 ### Open the connect dialog
 

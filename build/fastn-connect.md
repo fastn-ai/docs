@@ -125,7 +125,7 @@ Security is fundamental to UCL. Each customer's connections and credentials are 
 
 ## UCL and the Fastn MCP server
 
-Fastn has two MCP addresses. UCL (Fastn Connect, `https://mcp.fastn.dev/<your-org>`) is for your AI agents to act in your customers' apps. The [Fastn MCP server](mcp-gateway/README.md) (`https://mcp.fastn.dev/fastn-workspace`) is for your team to build and manage integrations from Claude, Cursor, or another AI tool. See [Which MCP do I need?](../getting-started/architecture.md#which-mcp-do-i-need)
+Fastn has three MCP addresses. UCL (Fastn Connect, `https://mcp.fastn.dev/<your-org>`) is for your AI agents to act in your customers' apps. The [Fastn MCP server](mcp-gateway/README.md) (`https://mcp.fastn.dev/fastn-workspace`) is for your team to build and manage integrations from Claude, Cursor, or another AI tool. The [widget MCP server](../how-to/connect-your-agent.md) (`https://mcp.fastn.dev/fastn-workspace/widget`) is for your AI agents to set up and manage a customer's integrations. See [Which MCP do I need?](../getting-started/architecture.md#which-mcp-do-i-need)
 
 ## How UCL works in real scenarios
 
