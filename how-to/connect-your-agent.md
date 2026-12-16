@@ -54,33 +54,39 @@ Before you connect your agent, ensure:
 2. Check the connection by asking the server for its tools. Replace `<your-customer-id>` with your id for the customer:
 
    ```bash
+   # x-user-id: optional
+   # x-identity-hmac: optional, recommended
    curl -X POST https://mcp.fastn.dev/fastn-workspace/widget \
      -H "Authorization: Bearer $FASTN_API_KEY" \
      -H "x-org-id: <your-customer-id>" \
+     -H "x-user-id: <user-id>" \
+     -H "x-identity-hmac: <identityHash(orgId, userId)>" \
      -H "Content-Type: application/json" \
      -H "Accept: application/json, text/event-stream" \
      -H "User-Agent: my-agent/1.0" \
      -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
    ```
 
+   Delete the lines for any optional header you don't use. To learn when to send each one, see [Optional headers](#optional-headers).
+
    With a Test key, also send `x-fastn-test-mode: true`.
 
    **You should see:** a list of 19 tools, including `listWidgets` and `openWidget`.
 
-3. In your agent's MCP client, add a Streamable HTTP server with the same URL, `Authorization` and `x-org-id` headers. Then ask your agent *Which integrations can I set up?*
+3. In your agent's MCP client, add a Streamable HTTP server with the same URL, the `Authorization` and `x-org-id` headers, and any optional headers you use. Then ask your agent *Which integrations can I set up?*
 
    Set `x-org-id` from your signed-in session, never from the model or the chat, and open a separate connection for each customer.
 
    **You should see:** the agent call `listWidgets` and answer with the integrations in your widget.
 
-## Optional: identify the user and sign requests
+## Optional headers
 
 | Header | When to send it |
 | --- | --- |
 | `x-user-id` | To say which person at the customer the agent is acting for. Use the same id you use for them in the widget, and open a separate connection for each person. |
 | `x-identity-hmac` | Recommended in production. It proves that your backend chose this customer and user. It's required if the key's identity verification is set to **Enforce**. |
 
-To turn on signing and compute the hash, see [Verify caller identity](../manage/identity-verification.md).
+To turn on signing and compute the hash with `identityHash`, see [Verify caller identity](../manage/identity-verification.md).
 
 ## Let customers connect their apps
 
