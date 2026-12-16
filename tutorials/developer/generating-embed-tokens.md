@@ -27,7 +27,7 @@ An embed token opens the widget for one of your customers. It lasts eight hours,
 Before you generate embed tokens, ensure:
 
 * You have an API key, and its identity secret if the key verifies caller identity. Creating a key under **Embed → API keys** needs the Owner or Admin role. See [Set up authentication](set-up-authentication.md).
-* Each customer is registered in Fastn, and you know which id to send for it. See [Find a customer's id](finding-your-org-identifier.md).
+* You know which id to send for each customer. See [Find a customer's id](finding-your-org-identifier.md). The customer doesn't have to be registered yet: step 2 shows how to register it on its first request.
 * Your backend can make an HTTP request with a secret key. Tokens are never minted in the browser.
 
 ## Generate a token for each page load
@@ -169,6 +169,8 @@ Before you generate embed tokens, ensure:
    {% endtabs %}
 
    With a key that doesn't verify caller identity, leave out `x-user-id` and `x-identity-hmac`, and send the user in the body instead: `{ "userId": "<user id>" }`.
+
+   **To register new customers automatically,** replace the empty body with `{ "createIfMissing": true, "customerName": "<customer name>" }`. Fastn registers the customer on its first request and mints the token. Without it, a customer who isn't registered gets a `404`. See [Register customers](../../embed/embedding/integration-flow.md).
 
    **You should see:** a `200` response with the token in `data.token`, starting `emb_`. If you get a `401` or `404`, see [Troubleshooting](troubleshooting.md).
 
