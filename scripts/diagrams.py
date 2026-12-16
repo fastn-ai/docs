@@ -145,7 +145,26 @@ svg(
     "Connect, to use each customer's apps as tools with that customer's own sign-in.", body,
 )
 
-# 4. How an API change gets fixed
+# 4. The widget MCP server: your agent sets up one customer's integrations
+body = box(20, 40, 140, 56, "cust", "Your customer", "In your product")
+body += text(189, 54, "asks") + arrow(160, 68, 217, 68)
+body += box(220, 40, 140, 56, "team", "Your AI agent", "On your backend")
+body += text(409, 54, "signed ids") + arrow(360, 68, 457, 68)
+body += box(460, 40, 200, 56, "fastn", "Widget MCP server", "One URL, every customer")
+body += arrow(90, 96, 90, 173) + text(134, 135, "signs in")
+body += arrow(560, 96, 560, 173) + text(604, 135, "manages")
+body += box(20, 176, 340, 56, "cust", "Connects their app", "In the card or link your agent shows")
+body += text(409, 190, "connection") + arrow(360, 204, 457, 204)
+body += box(460, 176, 200, 56, "cust", "This customer's setup", "Integrations, settings, runs")
+svg(
+    "widget-mcp-server.svg", 272, "How an AI agent uses the widget MCP server",
+    "A customer asks your AI agent for an integration. Your agent calls the widget MCP server with signed customer "
+    "and user ids, and the server manages that one customer's integrations, settings and runs. To connect an app, "
+    "the customer signs in through a card or link that your agent shows, and the connection joins their setup.",
+    body,
+)
+
+# 5. How an API change gets fixed
 body = ""
 xs = [20, 185, 350, 515]
 items = [("fastn", "App changes API", "Vendor update"), ("fastn", "Maintainer agent", "Proposes a patch"),
