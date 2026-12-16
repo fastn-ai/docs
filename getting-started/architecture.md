@@ -67,7 +67,7 @@ See [Run an integration for a customer](../how-to/run-for-a-customer.md).
 
 ## Which MCP do I need?
 
-Fastn has three MCP addresses, for three different jobs:
+Choose the MCP address by what you want to do:
 
 | You want to | Use | Address |
 | --- | --- | --- |
