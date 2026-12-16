@@ -24,13 +24,7 @@ Everything you build in Fastn (connectors, actions, workflows) can be used from 
 
 Not sure Fastn fits your use case? [Find out if Fastn fits your use case](../../getting-started/plan-your-integration.md) shows how to ask your AI agent through this server.
 
-Fastn has three MCP addresses, for three different jobs. This diagram shows the first two in the table below, the Fastn MCP server and Fastn Connect:
-
-<figure><img src="../../.gitbook/assets/diagrams/mcp-server-and-gateway.svg" alt="Two MCP addresses. Your team, and your customers if you allow it, connect an AI tool to the Fastn MCP server to build and manage integrations. Your AI agent connects to the Fastn MCP gateway, Fastn Connect, to use each customer's apps as tools with their own sign-in."><figcaption><p>The MCP server builds integrations. The MCP gateway lets AI agents use them.</p></figcaption></figure>
-
-The third, the widget MCP server, lets your own AI agent set up and manage integrations for each customer:
-
-<figure><img src="../../.gitbook/assets/diagrams/widget-mcp-server.svg" alt="A customer asks your AI agent for an integration. Your agent calls the widget MCP server with signed customer and user ids, and the server manages that one customer's integrations, settings and runs. To connect an app, the customer signs in through a card or link that your agent shows."><figcaption><p>Your agent manages one customer's setup at a time. The customer connects their own apps.</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/diagrams/mcp-server-and-gateway.svg" alt="Your team, and your customers if you allow it, connect an AI tool to the Fastn MCP server to build and manage integrations. Your AI agent connects to the Fastn MCP gateway, Fastn Connect, to use each customer's apps as tools with their own sign-in."><figcaption><p>The MCP server builds integrations. The MCP gateway lets AI agents use them.</p></figcaption></figure>
 
 | Address | What it is for | Who connects |
 | --- | --- | --- |
