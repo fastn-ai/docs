@@ -34,6 +34,7 @@
   * [Connect Fastn to Cursor and access data from Notion](how-to/notion-from-cursor.md)
   * [Create a Google Doc and share it to Slack](how-to/google-doc-to-slack.md)
   * [Connect Fastn for task assignment in Jira](how-to/assign-jira-issues.md)
+  * [Style your widget with your AI tool](how-to/style-your-widget.md)
 
 ## Build
 

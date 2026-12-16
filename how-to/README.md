@@ -27,6 +27,7 @@ Each guide solves one task from start to finish, with code you can copy. They as
 | [Connect Fastn to Cursor and access data from Notion](notion-from-cursor.md) | Cursor's agent finds and summarizes your Notion meeting notes |
 | [Create a Google Doc and share it to Slack](google-doc-to-slack.md) | Your AI tool creates a doc and posts its link in a Slack channel |
 | [Connect Fastn for task assignment in Jira](assign-jira-issues.md) | Your AI tool assigns Jira issues from a plain-language request |
+| [Style your widget with your AI tool](style-your-widget.md) | Your widget matches your brand, from a plain-language request |
 
 More task guides:
 
