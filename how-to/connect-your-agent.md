@@ -49,11 +49,11 @@ Before you connect your agent, ensure:
    This key has full access to your Fastn account. Keep it on your backend, and never give it to the model.
    {% endhint %}
 
-2. Test the connection.
+2. Connect your agent.
+
+   In your agent's MCP client, add the server with this URL and these headers. As a curl request, it looks like this:
 
    ```bash
-   # x-user-id: optional
-   # x-identity-hmac: optional, recommended
    curl -X POST https://mcp.fastn.dev/fastn-workspace/widget \
      -H "Authorization: Bearer <your-api-key>" \
      -H "x-org-id: <your-customer-id>" \
@@ -65,15 +65,7 @@ Before you connect your agent, ensure:
      -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
    ```
 
-   Delete any [optional header](#optional-headers) you don't use.
-
-   **You should see:** a list of 19 tools.
-
-3. Add the server to your agent.
-
-   In your agent's MCP client, add the same URL and headers. Use a separate connection for each customer, and set `x-org-id` from your signed-in session, not from the chat.
-
-   **You should see:** the same 19 tools in your agent.
+   `x-user-id` and `x-identity-hmac` are optional, but `x-identity-hmac` is recommended. See [Optional headers](#optional-headers).
 
 ## Optional headers
 
@@ -97,7 +89,7 @@ Your agent can't sign in to an app for a customer. The person does that themselv
 
 ## What your agent can do
 
-The agent gets 19 tools. They all act on the one customer named in the headers.
+The agent gets 19 tools. They all act on the one customer named in `x-org-id`. Use a separate connection for each customer, and set `x-org-id` from your signed-in session, not from the chat.
 
 | To | Tools |
 | --- | --- |
