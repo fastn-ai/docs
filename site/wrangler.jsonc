@@ -1,8 +1,8 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "fastn-docs",
-	// The company Cloudflare account (the one holding the fastn.dev zone). Fill in before deploying.
-	"account_id": "COMPANY_ACCOUNT_ID",
+	// The "fastn test" Cloudflare account (holds the fastn-test.dev zone).
+	"account_id": "e6763b1f9468f0727ba67dce100ce54c",
 	"main": "worker/index.ts",
 	"compatibility_date": "2026-11-01",
 	"assets": {
@@ -16,7 +16,11 @@
 	// Daily Ask AI neuron total and per-visitor counts, in one Durable Object (see worker/index.ts).
 	"durable_objects": { "bindings": [{ "name": "ASK_BUDGET", "class_name": "AskBudget" }] },
 	"migrations": [{ "tag": "v1", "new_sqlite_classes": ["AskBudget"] }],
-	// Test address. fastn.dev is on Cloudflare, so the deploy creates the DNS record and certificate.
-	"routes": [{ "pattern": "docs-test.fastn.dev", "custom_domain": true }],
+	// Test address. fastn.ai's DNS is in AWS, so docs-dev.fastn.ai reaches this account as a
+	// Cloudflare for SaaS custom hostname on fastn-test.dev (CNAME to docs-origin.fastn-test.dev).
+	// Only this hostname is routed here: a */* route would take over the other services on fastn-test.dev.
+	"routes": [{ "pattern": "docs-dev.fastn.ai/*", "zone_name": "fastn-test.dev" }],
+	"workers_dev": false,
+	"preview_urls": false,
 	"observability": { "enabled": true }
 }

@@ -1,0 +1,3 @@
+# The test copy must not compete with docs.fastn.ai in search results.
+https://docs-dev.fastn.ai/*
+  X-Robots-Tag: noindex
