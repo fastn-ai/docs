@@ -17,7 +17,7 @@
 	"durable_objects": { "bindings": [{ "name": "ASK_BUDGET", "class_name": "AskBudget" }] },
 	"migrations": [{ "tag": "v1", "new_sqlite_classes": ["AskBudget"] }],
 	// Test address. fastn.ai's DNS is in AWS, so docs-dev.fastn.ai reaches this account as a
-	// Cloudflare for SaaS custom hostname on fastn-test.dev (CNAME to docs-origin.fastn-test.dev).
+	// Cloudflare for SaaS custom hostname on fastn-test.dev (CNAME to docs.fastn-test.dev).
 	// Only this hostname is routed here: a */* route would take over the other services on fastn-test.dev.
 	"routes": [{ "pattern": "docs-dev.fastn.ai/*", "zone_name": "fastn-test.dev" }],
 	"workers_dev": false,

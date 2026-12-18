@@ -14,9 +14,9 @@ export default defineConfig({
 	integrations: [
 		starlight({
 			title: 'Fastn',
+			favicon: '/favicon.png',
 			description: 'Fastn is an embedded integration platform for B2B SaaS.',
-			// docs.fastn.ai shows no "On this page" column.
-			tableOfContents: false,
+			tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 3 },
 			expressiveCode: {
 				themes: ['github-dark-default'],
 				// GitBook code blocks have no editor or terminal frame.
