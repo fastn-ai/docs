@@ -5,10 +5,12 @@ import Default from '@astrojs/starlight/components/MarkdownContent.astro';
 // as a visible caption: <figure><img><figcaption>. The title value is already
 // HTML-escaped by the Markdown renderer, so it is safe to reuse as text.
 const html = await Astro.slots.render('default');
-const withFigures = html
+const content = html
 	.replace(/<img\b([^>]*?)\stitle="([^"]*)"([^>]*)>/g, (_, before, title, after) =>
 		`<figure><img${before}${after}><figcaption>${title}</figcaption></figure>`)
-	.replace(/<p>\s*(<figure>[\s\S]*?<\/figure>)\s*<\/p>/g, '$1');
+	.replace(/<p>\s*(<figure>[\s\S]*?<\/figure>)\s*<\/p>/g, '$1')
+	// Wide tables scroll inside this box, not the whole page.
+	.replace(/<table\b[\s\S]*?<\/table>/g, '<div class="gb-table">$&</div>');
 ---
 
-<Default {...Astro.props}><Fragment set:html={withFigures} /></Default>
+<Default {...Astro.props}><Fragment set:html={content} /></Default>

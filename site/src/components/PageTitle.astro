@@ -1,12 +1,13 @@
 ---
 // GitBook-style page head: breadcrumb with a Copy menu on the right, the title, then
 // the page description as a muted lead line.
-import { trail, withCurrent, type Entry } from '../lib/nav';
+import { heading, trail, withCurrent, type Entry } from '../lib/nav';
 
 // Starlight's skip link and "Overview" anchor point at this id.
 const PAGE_TITLE_ID = '_top';
 const { entry, sidebar, id } = Astro.locals.starlightRoute;
-const crumbs = trail(withCurrent(sidebar as Entry[], id));
+const nav = withCurrent(sidebar as Entry[], id);
+const crumbs = trail(nav);
 const { title, description, hideDescription } = entry.data as { title: string; description?: string; hideDescription?: boolean };
 // Every page also exists as Markdown at the same URL plus .md (see scripts/postbuild.mjs).
 const path = id === '' || id === 'index' ? '/index' : `/${id}`;
@@ -53,7 +54,7 @@ const icon = {
 			</div>
 		</div>
 	</div>
-	<h1 id={PAGE_TITLE_ID}>{title}</h1>
+	<h1 id={PAGE_TITLE_ID}>{heading(nav) ?? title}</h1>
 	{description && !hideDescription && <p class="gb-lead">{description}</p>}
 </div>
 

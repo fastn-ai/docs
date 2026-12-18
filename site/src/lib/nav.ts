@@ -48,6 +48,18 @@ export function hasCurrent(entry: Entry): boolean {
 	return entry.type === 'link' ? entry.isCurrent : entry.entries.some(hasCurrent);
 }
 
+/** The current page's heading, as on docs.fastn.ai: its sidebar name, or its group's for an Overview. */
+export function heading(entries: Entry[], group?: Group): string | undefined {
+	for (const e of entries) {
+		if (e.type === 'group') {
+			const found = heading(e.entries, e);
+			if (found) return found;
+		} else if (e.isCurrent) {
+			return e.label === OVERVIEW && group ? group.label : e.label;
+		}
+	}
+}
+
 /** The groups above the current page, outermost first, for the breadcrumb. */
 export function trail(entries: Entry[]): { label: string; href?: string }[] {
 	const walk = (list: Entry[], path: Group[]): Group[] | null => {

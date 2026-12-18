@@ -97,7 +97,7 @@ body {
 	line-height: 1.625rem;
 	color: var(--sl-color-white);
 }
-.sl-markdown-content :is(p, ul, ol, blockquote, table, figure, pre, .expressive-code, .starlight-aside, .gb-cards, .gb-tabs, .gb-stepper):not(:where(.not-content *)) {
+.sl-markdown-content :is(p, ul, ol, blockquote, .gb-table, figure, pre, .expressive-code, .starlight-aside, .gb-cards, .gb-tabs, .gb-stepper):not(:where(.not-content *)) {
 	margin-top: 1.25rem;
 }
 /* GitBook's scale: pages use ### for sections, shown at 24px. */
@@ -149,6 +149,16 @@ body {
 .sl-markdown-content a:not(:where(.not-content *)):hover {
 	text-decoration-color: currentColor;
 }
+/* Links to other sites get GitBook's small arrow. */
+.sl-markdown-content a:is([href^='http://'], [href^='https://']):not([href^='https://docs.fastn.ai'], .gb-cards-item, .gb-card a, :has(img), :where(.not-content *))::after {
+	content: '';
+	display: inline-block;
+	width: 0.75em;
+	height: 0.75em;
+	margin-inline-start: 0.125em;
+	background: currentColor;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 384 512'%3E%3Cpath d='M360 64c13.3 0 24 10.7 24 24l0 240c0 13.3-10.7 24-24 24s-24-10.7-24-24l0-182.1-295 295c-9.4 9.4-24.6 9.4-33.9 0S-2.3 416.4 7 407l295-295-182.1 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l240 0z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
 .sl-markdown-content :is(ul, ol) {
 	padding-inline-start: 1.75rem;
 }
@@ -169,10 +179,18 @@ body {
 	font-size: 0.875rem;
 	line-height: 1.25rem;
 }
+/* Three or more columns need room: narrow screens scroll the table sideways. */
+.gb-table {
+	overflow-x: auto;
+}
+.gb-table table:has(tr > :nth-child(3)) {
+	min-width: 44rem;
+}
 /* Tables: a rounded header bar, then rows split by hairlines, equal columns. */
 .sl-markdown-content table:not(:where(.not-content *)) {
 	display: table;
 	width: 100%;
+	margin: 0;
 	table-layout: fixed;
 	border-collapse: separate;
 	border-spacing: 0;
@@ -255,7 +273,9 @@ body {
 	font-size: 16px;
 }
 .starlight-aside .starlight-aside__content {
+	min-width: 0;
 	margin-top: 0 !important;
+	overflow-wrap: anywhere;
 }
 .starlight-aside__content > :first-child {
 	margin-top: 0;
