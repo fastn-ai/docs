@@ -16,7 +16,7 @@ export default defineConfig({
 			title: 'Fastn',
 			favicon: '/favicon.png',
 			description: 'Fastn is an embedded integration platform for B2B SaaS.',
-			tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 3 },
+			tableOfContents: false,
 			expressiveCode: {
 				themes: ['github-dark-default'],
 				// GitBook code blocks have no editor or terminal frame.

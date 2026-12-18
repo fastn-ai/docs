@@ -42,7 +42,8 @@
 	--sl-nav-pad-y: 0.75rem;
 	--sl-sidebar-width: 21.25rem;
 	--sl-sidebar-pad-x: 1.25rem;
-	--sl-content-width: 48rem;
+	/* No right column, so the page fills the width beside the sidebar. */
+	--sl-content-width: 100rem;
 	--sl-content-pad-x: 1.75rem;
 	--sl-text-body: 1rem;
 	--sl-line-height: 1.625;
