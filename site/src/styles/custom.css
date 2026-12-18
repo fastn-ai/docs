@@ -40,10 +40,11 @@
 	--sl-nav-height: 4rem;
 	--sl-nav-pad-x: 2rem;
 	--sl-nav-pad-y: 0.75rem;
-	--sl-sidebar-width: 21.25rem;
+	/* As on docs.fastn.ai: on wide screens the whole layout is centred in a 90rem frame. */
+	--gb-gutter: max(0px, (100vw - 90rem) / 2);
+	--sl-sidebar-width: calc(21.25rem + var(--gb-gutter));
 	--sl-sidebar-pad-x: 1.25rem;
-	/* No right column, so the page fills the width beside the sidebar. */
-	--sl-content-width: 100rem;
+	--sl-content-width: 48rem;
 	--sl-content-pad-x: 1.75rem;
 	--sl-text-body: 1rem;
 	--sl-line-height: 1.625;
@@ -59,6 +60,7 @@ body {
 .page > .header {
 	backdrop-filter: blur(16px);
 	border-bottom: 1px solid var(--sl-color-hairline-shade);
+	padding-inline-start: calc(var(--sl-nav-pad-x) + var(--gb-gutter));
 }
 
 /* Sidebar: no pane border; the rule is drawn by the nav list itself. */
@@ -70,7 +72,7 @@ body {
 	}
 	.sidebar-content {
 		padding-top: 2rem;
-		padding-inline-end: 1.75rem;
+		padding-inline: calc(var(--sl-sidebar-pad-x) + var(--gb-gutter)) 1.75rem;
 	}
 }
 
