@@ -40,6 +40,8 @@ To connect your agent (API key, headers and code), see [Connect your AI agent to
 
 ## Turn on tools for your agent
 
+The tools act on a customer's connections (their signed-in accounts), installations (their setup of each integration) and configuration (the settings each installation runs with). See [Core concepts](../getting-started/concepts.md#the-building-blocks) for what each one is.
+
 By default, your agent can see the customer's integrations, setups and connected accounts, and show the customer the widget to connect an app, set up an integration and change its settings. Everything else is off until you turn it on.
 
 1. Open the tab.
