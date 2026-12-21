@@ -89,7 +89,7 @@ Your agent can't sign in to an app for a customer. The person does that themselv
 
 ## What your agent can do
 
-The agent gets 19 tools. They all act on the one customer named in `x-org-id`. Use a separate connection for each customer, and set `x-org-id` from your signed-in session, not from the chat.
+The server has 19 tools. Some are off until you turn them on: see [Widget MCP server](../build/widget-mcp-server.md#turn-on-tools-for-your-agent). They all act on the one customer named in `x-org-id`. Use a separate connection for each customer, and set `x-org-id` from your signed-in session, not from the chat.
 
 | To | Tools |
 | --- | --- |

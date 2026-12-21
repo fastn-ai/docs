@@ -50,3 +50,24 @@ Test from your AI tool or from your widget, not from the workflow editor.
 * **From the widget:** connect a test account in your widget and let the integration run, the way your customers use it.
 
 Each run then shows under the workflow's **Executions**.
+
+### Let your product's AI agent manage integrations
+
+The Fastn MCP server is for you and your team. If your product has its own AI agent, you can also let it set up and manage integrations for your customers, through the widget MCP server. Your customers then ask your agent to connect an app, turn on an integration or check a run, instead of opening the widget.
+
+**Before you start**, you need:
+
+* The **Developer** role or above in Fastn to choose the tools, and **Owner** or **Admin** to create the API key your agent uses.
+* At least one integration in your widget.
+
+1. Choose the tools your agent gets.
+
+   Go to **Embed → MCP server → Your customers' widget**, turn on the tools your agent needs under **Agent tools**, and click **Save**. See [Widget MCP server](widget-mcp-server.md#turn-on-tools-for-your-agent).
+
+   **You should see:** each group shows how many of its tools are on, for example **2 of 2**.
+
+2. Connect your agent.
+
+   Create an API key and send it, with the customer's id, on every request to `https://mcp.fastn.dev/fastn-workspace/widget`. See [Connect your AI agent to the widget MCP server](../how-to/connect-your-agent.md).
+
+   **You should see:** your agent lists its tools, and they act on that one customer only.
