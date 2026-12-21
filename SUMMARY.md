@@ -57,6 +57,7 @@
     * [Cline](build/mcp-gateway/cline.md)
     * [Lovable](build/mcp-gateway/lovable.md)
     * [Bolt](build/mcp-gateway/bolt.md)
+  * [Widget MCP server](build/widget-mcp-server.md)
   * [About Unified Context Layer (Fastn Connect)](build/fastn-connect.md)
   * [Fastn for AI agents](reference/ai-agents.md)
 * [Ways to connect your product](manage/saas-connectors.md)
