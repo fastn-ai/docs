@@ -196,7 +196,7 @@ Yes. Combine the action selection on the connector with a narrow API key: pick t
 
 <summary>Where does `fastn.db` data live?</summary>
 
-In Fastn's shared managed Postgres by default, in a schema isolated to your workspace. You can point it at a Postgres you operate instead, under [Settings → Database](../manage/database.md). Rows are never copied between the two, so switching changes where new reads and writes go and nothing else.
+In the Starter database by default: Postgres hosted by fastn, in a schema isolated to your workspace. Under [Settings → Database](../manage/database.md) you can move it to a Neon database fastn sets up in your own Neon account, or to a Postgres you operate. Rows are never copied between databases, so switching changes where new reads and writes go and nothing else.
 
 </details>
 

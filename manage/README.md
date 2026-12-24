@@ -32,7 +32,7 @@ The table follows the Settings menu order: People, General, Billing, Roles, Audi
 | [Environments and GitHub](environments.md) | Deployment stages and review gates.                         |
 | [Secrets](secrets.md)                   | Encrypted values read at runtime.                              |
 | [Configs](configs.md)                   | Per-environment values read at runtime.                        |
-| [Database](database.md)                 | Which Postgres your workflows read and write through.          |
+| [Database](database.md)                 | Where `fastn.db` reads and writes: Starter, Neon or your own.  |
 | [Workflow tags](workflow-tags.md)       | The labels and categories workflows are filtered and grouped by. |
 | [Trash](trash.md)                       | Deleted connectors, actions and workflows.                     |
 
@@ -49,7 +49,7 @@ The Settings menu itself changes by role, so the first answer to "why can't I se
 | Page                     | Who reaches it                                                        |
 | ------------------------ | ----------------------------------------------------------------------- |
 | People, General, Billing, Roles, Audit log | Owner and Admin. Billing also shows for the Billing role, and Audit log for the Auditor role. Absent from a Developer's menu. The audit log is also enforced by role at the API layer on `/v1/audit-log`. |
-| Environments, Secrets, Configs, Database, Trash | Owner, Admin and Developer.                    |
+| Environments, Secrets, Configs, Database, Trash | Owner, Admin, Maintainer and Developer.        |
 | Workflow tags            | Developer or above.                                                    |
 | API keys, MCP server     | Not in Settings: both are under **Embed**. See [API keys](api-keys.md) and [Fastn MCP server](../build/mcp-gateway/README.md). |
 | Everything else          | Per the permission matrix in [Roles](roles.md).                        |
