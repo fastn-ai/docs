@@ -23,7 +23,7 @@ For your team: the people who set up and run Fastn for your product.
 
 [**Manage customers**](saas-admin/managing-customers.md) - Create customers, scope API calls, customize quota limits, and monitor activity.
 
-[**Set up roles and permissions**](saas-admin/roles-and-permissions-setup.md) - Assign built-in roles (Owner, Admin, Developer, Operator, Viewer, End User), create custom roles, and manage access.
+[**Set up roles and permissions**](saas-admin/roles-and-permissions-setup.md) - Assign built-in roles, create custom roles, and manage access.
 
 ### Tutorials for developers
 

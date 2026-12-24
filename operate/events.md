@@ -40,7 +40,7 @@ The **Auto refresh** toggle top-right is **off** by default. Turn it on to keep 
 
 ### Replay
 
-Owners, admins, developers and operators see **Replay** on each row, which re-delivers the same payload to the same workflow. It is disabled while the event is still pending. Use it after fixing a workflow that failed on an event you cannot ask the sender to resend.
+Owners, admins, maintainers, developers and operators see **Replay** on each row, which re-delivers the same payload to the same workflow. It is disabled while the event is still pending. Use it after fixing a workflow that failed on an event you cannot ask the sender to resend.
 
 {% hint style="warning" %}
 Replay re-runs the workflow for real. If the workflow writes to an external app, and it has no deduplication key, replaying can create duplicates. Set a [deduplication key](../build/triggers/README.md) on the webhook trigger before you need it.

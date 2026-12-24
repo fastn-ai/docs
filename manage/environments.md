@@ -29,7 +29,7 @@ layout:
 | **Name**            | Display name.                                                            |
 | **Slug**            | Used in the `x-fastn-env` header and in trigger routes.                  |
 | **Type**            | A badge reading `Default` (your default environment) or `Custom` (a named environment you created). |
-| **Requires review** | A toggle per environment, off by default. Switched on, promoting to it opens a pull request instead of deploying. |
+| **Requires review** | A toggle per environment, off by default. Switched on, promoting to it opens a pull request instead of deploying. Only a **Maintainer**, **Admin** or **Owner** can switch it. |
 
 An environment that cannot be deleted shows **Protected** in place of the delete button. Live is one of them: it cannot be deleted. Other environments have a delete button at the end of their row.
 
@@ -41,6 +41,19 @@ An environment that cannot be deleted shows **Protected** in place of the delete
 | **Slug \*** | What goes in `x-fastn-env` and in trigger routes. The form notes that `test` and `live` are built in, so those two are taken. |
 
 A named environment runs whatever version is deployed to it. If nothing has been deployed there, there is no code for a trigger pointed at it to run: deploy before you point traffic at a new stage.
+
+### Guardrails
+
+The **Guardrails** card sets rules for your Live environment and for data across environments:
+
+| Guardrail | What it does |
+| --------- | ------------ |
+| **Live uses only Live secrets** | A Live run never reads a secret saved for all environments. |
+| **Standard runs kept for Live** and **Instant runs kept for Live** | Keeps part of your concurrent runs for Live. Other environments share the rest, and Live can still use all of them. |
+| **Separate data per environment** | Keeps workflow state and files apart per environment. Live keeps its existing data, and the others start empty. |
+| **Customers see only deployed widgets** | Customers whose widget token comes from a Live key see a widget only after it is deployed to Live, so new widgets and edits stay in Test until someone deploys them. |
+
+Only a **Maintainer**, **Admin** or **Owner** can change them. Anyone else sees the controls greyed out, with the note *Only Maintainers, Admins and Owners can change these.* See [Who can change Live](roles.md#who-can-change-live).
 
 ### The special value `test`
 

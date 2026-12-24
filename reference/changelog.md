@@ -10,6 +10,28 @@ Changes that affect how you build, embed or run integrations, newest first. Date
 
 None open. When there is one, it is listed here with the date it was found, its workaround and its status, and moved into the release that fixes it.
 
+## v1.19.0 (22 December 2026)
+
+**Roles**
+
+* New roles: Maintainer, Billing, Auditor and Embed. See [Roles](../manage/roles.md).
+* Changes to Live need a Maintainer, Admin or Owner: deploying and promoting workflows and widgets to Live, Live triggers, and Live API keys. A Developer builds and deploys to non-Live environments. See [Who can change Live](../manage/roles.md#who-can-change-live).
+* Operator no longer creates connectors, edits widgets or builds with the agent. It runs and operates what is already built.
+* The Embed role adds customers and makes Test API keys for embedding, and builds nothing. See [The Embed role](../manage/roles.md#the-embed-role).
+
+**API keys**
+
+* Owner, Admin, Maintainer, Developer and Embed can create API keys, and a key gets only what its creator's role holds. See [API keys](../manage/api-keys.md).
+* The **Embed backend** key preset grants only what a backend needs to embed the widget. See [Connect your agent](../how-to/connect-your-agent.md).
+
+**Environments**
+
+* Only a Maintainer, Admin or Owner can change an environment's guardrails or Requires review. See [Guardrails](../manage/environments.md#guardrails).
+
+**Database**
+
+* Settings → Database offers three options: the Starter database hosted by fastn, a free Neon database that fastn sets up in your own Neon account, and your own Postgres. Setting up Neon never moves your workflows until you press Switch. See [Database](../manage/database.md).
+
 ## v1.13.0 (10 November 2026)
 
 **Embed**

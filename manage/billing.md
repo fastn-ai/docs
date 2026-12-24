@@ -16,7 +16,7 @@ layout:
 
 # Billing and limits
 
-**Settings → Billing** ([open in app](https://app.fastn.dev/settings/billing)). Billing is in the Settings menu for **Owners and Admins**, and only they see the plan, credits, payment and invoices, or can press any of its buttons. See [Who sees what](#who-sees-what) for the other roles.
+**Settings → Billing** ([open in app](https://app.fastn.dev/settings/billing)). Billing is in the Settings menu for **Owners**, **Admins** and the **Billing** role, and only they see the plan, credits, payment and invoices, or can press any of its buttons. See [Who sees what](#who-sees-what) for the other roles.
 
 ## Plans
 
@@ -112,8 +112,8 @@ A limit is checked when new work starts, and going over it **stops that new work
 
 | Role | What Billing shows them |
 | --- | --- |
-| **Owner, Admin** | Everything on this page, with working buttons. Billing is in their Settings menu. |
-| **Developer** | Not in their menu. Opened directly, the page shows no plan, no credits and no limits; the Limits card reads *Limits appear here once the quotas API is reachable.* |
+| **Owner, Admin, Billing** | Everything on this page, with working buttons. Billing is in their Settings menu. |
+| **Maintainer, Developer** | Not in their menu. Opened directly, the page shows no plan, no credits and no limits; the Limits card reads *Limits appear here once the quotas API is reachable.* |
 | **Operator, Viewer** | Not in their menu. Opened directly, they get a simpler **Your Allocation** view instead of this page. |
 
 ## Related

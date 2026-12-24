@@ -28,7 +28,7 @@ A connection is what lets a connector call an app as a specific account. Connect
 
 ### Before you start
 
-* **Who this is for:** an Owner, Admin, Developer or Operator. Viewers cannot connect.
+* **Who this is for:** an Owner, Admin, Maintainer, Developer or Operator. Viewers cannot connect.
 * **The connector** for the app, in the [catalog](the-catalogue.md) or [created by you](creating-a-connector.md).
 * **Access to the app's account:** a sign-in that can approve access for OAuth, or the API key or other credential the auth method asks for.
 

@@ -117,7 +117,7 @@ Agent usage draws on the AI credits shown in the top bar (visible to Owners and 
 {% endhint %}
 
 {% hint style="warning" %}
-Building with the Fastn agent needs the **Operator** role or above, and the Fastn agent switched on for your organization; below that, the **Build with fastn agent** menu items and Home's prompt are not shown. Building with it needs a paid plan (Scale or Enterprise), unless Fastn has turned building on for your organization. On Launch the agent still answers questions, and you build from your own AI tool through the [Fastn MCP server](../mcp-gateway/README.md), which uses no AI credits. Access is by role, not by an individual permission, so a role below Operator cannot be granted it one permission at a time.
+Building with the Fastn agent needs a role that can create workflows (**Owner**, **Admin**, **Maintainer** or **Developer**), and the Fastn agent switched on for your organization; for anyone else, the **Build with fastn agent** menu items are not shown. Building with it needs a paid plan (Scale or Enterprise), unless Fastn has turned building on for your organization. On Launch the agent still answers questions, and you build from your own AI tool through the [Fastn MCP server](../mcp-gateway/README.md), which uses no AI credits. Using the assistant needs the **use** permission on AI assistant, which Viewer, Billing, Auditor and Embed don't hold. An Operator holds it, so it can ask the agent questions, but can't build.
 {% endhint %}
 
 ### In this section

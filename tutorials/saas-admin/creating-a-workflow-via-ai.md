@@ -20,7 +20,7 @@ The **Fastn agent** is Fastn's own builder. You describe the workflow, what data
 
 ### Before you start
 
-* The **Operator** role or above.
+* The **Owner**, **Admin**, **Maintainer** or **Developer** role. An Operator can use the assistant but can't build.
 * A paid plan (Scale or Enterprise), unless Fastn has turned building on for your organization. On Launch you can still ask the agent questions, and you can build from your own AI tool through the [Fastn MCP server](../../build/mcp-gateway/README.md). See [Build with fastn agent](../../build/agent/README.md).
 * The [Quickstart: your first integration](../../getting-started/quickstart.md), so you know what workflows and triggers are.
 

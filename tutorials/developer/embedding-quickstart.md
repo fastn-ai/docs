@@ -33,7 +33,7 @@ The finished code is in the [embed-node](https://github.com/fastn-ai/docs/tree/m
 
 ### Before you start
 
-* **A Fastn account with the Owner or Admin role.** You need it to create an API key. Sign up at [app.fastn.dev](https://app.fastn.dev/?signup=1).
+* **A Fastn account with the Owner or Admin role.** You need it to create an API key and a test customer. Sign up at [app.fastn.dev](https://app.fastn.dev/?signup=1).
 * **A backend that can keep a secret,** such as a Node.js 18+ server with Express. The code below uses Express.
 * **An account in one app,** such as Slack or HubSpot, to connect in the last step.
 

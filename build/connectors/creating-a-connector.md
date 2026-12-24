@@ -28,7 +28,7 @@ For a step-by-step walkthrough, see [Configure a connector](../../tutorials/saas
 
 ### Before you start
 
-* **Who this is for:** an Owner, Admin, Developer or Operator. Viewers cannot create connectors.
+* **Who this is for:** an Owner, Admin, Maintainer or Developer. Operators and Viewers cannot create connectors.
 * **The app's API details:** its base URL, how it authenticates, and for OAuth, a client ID and secret from an OAuth app you registered with the vendor.
 * **Check the [catalog](the-catalogue.md) first.** If Fastn already has the app, connect to it instead.
 

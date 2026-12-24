@@ -18,6 +18,8 @@ layout:
 
 **Embed → API keys** · `/api-keys`
 
+**Owner**, **Admin**, **Maintainer**, **Developer** and **Embed** members can create keys. An Embed member sees only the keys it made.
+
 | Column        | Notes                                              |
 | ------------- | ---------------------------------------------------- |
 | **Name**      | What you called it.                                |
@@ -64,15 +66,23 @@ The dialog runs in three sections: **Identity**, **Access** and **Limits**.
 
 A live key is pinned to its environment: it runs what is deployed there, can also run the latest published version by sending `x-fastn-env: test`, and is refused (403) for any other environment. To run a workflow from your code, use a key for the environment it is deployed to.
 
+##### Who can make a Live key
+
+A Live key pinned to your Live environment acts on Live, so making one, or rotating one, needs **deploy prod** on Workflows: a **Maintainer**, **Admin** or **Owner**. A **Developer** makes Test keys, and Live keys for other environments such as staging. An **Embed** member makes Test keys only. When you can't make a Live key, the form says *A Maintainer, Admin or Owner makes Live keys.* See [Who can change Live](roles.md#who-can-change-live).
+
 {% hint style="danger" %}
 Neither mode is a sandbox. A Test key reaches the same live connections as a Live key and causes the same real writes in your customers' systems. It is a separate credential, not a safe one. To test without touching real systems, run the workflow with **Fully Mock** in the editor instead.
 {% endhint %}
 
 #### Access
 
-**Permissions \*** takes one preset. Under **Roles**: **Admin** (offered only to callers who can grant full access, that is an owner, admin or platform admin), **Developer**, **Operator**, **Viewer** (the default) and **End User**. Under **Key presets**: **Embed backend** (for your server: mints embed tokens and registers customers on first use; the right choice for a backend behind `@fastn-ai/embed`) and **Custom** (only the permissions you tick). The role presets borrow the names of the people roles on [Roles](roles.md). Choose the narrowest that works: a key that only reads should stay on Viewer.
+**Permissions \*** takes one preset. Under **Roles**: **Admin** (offered only to callers who can grant full access, that is an owner, admin or platform admin), **Maintainer**, **Developer**, **Operator**, **Viewer** (the default) and **End User**. Under **Key presets**: **Embed backend** (for your server: mints embed tokens and registers customers on first use; the right choice for a backend behind `@fastn-ai/embed`) and **Custom** (only the permissions you tick). The role presets borrow the names of the people roles on [Roles](roles.md). Choose the narrowest that works: a key that only reads should stay on Viewer.
 
-For every preset except **Admin**, the **What it can touch** matrix below shows exactly what it grants, and **Custom** lets you set each box yourself. **Admin** grants full access, so the matrix is hidden. Eleven resource groups:
+**Embed backend** grants **Connectors: read**, **Connections: read** and **Customers: create**.
+
+A **Maintainer**, **Developer** or **Embed** member can give a key only what their own role holds. A key an Embed member makes must name its permissions, and keeps the Embed role's limits even if an Admin edits it later.
+
+For every preset except **Admin**, the **What it can touch** matrix below shows exactly what it grants, and **Custom** lets you set each box yourself. **Admin** grants full access, so the matrix is hidden. The resource groups:
 
 | Resource        | Permissions                                                     |
 | --------------- | ----------------------------------------------------------------- |
@@ -87,6 +97,7 @@ For every preset except **Admin**, the **What it can touch** matrix below shows 
 | **Widgets**     | create, read, update, delete                                     |
 | **Customers**   | create                                                           |
 | **Unified API** | read, execute, customize                                         |
+| **AI assistant** | use                                                             |
 
 `write` on Connectors has no effect on an API key: the only route that checks it is reserved for Fastn platform admins. Use `create` and `update` to let a key change connectors.
 

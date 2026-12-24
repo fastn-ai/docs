@@ -26,7 +26,7 @@ An embed token opens the widget for one of your customers. It lasts eight hours,
 
 Before you generate embed tokens, ensure:
 
-* You have an API key, and its identity secret if the key verifies caller identity. Creating a key under **Embed → API keys** needs the Owner or Admin role. See [Set up authentication](set-up-authentication.md).
+* You have an API key, and its identity secret if the key verifies caller identity. Creating a key under **Embed → API keys** needs the Owner, Admin, Maintainer, Developer or Embed role, and a Live key for Live needs a Maintainer, Admin or Owner. See [Set up authentication](set-up-authentication.md).
 * Each customer is registered in Fastn, and you know which id to send for it. See [Find a customer's id](finding-your-org-identifier.md).
 * Your backend can make an HTTP request with a secret key. Tokens are never minted in the browser.
 

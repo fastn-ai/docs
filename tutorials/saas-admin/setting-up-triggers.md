@@ -28,7 +28,7 @@ A trigger lives separately from the workflows it runs. You create it under **Bui
 
 ### Before you start
 
-* **Who this is for:** An Owner, Admin or Developer. Operators can pause, resume and replay triggers, but can't create them.
+* **Who this is for:** An Owner, Admin, Maintainer or Developer. A trigger bound to Live needs a Maintainer, Admin or Owner. Operators can pause, resume and replay triggers, but can't create them.
 * **A published workflow** to route the trigger to. See [Test and release](../../build/workflows/lifecycle.md).
 * **For an app event trigger:** A [connection](../../build/connections/README.md) to the app the event comes from.
 
