@@ -32,7 +32,7 @@ This server manages integrations. It has no tools that act inside a customer's a
 
 Before you connect your agent, ensure:
 
-* You have the **Owner** or **Admin** role in Fastn, to create an API key with full access.
+* You have the **Owner**, **Admin**, **Maintainer**, **Developer** or **Embed** role in Fastn, to create an API key with the **Embed backend** preset. An Embed member makes Test keys only; a Live key needs a Maintainer, Admin or Owner.
 * Your agent runs on a backend that can keep a secret, and can send custom headers to an MCP server over Streamable HTTP.
 * The customer is [registered in Fastn](../embed/embedding/integration-flow.md), and you know [which id to send for them](../tutorials/developer/finding-your-org-identifier.md).
 * Your widget has at least one integration for customers to set up. See [Widget builder](../embed/widget-builder/README.md).
@@ -41,12 +41,12 @@ Before you connect your agent, ensure:
 
 1. Create an API key.
 
-   Go to **Embed → API keys** ([Open in Fastn](https://app.fastn.dev/api-keys)) and click **Create key**. Set **Permissions** to **Admin** and **Customers it can reach** to **Every customer**.
+   Go to **Embed → API keys** ([Open in Fastn](https://app.fastn.dev/api-keys)) and click **Create key**. Set **Permissions** to **Embed backend** and **Customers it can reach** to **Every customer**. This preset gives the key **Connectors: read**, **Connections: read** and **Customers: create**, which is all the agent needs.
 
    **You should see:** your new key. Copy it now, because it's shown only once.
 
    {% hint style="warning" %}
-   This key has full access to your Fastn account. Keep it on your backend, and never give it to the model.
+   This key can act for every customer you have. Keep it on your backend, and never give it to the model.
    {% endhint %}
 
 2. Connect your agent.
@@ -110,6 +110,7 @@ The server has 19 tools. Some are off until you turn them on: see [Widget MCP se
 | `400` *Name the customer in x-org-id (and the user in x-user-id).* | Send `x-org-id` on every request, not only the first. `x-user-id` is optional. |
 | `401` *Send your fastn API key as Authorization: Bearer fsk_…* | Send the API key in `Authorization`. Other tokens, such as embed tokens, don't work here. |
 | `401` *Invalid API key* | Check that the key was copied in full and hasn't been revoked or expired. |
+| `403` | The key is missing a permission the agent needs. Create it with the **Embed backend** preset, which has **Connectors: read**, **Connections: read** and **Customers: create**. |
 | `405` *method not allowed* | Send a `POST` request. This URL doesn't open in a browser. |
 
 ## See also

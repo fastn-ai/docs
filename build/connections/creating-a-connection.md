@@ -30,7 +30,7 @@ Don't make your **customers'** connections here. Customers connect their own acc
 
 ### Before you start
 
-* **Who this is for:** an Owner, Admin, Developer or Operator. Viewers cannot connect.
+* **Who this is for:** an Owner, Admin, Maintainer, Developer or Operator. Viewers cannot connect.
 * **The connector** for the app, from the [catalog](../connectors/the-catalogue.md) or [created by you](../connectors/creating-a-connector.md).
 * **Access to the app's account:** a sign-in that can approve access for OAuth, or the API key or other credential the auth method asks for.
 

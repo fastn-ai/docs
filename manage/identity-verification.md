@@ -10,7 +10,7 @@ Without identity verification, a key trusts the `x-org-id` and `x-user-id` heade
 
 ### Before you start
 
-* You need access to **Embed → API keys and MCP** (owner, admin or developer).
+* You need access to **Embed → API keys** (owner, admin, maintainer, developer or embed). An Embed member can change only the keys it made.
 * The key must reach more than one customer. Identity verification is not offered on a key pinned to exactly one customer, because that key already is the customer.
 * You need a backend that can hold a secret. The secret never goes to a browser.
 

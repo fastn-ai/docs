@@ -1,7 +1,6 @@
 ---
 description: >-
-  Assign built-in roles (Owner, Admin, Developer, Operator, Viewer, End User),
-  create custom roles, and manage team access.
+  Assign built-in roles, create custom roles, and manage team access.
 layout:
   width: default
   title:
@@ -24,52 +23,35 @@ Give each person on your team the access they need: assign a built-in role, or c
 
 * The **Owner** or **Admin** role. **Settings → Roles** and **Settings → People** need one of them.
 
-### The 6 built-in roles
+### The built-in roles
 
-Fastn has 6 built-in roles. View them under **Settings → Roles** (Owners and Admins):
+View them under **Settings → Roles** (Owners and Admins):
 
-| Role          | Permissions | Description                                                      |
-| ------------- | ----------- | ---------------------------------------------------------------- |
-| **Owner**     | 44          | Can manage admins and transfer ownership.                        |
-| **Admin**     | 44          | Full access within the organization and its customers.           |
-| **Developer** | 36          | Builds and deploys connectors and workflows.                     |
-| **Operator**  | 21          | Configures connections and runs workflows. Deploys to test only. |
-| **Viewer**    | 6           | Read-only on connectors, connections, workflows, widgets, events, and the Unified API. |
-| **End User**  | 35          | Uses the embed widget and creates connections.                   |
+| Role           | Description                                                                                     |
+| -------------- | ----------------------------------------------------------------------------------------------- |
+| **Owner**      | Can manage admins and transfer ownership. One per organization.                                 |
+| **Admin**      | Full access within the organization and its customers.                                          |
+| **Maintainer** | Builds and tests, ships to Live, and approves someone else's change into Live.                  |
+| **Developer**  | Builds and tests connectors, workflows and widgets. Can't ship to Live.                         |
+| **Operator**   | Investigates and fixes: runs workflows, retries triggers, reconnects connections. Doesn't build. |
+| **Viewer**     | Read only on connectors, connections, workflows, agents, widgets and events.                    |
+| **Billing**    | Plans, usage and invoices only.                                                                 |
+| **Auditor**    | Read only: the audit log, who has access, and your integrations and their runs.                 |
+| **Embed**      | Wires Fastn into your product: adds customers and makes Embed backend keys. Builds nothing.     |
+| **End User**   | Uses the embed widget and creates connections.                                                  |
 
-Each built-in role carries a **Built in** badge. Selecting one shows its permission matrix and the count it holds out of 44.
+Each built-in role carries a **Built in** badge. Selecting one shows its permission matrix.
 
-### Permission categories
+### Pick a role
 
-Permissions are grouped into 11 resources, 44 in all:
+* **Ships to Live?** Only **Maintainer**, **Admin** and **Owner** can change Live: deploy to it, make Live API keys, change the environment guardrails, and approve someone else's change. Give builders **Developer**, and the people who review and ship **Maintainer**.
+* **Only wires the embed into your product?** Give them **Embed**. They can add customers, mint widget tokens and share links for them, and make Test **Embed backend** keys, but can't build anything.
+* **Investigates failed runs?** **Operator** reads, runs, retries and reconnects, but doesn't build or deploy.
+* **Only needs invoices, or an access review?** **Billing** or **Auditor**.
 
-| Resource            | Available actions                                               |
-| ------------------- | --------------------------------------------------------------- |
-| **Connectors** (5)  | create, read, update, delete, write                             |
-| **Connections** (6) | create, read, update, delete, share, decrypt                    |
-| **Workflows** (7)   | create, read, update, delete, execute, deploy test, deploy prod |
-| **Users** (5)       | create, read, update, invite, remove                            |
-| **Settings** (3)    | read, update, manage                                            |
-| **Events** (5)      | create, read, update, delete, replay                            |
-| **Secrets** (3)     | read, write, delete                                             |
-| **Executions** (2)  | create, read                                                    |
-| **Widgets** (4)     | create, read, update, delete                                    |
-| **Customers** (1)   | create                                                          |
-| **Unified API** (3) | read, execute, customize                                        |
+**Billing**, **Auditor** and **Embed** are for people in your organization only; a customer tier can't use them.
 
-Agents and tools are no longer grantable permissions. Using the AI assistant and reading the audit log are gated by role instead, and the Roles screen names them separately.
-
-#### What each role gets
-
-**Owner / Admin** - All 44 permissions. Full access to everything.
-
-**Developer** - 36 permissions: every Connectors, Connections, Workflows (including deploy prod), Events, Secrets, Widgets, and Unified API permission, plus read on Users and Settings, and create on Customers. Cannot manage people, change settings, or read the audit log.
-
-**Operator** - 21 permissions. Can create, read, and update connectors, manage connections, run workflows and deploy them to test, manage widgets, and read, update, and replay events. Cannot create new workflows or deploy to production, and has no Secrets permissions.
-
-**Viewer** - 6 permissions. Read-only on connectors, connections, workflows, widgets, events, and the Unified API. Cannot read executions, users, settings, or secrets, and cannot run anything.
-
-**End User** - 35 permissions. Customer-facing access through the widget. Can create and manage connections, author and run workflows, and manage users and settings inside their own customer.
+For every permission, and exactly what each role can and can't do, see [Roles](../../manage/roles.md).
 
 ### Assign roles
 
@@ -106,15 +88,14 @@ A custom role can only narrow its base role: ticking a permission the base role 
 
 Actions across the organization are logged:
 
-1. Go to **Settings → Audit log** (Owners and Admins).
+1. Go to **Settings → Audit log** (Owners, Admins and Auditors).
 2. Filter by **All people**, **All actions**, **All types**, and a date range.
 
 The columns are **Who**, **Action**, **Resource**, **Customer**, **Result**, and **When**. Actions include `auth.login`, `workflow.execute`, `connection.update`, and others. Results are **Success**, **Failed**, or **Not recorded**.
 
 ### What you've learned
 
-* The 6 built-in roles and their permission counts
-* The 11 resources permissions are grouped into
+* The built-in roles, and which one to pick
 * How to assign roles to team members
 * How to create custom roles or duplicate existing ones
 * Audit log for tracking actions

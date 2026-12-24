@@ -53,16 +53,22 @@ The **Joining by email domain** card lets people sign up and ask to join instead
 
 #### Roles
 
-Fastn has these built-in roles. **Settings → Roles** counts each role's permissions across 11 resources (Connectors, Connections, Workflows, Users, Settings, Events, Secrets, Executions, Widgets, Customers, and Unified API), 44 permissions in all:
+Fastn has these built-in roles:
 
-| Role          | Permissions | What they can do                                                                                                      |
-| ------------- | ----------- | --------------------------------------------------------------------------------------------------------------------- |
-| **Owner**     | 44          | Everything an Admin can do, plus managing admins and transferring ownership. One per organization.                    |
-| **Admin**     | 44          | Full access within the organization and its customers: connectors, workflows, customers, billing, and settings.          |
-| **Developer** | 36          | Builds and deploys connectors and workflows, and can use the Fastn agent (paid plans). No billing, people management, or audit log.                     |
-| **Operator**  | 21          | Configures connections and runs workflows. Deploys to test only.                                                      |
-| **Viewer**    | 6           | Read-only access to connectors, connections, workflows, widgets, events, and the Unified API. Not executions, users, settings, or secrets, and no AI assistant. |
-| **End User**  | 35          | The role for people at your customers using the embedded widget: create connections and use the widget's assistant inside their own customer. |
+| Role           | What they can do                                                                                                      |
+| -------------- | --------------------------------------------------------------------------------------------------------------------- |
+| **Owner**      | Everything an Admin can do, plus managing admins and transferring ownership. One per organization.                    |
+| **Admin**      | Full access within the organization and its customers: connectors, workflows, customers, billing, and settings.       |
+| **Maintainer** | Everything a Developer can do, plus shipping to Live and approving someone else's change into Live.                   |
+| **Developer**  | Builds and tests connectors and workflows, and can use the Fastn agent (paid plans). Can't ship to Live. No billing, people management, or audit log. |
+| **Operator**   | Investigates and fixes: runs workflows, retries triggers and reconnects connections. Doesn't build or deploy.          |
+| **Viewer**     | Read-only access to connectors, connections, workflows, agents, widgets and events. Not executions, users, settings, or secrets, and no AI assistant. |
+| **Billing**    | Plans, usage and invoices only.                                                                                       |
+| **Auditor**    | Read only: the audit log, who has access, and your integrations and their runs.                                       |
+| **Embed**      | Wires Fastn into your product: adds customers, mints their widget tokens, and makes Test **Embed backend** keys. Builds nothing. |
+| **End User**   | The role for people at your customers using the embedded widget: create connections and use the widget's assistant inside their own customer. |
+
+See [Roles](../../manage/roles.md) for exactly what each role can do.
 
 To see the full permission breakdown or build your own role, go to **Settings → Roles** and click **Custom role**. A custom role is based on a built-in role and can't go beyond it.
 

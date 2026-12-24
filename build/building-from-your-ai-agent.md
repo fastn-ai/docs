@@ -57,7 +57,7 @@ The Fastn MCP server is for you and your team. If your product has its own AI ag
 
 **Before you start**, you need:
 
-* The **Developer** role or above in Fastn to choose the tools, and **Owner** or **Admin** to create the API key your agent uses.
+* The **Developer** role or above in Fastn to choose the tools, and **Owner**, **Admin**, **Maintainer**, **Developer** or **Embed** to create the API key your agent uses.
 * At least one integration in your widget.
 
 1. Choose the tools your agent gets.

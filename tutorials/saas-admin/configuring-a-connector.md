@@ -30,7 +30,7 @@ A [connector](../../build/connectors/README.md) is the definition of one app's A
 
 ### Before you start
 
-* **Who this is for:** an Owner, Admin, Developer or Operator. Viewers cannot create connectors.
+* **Who this is for:** an Owner, Admin, Maintainer or Developer. Operators and Viewers cannot create connectors.
 * **What you need:** the app's API docs, and an account on the app you can sign in with or an API key for it. For an OAuth app of your own, its client ID and client secret.
 * **What to know:** what connectors and connections are. The [Quickstart: your first integration](../../getting-started/quickstart.md) covers both.
 

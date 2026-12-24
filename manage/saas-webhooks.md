@@ -66,7 +66,7 @@ If your server does not answer with a 2xx status within 10 seconds, Fastn retrie
 
 ### How can I add a webhook URL?
 
-You need the Owner, Admin or Developer role.
+You need the Owner, Admin, Maintainer or Developer role.
 
 1. In the Fastn dashboard, open **Connect your product** and go to the **Webhooks** tab.
 2. Click **Add webhook**.

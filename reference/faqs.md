@@ -176,7 +176,7 @@ Remove them under [People](../manage/people.md): their audit history stays. Then
 
 <summary>Who can read the audit log?</summary>
 
-Account owners and admins only. It is enforced at the API layer and cannot be granted per user.
+Owners, Admins and Auditors only. It is enforced at the API layer and cannot be granted to another role, though a custom role or a per-person limit can take it away.
 
 </details>
 

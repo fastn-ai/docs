@@ -61,6 +61,8 @@ Select **Deploy to environment** and choose:
 
 The button is disabled until the workflow has at least one published version (*Publish a snapshot first*).
 
+Deploying to `live` needs a **Maintainer**, **Admin** or **Owner**. A **Developer** deploys to other environments, such as staging. See [Who can change Live](../../manage/roles.md#who-can-change-live).
+
 {% hint style="info" %}
 **Deploying an older version is how you roll back.** There is no separate rollback command. Pick the last good version number in the **Version** dropdown and deploy it to the environment you need to fix.
 {% endhint %}
@@ -81,6 +83,8 @@ Your AI tool can't deploy a workflow to `live` by itself. When you ask it to, it
    **You should see:** *Version N is live in Live*. Go back to your AI tool to continue.
 
 The review warns you about failing or out-of-date tests, but doesn't stop you from promoting.
+
+Only a **Maintainer**, **Admin** or **Owner** can promote to Live. When Live requires review, a second person approves: nobody approves their own change.
 
 ### See what is deployed where
 

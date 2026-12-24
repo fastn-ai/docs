@@ -21,4 +21,4 @@ These tutorials are for the person on your team responsible for Fastn, often som
 
 [**Manage customers**](managing-customers.md) - Create customers under Operate → Customers, scope API calls per customer, and monitor customer-level activity.
 
-[**Set up roles and permissions**](roles-and-permissions-setup.md) - Assign built-in roles (Owner, Admin, Developer, Operator, Viewer, End User), create custom roles, and manage team access.
+[**Set up roles and permissions**](roles-and-permissions-setup.md) - Assign built-in roles, create custom roles, and manage team access.

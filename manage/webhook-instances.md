@@ -51,7 +51,7 @@ You can pick connectors, categories, or both. An installation matches when it us
 
 ### Before you start
 
-* You need a role that can create triggers (owner, admin or developer).
+* You need a role that can create triggers (owner, admin, maintainer or developer). A trigger bound to Live needs a maintainer, admin or owner.
 * You need the workflow the webhook should run.
 * You need an API key of your organization. See [API keys](api-keys.md).
 

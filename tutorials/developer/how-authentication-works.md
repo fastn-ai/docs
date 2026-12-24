@@ -55,6 +55,8 @@ Every API key has a mode, shown in its prefix:
 
 The mode decides which version of your workflows runs, not which data they touch.
 
+Anyone who can create keys can make a Test key. A Live key for your Live environment needs a **Maintainer**, **Admin** or **Owner**. See [API keys](../../manage/api-keys.md#who-can-make-a-live-key).
+
 {% hint style="danger" %}
 Neither mode is a sandbox. A Test key reaches the same live connections as a Live key and causes the same real writes in your customers' apps. To test without touching real data, run the workflow with **Fully Mock** in the editor.
 {% endhint %}

@@ -28,7 +28,7 @@ The [widget](../../embed/widget-builder/README.md) is a ready-made integrations 
 
 ### Before you start
 
-* **Who this is for:** an Owner, Admin, Developer or Operator. Viewers can open the builder but can't change the widget.
+* **Who this is for:** an Owner, Admin, Maintainer or Developer. Operators and Viewers can open the builder but can't change the widget.
 * **Something to offer:** at least one connector or workflow. If you don't have one yet, follow the [Quickstart: your first integration](../../getting-started/quickstart.md), or build one with your AI tool through the [Fastn MCP server](../../build/mcp-gateway/README.md) (recommended) or with the [Fastn agent](../../build/agent/README.md).
 
 ### Open the widget builder

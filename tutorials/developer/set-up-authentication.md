@@ -20,7 +20,7 @@ At the end of this guide, your backend has an API key and makes authenticated ca
 
 ### Before you start
 
-* **The Owner or Admin role** in your Fastn account, to create an API key.
+* **The Owner, Admin, Maintainer, Developer or Embed role** in your Fastn account, to create an API key. The Live key in step 3 needs a Maintainer, Admin or Owner.
 * **A customer with an External ID,** such as `acme-test`. To create one, go to **Operate → Customers** ([Open in Fastn](https://app.fastn.dev/customers)) and click **Create customer**.
 * **A terminal with `curl`,** to check your key.
 
@@ -65,7 +65,7 @@ If you get `403` with `Test API keys require X-fastn-Test-Mode: true header`, ad
 
 ### Step 3: Switch to a Live key
 
-When your workflows are deployed and you're ready for production, create a Live key.
+When your workflows are deployed and you're ready for production, create a Live key. A Live key for your Live environment can be made only by a Maintainer, Admin or Owner.
 
 1. Go to **Embed → API keys** ([Open in Fastn](https://app.fastn.dev/api-keys)) and click **Create key**.
 2. Name the key, and select **Live** in **Mode**.

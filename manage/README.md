@@ -18,7 +18,7 @@ layout:
 
 **Settings** at the bottom of the left rail.
 
-**Its menu is role-scoped, so you might not see every page below.** An Owner or Admin sees People, General, Billing, Roles and Audit log, plus everything a Developer sees: Environments, Secrets, Configs, Database, Workflow tags and Trash.
+**Its menu is role-scoped, so you might not see every page below.** An Owner or Admin sees People, General, Billing, Roles and Audit log, plus everything a Developer or Maintainer sees: Environments, Secrets, Configs, Database, Workflow tags and Trash. A Billing member sees Billing, and an Auditor sees Audit log.
 
 The table follows the Settings menu order: People, General, Billing, Roles, Audit log, Environments, Secrets, Configs, Database, Workflow tags, Trash.
 
@@ -48,7 +48,7 @@ The Settings menu itself changes by role, so the first answer to "why can't I se
 
 | Page                     | Who reaches it                                                        |
 | ------------------------ | ----------------------------------------------------------------------- |
-| People, General, Billing, Roles, Audit log | Owner and Admin. Absent from a Developer's menu. The audit log is also enforced by role at the API layer on `/v1/audit-log`. |
+| People, General, Billing, Roles, Audit log | Owner and Admin. Billing also shows for the Billing role, and Audit log for the Auditor role. Absent from a Developer's menu. The audit log is also enforced by role at the API layer on `/v1/audit-log`. |
 | Environments, Secrets, Configs, Database, Trash | Owner, Admin and Developer.                    |
 | Workflow tags            | Developer or above.                                                    |
 | API keys, MCP server     | Not in Settings: both are under **Embed**. See [API keys](api-keys.md) and [Fastn MCP server](../build/mcp-gateway/README.md). |

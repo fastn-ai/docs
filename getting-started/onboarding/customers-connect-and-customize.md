@@ -52,7 +52,7 @@ Your customers connect their own accounts in the widget and adjust each integrat
 ### What to know
 
 * **Activate customers.** A customer in **Pending admin activation** can't run integrations until an admin activates it.
-* **First-time setup.** A configurable integration needs its first configuration made once by your team (Operator role or higher). Until then, the customer's **Configure** shows "No configuration found for this widget".
+* **First-time setup.** A configurable integration needs its first configuration made once by your team (Developer role or higher). Until then, the customer's **Configure** shows "No configuration found for this widget".
 * **Changes apply on the next run.** Records already synced keep their old values.
 * **The widget assistant** opens from the sparkle button at the bottom right of the widget (**Ask the assistant**). It can add or remove fields, narrow which records sync, fix field pairings, and change direction. It can't add an app you don't offer, re-sync old records, change the schedule, or add custom logic.
 * **Limits.** Customers share your plan's limits. Change one customer's in **Settings** → **Billing** → **Customize customer limits**.

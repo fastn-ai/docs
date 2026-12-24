@@ -156,8 +156,10 @@ A **Traces** view (which connected apps a run called, and how slow they were) ex
 | --- | --- |
 | **Admin** (and Owner) | People, General, Billing, Roles, Audit log |
 | **Developer** and above | Environments, Secrets, Configs, Database, Workflow tags, Trash |
+| **Billing** | Billing |
+| **Auditor** | Audit log |
 
-Some things depend only on your role and cannot be granted or taken away with a custom role, such as using the Fastn agent and reading the audit log. See [Roles](../manage/roles.md). Each screen has its own page under [Settings](../manage/README.md).
+Some things depend on your role and cannot be granted to another role, such as reading the audit log (Owner, Admin and Auditor) and changing Live (Maintainer, Admin and Owner). See [Roles](../manage/roles.md). Each screen has its own page under [Settings](../manage/README.md).
 
 ### The account card
 

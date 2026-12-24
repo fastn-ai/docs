@@ -69,7 +69,7 @@ Every Fastn-managed OAuth connector ships with a **community app** (shown as "[C
 
 **Before you start**
 
-* **Who this is for:** an Owner, Admin, Developer, or Operator (a role that can create connectors). On a Fastn-managed connector, your workspace also needs custom OAuth apps allowed. This is on by default; if Fastn has turned it off for your workspace, you can view the providers but not add your own.
+* **Who this is for:** an Owner, Admin, Maintainer or Developer (a role that can create connectors). Changing a live connector needs a Maintainer, Admin or Owner. On a Fastn-managed connector, your workspace also needs custom OAuth apps allowed. This is on by default; if Fastn has turned it off for your workspace, you can view the providers but not add your own.
 * **A developer app** (created in the connected service's developer portal) with OAuth enabled.
 * **The app's Client ID and Client Secret.**
 * **The scopes your integration needs**, for example `contacts:read`. They must match the scopes configured on the developer app.
